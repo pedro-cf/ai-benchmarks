@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T18:18:50Z",
+  "updated_at": "2026-12-22T18:29:38Z",
   "models": [
     "Opus 5.6",
     "Fable 5.2",
@@ -15,6 +15,18 @@
       "source": "Verified / System Card Overrides",
       "ok": true,
       "rows": 18
+    },
+    {
+      "source": "SWE-bench",
+      "ok": true,
+      "rows": 0,
+      "note": ""
+    },
+    {
+      "source": "Artificial Analysis API",
+      "ok": true,
+      "rows": 8,
+      "note": ""
     }
   ],
   "rows": [
@@ -257,6 +269,24 @@
         "Opus 5.6": 76.7,
         "GPT-6.3 Astra": 72.0,
         "Gemini 4 Neon": 75.1
+      }
+    },
+    {
+      "benchmark": "AA Intelligence Index (live)",
+      "category": "General intelligence",
+      "source": "Artificial Analysis API",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "unit": "score",
+      "higher_is_better": true,
+      "scores": {
+        "Gemini 4 Neon": 59.0,
+        "Fable 5.2": 62.0,
+        "GPT-6.3 Astra": 61.0,
+        "Opus 5.6": 65.0,
+        "Grok 4.7": 34.0,
+        "Kimi K3.1 Pro": 43.0,
+        "DeepSeek V4.1 Flash": 38.0,
+        "Muse Wonder Full": 46.0
       }
     }
   ]
