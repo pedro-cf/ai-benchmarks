@@ -11,7 +11,7 @@ OUT_PATH = DATA_DIR / "benchmarks.json"
 
 TIMEOUT = 25
 HEADERS = {"User-Agent": "ai-benchmarks/7.0-live-only (github-actions)"}
-AA_URL = "https://artificialanalysis.ai/api/v2/language/models"
+AA_URL = "https://artificialanalysis.ai/api/v2/language/models/free"
 
 AA_INDICES = [
     ("artificial_analysis_intelligence_index", "AA Intelligence Index (live)", "General intelligence"),
@@ -144,7 +144,7 @@ def main():
         except Exception as e:
             for _, label, cat in fallback_rows:
                 matrix[label.lower()] = empty_row(label, cat, "Artificial Analysis API", "https://artificialanalysis.ai/leaderboards/models", "index", featured)
-            sources.append({"source": fn.__name__ if hasattr(fn, "__name__") else "source", "ok": False, "rows": 0, "error": str(e)})
+            sources.append({"source": "Artificial Analysis API", "ok": False, "rows": 0, "error": str(e)})
 
     out = {
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -157,3 +157,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
