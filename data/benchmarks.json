@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T18:12:27Z",
+  "updated_at": "2026-12-22T18:15:02Z",
   "models": [
     "Opus 5.6",
     "Fable 5.2",
@@ -15,18 +15,6 @@
       "source": "Verified / System Card Overrides",
       "ok": true,
       "rows": 18
-    },
-    {
-      "source": "SWE-bench",
-      "ok": true,
-      "rows": 0,
-      "note": ""
-    },
-    {
-      "source": "Artificial Analysis API",
-      "ok": false,
-      "rows": 0,
-      "error": "AA API failed: 410 Client Error: Gone for url: https://artificialanalysis.ai/api/v2/data/llms/models"
     }
   ],
   "rows": [

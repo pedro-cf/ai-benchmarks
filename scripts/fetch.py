@@ -11,7 +11,7 @@ OVERRIDES_PATH = DATA_DIR / "manual_overrides.json"
 OUT_PATH = DATA_DIR / "benchmarks.json"
 
 TIMEOUT = 25
-HEADERS = {"User-Agent": "ai-benchmarks/6.0 (github-actions)"}
+HEADERS = {"User-Agent": "ai-benchmarks/6.1 (github-actions)"}
 
 
 def load_config():
@@ -97,11 +97,11 @@ def fetch_artificial_analysis(featured, aliases, matrix) -> int:
     if not api_key:
         return 0
     endpoints = [
+        "https://artificialanalysis.ai/api/v2/language/models/free",
         "https://artificialanalysis.ai/api/v2/language/models",
-        "https://artificialanalysis.ai/api/v2/data/llms/models",
     ]
     data = None
-    last_err = None
+    errors = []
     for url in endpoints:
         try:
             r = requests.get(url, headers={"x-api-key": api_key, **HEADERS}, timeout=TIMEOUT)
@@ -109,30 +109,37 @@ def fetch_artificial_analysis(featured, aliases, matrix) -> int:
             data = r.json()
             break
         except Exception as e:
-            last_err = e
+            errors.append(f"{url} -> {e}")
     if data is None:
-        raise RuntimeError(f"AA API failed: {last_err}")
+        raise RuntimeError("AA API failed: " + " | ".join(errors))
 
-    intel, coding, math_s = {}, {}, {}
+    intel, coding, agentic = {}, {}, {}
+    seen_names = []
     for m in data.get("data", []):
-        model = normalize_model(m.get("name", ""), featured, aliases)
+        raw_name = m.get("name") or m.get("slug") or ""
+        if len(seen_names) < 15 and raw_name:
+            seen_names.append(raw_name)
+        model = normalize_model(raw_name, featured, aliases)
         if not model:
             continue
         evals = m.get("evaluations", {}) or {}
         for field, bucket in [
             ("artificial_analysis_intelligence_index", intel),
             ("artificial_analysis_coding_index", coding),
-            ("artificial_analysis_math_index", math_s),
+            ("artificial_analysis_agentic_index", agentic),
         ]:
             val = evals.get(field)
             if isinstance(val, (int, float)):
                 bucket[model] = round(float(val), 1)
 
+    if seen_names:
+        print("[INFO] Sample AA API models:", ", ".join(seen_names))
+
     count = 0
     for label, cat, bucket in [
         ("AA Intelligence Index (live)", "General intelligence", intel),
         ("AA Coding Index (live)", "Agentic coding", coding),
-        ("AA Math Index (live)", "Math", math_s),
+        ("AA Agentic Index (live)", "Agentic coding", agentic),
     ]:
         if bucket:
             upsert_row(matrix, {

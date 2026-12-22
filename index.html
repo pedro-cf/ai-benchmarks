@@ -124,6 +124,13 @@
       font-weight: 800;
     }
     td.missing { color: var(--muted); opacity: 0.55; }
+    footer {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { text-decoration: underline; color: var(--accent); }
     @media print {
       @page { size: landscape; margin: 8mm; }
       body { background: #fff; color: #000; }
@@ -158,6 +165,10 @@
         </table>
       </div>
     </div>
+
+    <footer>
+      Data includes curated snapshots and live API indices where available. Source attribution: <a href="https://artificialanalysis.ai/" target="_blank" rel="noopener noreferrer">Artificial Analysis</a>.
+    </footer>
   </div>
 
   <script>
