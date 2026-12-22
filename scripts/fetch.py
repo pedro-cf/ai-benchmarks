@@ -11,7 +11,7 @@ OVERRIDES_PATH = DATA_DIR / "manual_overrides.json"
 OUT_PATH = DATA_DIR / "benchmarks.json"
 
 TIMEOUT = 25
-HEADERS = {"User-Agent": "ai-benchmarks/4.0 (github-actions)"}
+HEADERS = {"User-Agent": "ai-benchmarks/5.0 (github-actions)"}
 
 
 def load_config():
@@ -176,7 +176,7 @@ def main():
             print(f"[WARN] {name}: {e}")
 
     payload = {
-        "updated_at": datetime.now(timezone.utc).isoformat(),
+        "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "models": featured,
         "sources": sources_status,
         "rows": list(matrix.values()),

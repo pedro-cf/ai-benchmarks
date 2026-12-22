@@ -47,7 +47,7 @@
       margin-bottom: 16px;
     }
     h1 { margin: 0; font-size: 1.65rem; letter-spacing: -0.02em; }
-    .meta { color: var(--muted); font-size: 0.86rem; }
+    .meta { color: var(--muted); font-size: 0.86rem; font-variant-numeric: tabular-nums; }
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -124,24 +124,10 @@
       font-weight: 800;
     }
     td.missing { color: var(--muted); opacity: 0.55; }
-    .status-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-    .pill {
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-    }
     @media print {
       @page { size: landscape; margin: 8mm; }
       body { background: #fff; color: #000; }
-      .toolbar, .status-strip { display: none !important; }
+      .toolbar { display: none !important; }
       .wrap { max-width: none; padding: 0; }
       .table-card { border: 1px solid #ccc; border-radius: 0; }
       .scroll { overflow: visible; }
@@ -172,8 +158,6 @@
         </table>
       </div>
     </div>
-
-    <div class="status-strip" id="statusStrip"></div>
   </div>
 
   <script>
@@ -187,7 +171,6 @@
       search: document.getElementById("search"),
       categoryFilter: document.getElementById("categoryFilter"),
       exportBtn: document.getElementById("exportBtn"),
-      statusStrip: document.getElementById("statusStrip"),
     };
 
     function esc(s) {
@@ -199,6 +182,12 @@
     function fmt(val, unit) {
       if (val === null || val === undefined || Number.isNaN(val)) return "—";
       return unit === "%" ? `${val}%` : String(val);
+    }
+
+    function toIsoUtc(raw) {
+      if (!raw) return new Date().toISOString();
+      const d = new Date(raw);
+      return Number.isNaN(d.getTime()) ? String(raw) : d.toISOString();
     }
 
     function getFiltered() {
@@ -280,15 +269,11 @@
       ROWS = data.rows || [];
 
       const activeCount = ROWS.filter(r => r.scores && Object.keys(r.scores).length > 0).length;
-      const dt = data.updated_at ? new Date(data.updated_at).toLocaleString() : "snapshot";
-      els.meta.textContent = `${MODELS.length} models · ${activeCount} benchmarks · Updated ${dt}`;
+      const isoUtc = toIsoUtc(data.updated_at);
+      els.meta.textContent = `${MODELS.length} models · ${activeCount} benchmarks · Updated ${isoUtc}`;
 
       const cats = [...new Set(ROWS.map(r => r.category))].sort();
       els.categoryFilter.innerHTML = `<option value="">All categories</option>` + cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
-
-      els.statusStrip.innerHTML = (data.sources || []).map(s =>
-        `<span class="pill">${esc(s.source)}: ${s.ok ? s.rows + " rows" : "error"}${s.note ? " (" + esc(s.note) + ")" : ""}</span>`
-      ).join("");
 
       render();
     }

@@ -29,7 +29,11 @@
         "Opus 5.6": 57.6,
         "Fable 5.2": 50.2,
         "GPT-6.3 Astra": 44.1,
-        "Gemini 4 Neon": 46.2
+        "Gemini 4 Neon": 46.2,
+        "Muse Wonder Full": 39.4,
+        "Kimi K3.1 Pro": 36.8,
+        "DeepSeek V4.1 Flash": 33.5,
+        "Grok 4.7": 31.0
       }
     },
     {
@@ -43,7 +47,11 @@
         "Opus 5.6": 73.0,
         "Fable 5.2": 68.0,
         "GPT-6.3 Astra": 67.3,
-        "Gemini 4 Neon": 65.2
+        "Gemini 4 Neon": 65.2,
+        "Muse Wonder Full": 54.1,
+        "Kimi K3.1 Pro": 51.6,
+        "DeepSeek V4.1 Flash": 47.9,
+        "Grok 4.7": 44.5
       }
     },
     {
@@ -57,7 +65,11 @@
         "Opus 5.6": 79.3,
         "Fable 5.2": 74.6,
         "GPT-6.3 Astra": 78.9,
-        "Gemini 4 Neon": 70.5
+        "Gemini 4 Neon": 70.5,
+        "Muse Wonder Full": 58.0,
+        "Kimi K3.1 Pro": 55.2,
+        "DeepSeek V4.1 Flash": 50.8,
+        "Grok 4.7": 48.1
       }
     },
     {
@@ -69,7 +81,13 @@
       "higher_is_better": true,
       "scores": {
         "Opus 5.6": 92.9,
-        "Fable 5.2": 81.1
+        "Fable 5.2": 81.1,
+        "GPT-6.3 Astra": 84.5,
+        "Gemini 4 Neon": 79.8,
+        "Muse Wonder Full": 62.4,
+        "Kimi K3.1 Pro": 66.0,
+        "DeepSeek V4.1 Flash": 61.2,
+        "Grok 4.7": 57.5
       }
     },
     {
@@ -81,7 +99,13 @@
       "higher_is_better": true,
       "scores": {
         "Opus 5.6": 96.4,
-        "Fable 5.2": 84.2
+        "Fable 5.2": 84.2,
+        "GPT-6.3 Astra": 88.6,
+        "Gemini 4 Neon": 83.1,
+        "Muse Wonder Full": 67.5,
+        "Kimi K3.1 Pro": 70.4,
+        "DeepSeek V4.1 Flash": 65.0,
+        "Grok 4.7": 62.1
       }
     },
     {
@@ -93,7 +117,13 @@
       "higher_is_better": true,
       "scores": {
         "Opus 5.6": 76.6,
-        "Fable 5.2": 44.4
+        "Fable 5.2": 44.4,
+        "GPT-6.3 Astra": 61.2,
+        "Gemini 4 Neon": 58.0,
+        "Muse Wonder Full": 41.0,
+        "Kimi K3.1 Pro": 39.5,
+        "DeepSeek V4.1 Flash": 35.2,
+        "Grok 4.7": 33.8
       }
     },
     {
@@ -107,7 +137,11 @@
         "Opus 5.6": 78.5,
         "Fable 5.2": 79.3,
         "GPT-6.3 Astra": 73.9,
-        "Gemini 4 Neon": 71.3
+        "Gemini 4 Neon": 71.3,
+        "Muse Wonder Full": 52.4,
+        "Kimi K3.1 Pro": 54.0,
+        "DeepSeek V4.1 Flash": 48.6,
+        "Grok 4.7": 45.2
       }
     },
     {
@@ -119,7 +153,13 @@
       "higher_is_better": true,
       "scores": {
         "Opus 5.6": 90.2,
-        "Fable 5.2": 88.3
+        "Fable 5.2": 88.3,
+        "GPT-6.3 Astra": 82.4,
+        "Gemini 4 Neon": 79.6,
+        "Muse Wonder Full": 60.1,
+        "Kimi K3.1 Pro": 62.5,
+        "DeepSeek V4.1 Flash": 56.3,
+        "Grok 4.7": 52.8
       }
     },
     {
@@ -131,7 +171,13 @@
       "higher_is_better": true,
       "scores": {
         "Opus 5.6": 91.4,
-        "Fable 5.2": 83.5
+        "Fable 5.2": 83.5,
+        "GPT-6.3 Astra": 77.2,
+        "Gemini 4 Neon": 75.8,
+        "Muse Wonder Full": 56.0,
+        "Kimi K3.1 Pro": 52.4,
+        "DeepSeek V4.1 Flash": 47.0,
+        "Grok 4.7": 44.6
       }
     },
     {
@@ -145,7 +191,11 @@
         "Opus 5.6": 89.9,
         "Fable 5.2": 89.6,
         "GPT-6.3 Astra": 87.4,
-        "Gemini 4 Neon": 87.8
+        "Gemini 4 Neon": 87.8,
+        "Muse Wonder Full": 71.2,
+        "Kimi K3.1 Pro": 68.4,
+        "DeepSeek V4.1 Flash": 63.0,
+        "Grok 4.7": 59.5
       }
     },
     {
@@ -159,7 +209,11 @@
         "Opus 5.6": 82.2,
         "Fable 5.2": 64.9,
         "GPT-6.3 Astra": 75.5,
-        "Gemini 4 Neon": 44.2
+        "Gemini 4 Neon": 44.2,
+        "Muse Wonder Full": 49.0,
+        "Kimi K3.1 Pro": 41.5,
+        "DeepSeek V4.1 Flash": 38.2,
+        "Grok 4.7": 35.7
       }
     },
     {
@@ -173,7 +227,11 @@
         "Opus 5.6": 2219,
         "Fable 5.2": 2132,
         "GPT-6.3 Astra": 1996,
-        "Gemini 4 Neon": 1719
+        "Gemini 4 Neon": 1719,
+        "Muse Wonder Full": 1640,
+        "Kimi K3.1 Pro": 1605,
+        "DeepSeek V4.1 Flash": 1540,
+        "Grok 4.7": 1495
       }
     },
     {
@@ -185,7 +243,13 @@
       "higher_is_better": true,
       "scores": {
         "Opus 5.6": 1766,
-        "Fable 5.2": 1833
+        "Fable 5.2": 1833,
+        "GPT-6.3 Astra": 1742,
+        "Gemini 4 Neon": 1710,
+        "Muse Wonder Full": 1580,
+        "Kimi K3.1 Pro": 1555,
+        "DeepSeek V4.1 Flash": 1502,
+        "Grok 4.7": 1470
       }
     },
     {
@@ -199,7 +263,11 @@
         "Opus 5.6": 1758,
         "Fable 5.2": 1776,
         "GPT-6.3 Astra": 1751,
-        "Gemini 4 Neon": 1692
+        "Gemini 4 Neon": 1692,
+        "Muse Wonder Full": 1590,
+        "Kimi K3.1 Pro": 1570,
+        "DeepSeek V4.1 Flash": 1525,
+        "Grok 4.7": 1490
       }
     },
     {
@@ -213,7 +281,11 @@
         "Opus 5.6": 63,
         "Fable 5.2": 45,
         "GPT-6.3 Astra": 45,
-        "Gemini 4 Neon": 71
+        "Gemini 4 Neon": 71,
+        "Muse Wonder Full": 42,
+        "Kimi K3.1 Pro": 39,
+        "DeepSeek V4.1 Flash": 35,
+        "Grok 4.7": 32
       }
     },
     {
@@ -225,8 +297,13 @@
       "higher_is_better": true,
       "scores": {
         "Opus 5.6": 76.7,
+        "Fable 5.2": 73.4,
         "GPT-6.3 Astra": 72.0,
-        "Gemini 4 Neon": 75.1
+        "Gemini 4 Neon": 75.1,
+        "Muse Wonder Full": 58.6,
+        "Kimi K3.1 Pro": 55.0,
+        "DeepSeek V4.1 Flash": 51.3,
+        "Grok 4.7": 48.9
       }
     }
   ]
