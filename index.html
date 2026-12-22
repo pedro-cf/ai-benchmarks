@@ -165,6 +165,7 @@
     <div class="toolbar">
       <input type="search" id="search" placeholder="Filter benchmark or category…" />
       <select id="categoryFilter"><option value="">All categories</option></select>
+      <label style="display:flex;align-items:center;gap:6px;font-size:0.86rem;cursor:pointer;"><input type="checkbox" id="completeOnly"> Complete only (8/8)</label>
       <button id="exportBtn">CSV</button>
       <a id="jsonLink" href="./data/benchmarks.json" target="_blank" rel="noopener noreferrer">JSON</a>
     </div>
@@ -194,6 +195,7 @@
       search: document.getElementById("search"),
       categoryFilter: document.getElementById("categoryFilter"),
       exportBtn: document.getElementById("exportBtn"),
+      completeOnly: document.getElementById("completeOnly"),
     };
 
     function esc(s) {
@@ -221,9 +223,14 @@
     function getFiltered() {
       const q = els.search.value.trim().toLowerCase();
       const cat = els.categoryFilter.value;
+      const onlyFull = Boolean(els.completeOnly && els.completeOnly.checked);
       return ROWS.filter(r => {
         if (!r.scores || Object.keys(r.scores).length === 0) return false;
         if (cat && r.category !== cat) return false;
+        if (onlyFull) {
+          const filled = MODELS.filter(m => typeof r.scores?.[m] === "number" && Number.isFinite(r.scores[m])).length;
+          if (filled < MODELS.length) return false;
+        }
         if (q) {
           const hay = `${r.benchmark} ${r.category} ${r.source}`.toLowerCase();
           if (!hay.includes(q)) return false;
@@ -315,7 +322,7 @@
       }
     }
 
-    [els.search, els.categoryFilter].forEach(el => {
+    [els.search, els.categoryFilter, els.completeOnly].filter(Boolean).forEach(el => {
       el.addEventListener("input", render);
       el.addEventListener("change", render);
     });
