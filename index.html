@@ -190,6 +190,11 @@
       return Number.isNaN(d.getTime()) ? String(raw) : d.toISOString();
     }
 
+    function csvCell(val) {
+      const s = String(val ?? "");
+      return `"${s.replace(/"/g, '""')}"`;
+    }
+
     function getFiltered() {
       const q = els.search.value.trim().toLowerCase();
       const cat = els.categoryFilter.value;
@@ -205,7 +210,7 @@
     }
 
     function getWinnerValue(row) {
-      const vals = MODELS.map(m => row.scores?.[m]).filter(v => typeof v === "number");
+      const vals = MODELS.map(m => row.scores?.[m]).filter(v => typeof v === "number" && Number.isFinite(v));
       if (vals.length === 0) return null;
       return row.higher_is_better === false ? Math.min(...vals) : Math.max(...vals);
     }
@@ -233,7 +238,7 @@
             </td>
             ${MODELS.map(m => {
               const v = r.scores?.[m];
-              if (typeof v !== "number") return `<td class="missing">—</td>`;
+              if (typeof v !== "number" || !Number.isFinite(v)) return `<td class="missing">—</td>`;
               const isWin = best !== null && v === best;
               return `<td class="${isWin ? "winner" : ""}">${esc(fmt(v, r.unit))}</td>`;
             }).join("")}
@@ -244,38 +249,45 @@
 
     function exportCsv() {
       const filtered = getFiltered();
-      const header = ["Category", "Benchmark", "Source", "Unit", ...MODELS];
+      const header = ["Category", "Benchmark", "Source", "Unit", ...MODELS].map(csvCell);
       const lines = [
         header.join(","),
         ...filtered.map(r => [
-          JSON.stringify(r.category),
-          JSON.stringify(r.benchmark),
-          JSON.stringify(r.source),
-          JSON.stringify(r.unit),
-          ...MODELS.map(m => r.scores?.[m] ?? "")
+          csvCell(r.category),
+          csvCell(r.benchmark),
+          csvCell(r.source),
+          csvCell(r.unit),
+          ...MODELS.map(m => csvCell(r.scores?.[m] ?? "")),
         ].join(","))
       ];
       const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
+      a.href = url;
       a.download = "model-benchmarks.csv";
       a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
     async function init() {
-      const res = await fetch("./data/benchmarks.json?t=" + Date.now());
-      const data = await res.json();
-      MODELS = data.models || [];
-      ROWS = data.rows || [];
+      try {
+        const res = await fetch("./data/benchmarks.json?t=" + Date.now());
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        MODELS = Array.isArray(data.models) ? data.models : [];
+        ROWS = Array.isArray(data.rows) ? data.rows : [];
 
-      const activeCount = ROWS.filter(r => r.scores && Object.keys(r.scores).length > 0).length;
-      const isoUtc = toIsoUtc(data.updated_at);
-      els.meta.textContent = `${MODELS.length} models · ${activeCount} benchmarks · Updated ${isoUtc}`;
+        const activeCount = ROWS.filter(r => r.scores && Object.keys(r.scores).length > 0).length;
+        const isoUtc = toIsoUtc(data.updated_at);
+        els.meta.textContent = `${MODELS.length} models · ${activeCount} benchmarks · Updated ${isoUtc}`;
 
-      const cats = [...new Set(ROWS.map(r => r.category))].sort();
-      els.categoryFilter.innerHTML = `<option value="">All categories</option>` + cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+        const cats = [...new Set(ROWS.map(r => r.category))].sort();
+        els.categoryFilter.innerHTML = `<option value="">All categories</option>` + cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
 
-      render();
+        render();
+      } catch (err) {
+        els.meta.textContent = `Failed to load benchmarks.json (${err.message})`;
+      }
     }
 
     [els.search, els.categoryFilter].forEach(el => {

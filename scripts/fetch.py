@@ -11,7 +11,7 @@ OVERRIDES_PATH = DATA_DIR / "manual_overrides.json"
 OUT_PATH = DATA_DIR / "benchmarks.json"
 
 TIMEOUT = 25
-HEADERS = {"User-Agent": "ai-benchmarks/5.0 (github-actions)"}
+HEADERS = {"User-Agent": "ai-benchmarks/6.0 (github-actions)"}
 
 
 def load_config():
@@ -159,7 +159,7 @@ def main():
             upsert_row(matrix, b)
 
     sources_status = [
-        {"source": "System Card / Curated", "ok": True, "rows": len(matrix)}
+        {"source": "Verified / System Card Overrides", "ok": True, "rows": len(matrix)}
     ]
 
     for name, fn in [
