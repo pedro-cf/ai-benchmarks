@@ -1,7 +1,5541 @@
 {
-  "updated_at": null,
-  "total_entries": 0,
-  "total_models": 0,
-  "sources": [],
-  "benchmarks": []
+  "updated_at": "2026-12-22T17:38:34.453567+00:00",
+  "total_entries": 613,
+  "total_models": 303,
+  "sources": [
+    {
+      "source": "Open LLM Leaderboard",
+      "ok": true,
+      "rows": 300
+    },
+    {
+      "source": "SWE-bench",
+      "ok": true,
+      "rows": 323
+    },
+    {
+      "source": "Artificial Analysis",
+      "ok": true,
+      "rows": 0
+    }
+  ],
+  "benchmarks": [
+    {
+      "model": "1024m/PHI-4-Hindi",
+      "provider": "1024m",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 52.46,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1024m/QWEN-14B-B100",
+      "provider": "1024m",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 49.78,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1-800-LLMs/Qwen-2.5-14B-Hindi",
+      "provider": "1-800-LLMs",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 49.33,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "4season/final_model_test_v2",
+      "provider": "4season",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 47.41,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1-800-LLMs/Qwen-2.5-14B-Hindi-Custom-Instruct",
+      "provider": "1-800-LLMs",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 46.54,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-34B-Chat-16K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 44.54,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-34B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 44.26,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "152334H/miqu-1-70b-sf",
+      "provider": "152334H",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 43.81,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "Aashraf995/Gemma-Evo-10B",
+      "provider": "Aashraf995",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 43.42,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-34B-32K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 43.38,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-34B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 42.75,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AELLM/gemma-2-aeria-infinity-9b",
+      "provider": "AELLM",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 42.09,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AELLM/gemma-2-lyco-infinity-9b",
+      "provider": "AELLM",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 39.79,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-34B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 37.62,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "Aashraf995/Creative-7B-nerd",
+      "provider": "Aashraf995",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 37.08,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-9B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 36.95,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-34B-200K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 36.02,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-34B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 35.54,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AIDC-AI/Marco-o1",
+      "provider": "AIDC-AI",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 34.84,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AALF/FuseChat-Llama-3.1-8B-SFT-preview",
+      "provider": "AALF",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 32.54,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-9B-Chat-16K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 31.5,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AALF/FuseChat-Llama-3.1-8B-Instruct-preview",
+      "provider": "AALF",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 30.85,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-9B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 30.5,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1TuanPham/T-VisStar-7B-v0.1",
+      "provider": "1TuanPham",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 30.24,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1TuanPham/T-VisStar-v0.1",
+      "provider": "1TuanPham",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 30.24,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "3rd-Degree-Burn/L-3.1-Science-Writer-8B",
+      "provider": "3rd-Degree-Burn",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 29.2,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-9B-32K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 28.94,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-9B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 27.63,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-9B-200K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 26.49,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-Coder-9B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 25.94,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AGI-0/smartllama3.1-8B-001",
+      "provider": "AGI-0",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 24.86,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-6B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 23.68,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-6B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 22.03,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "3rd-Degree-Burn/Llama-Squared-8B",
+      "provider": "3rd-Degree-Burn",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 21.28,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-6B-200K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 20.15,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-6B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 19.41,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AGI-0/Artificium-llama3.1-8B-001",
+      "provider": "AGI-0",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 19.35,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI-MO/NuminaMath-7B-CoT",
+      "provider": "AI-MO",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 19.15,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI-Sweden-Models/Llama-3-8B-instruct",
+      "provider": "AI-Sweden-Models",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 18.39,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-6B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 17.0,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI-MO/NuminaMath-7B-TIR",
+      "provider": "AI-MO",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 16.87,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AALF/gemma-2-27b-it-SimPO-37K",
+      "provider": "AALF",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 15.31,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AALF/gemma-2-27b-it-SimPO-37K-100steps",
+      "provider": "AALF",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 15.26,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "0-hero/Matter-0.2-7B-DPO",
+      "provider": "0-hero",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 10.06,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "3rd-Degree-Burn/Llama-3.1-8B-Squareroot",
+      "provider": "3rd-Degree-Burn",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 8.62,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AGI-0/Art-v0-3B",
+      "provider": "AGI-0",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 8.03,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI4free/Dhanishtha",
+      "provider": "AI4free",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 7.94,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI-Sweden-Models/gpt-sw3-40b",
+      "provider": "AI-Sweden-Models",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 6.89,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "3rd-Degree-Burn/Llama-3.1-8B-Squareroot-v1",
+      "provider": "3rd-Degree-Burn",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 6.52,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI4free/t2",
+      "provider": "AI4free",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "BBH",
+      "score": 2.13,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1024m/PHI-4-Hindi",
+      "provider": "1024m",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 19.69,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-9B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 17.23,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1-800-LLMs/Qwen-2.5-14B-Hindi-Custom-Instruct",
+      "provider": "1-800-LLMs",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 16.0,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-34B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 15.55,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-34B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 15.44,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-34B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 15.32,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-34B-32K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 15.1,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1-800-LLMs/Qwen-2.5-14B-Hindi",
+      "provider": "1-800-LLMs",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 14.99,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-9B-32K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 14.54,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-34B-200K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 14.21,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "Aashraf995/Gemma-Evo-10B",
+      "provider": "Aashraf995",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 13.87,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1024m/QWEN-14B-B100",
+      "provider": "1024m",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 13.42,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "152334H/miqu-1-70b-sf",
+      "provider": "152334H",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 13.42,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-34B-Chat-16K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 11.74,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-34B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 11.74,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-9B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 11.3,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AELLM/gemma-2-aeria-infinity-9b",
+      "provider": "AELLM",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 11.19,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AELLM/gemma-2-lyco-infinity-9b",
+      "provider": "AELLM",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 10.4,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "4season/final_model_test_v2",
+      "provider": "4season",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 10.29,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "Aashraf995/Creative-7B-nerd",
+      "provider": "Aashraf995",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 10.18,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-9B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 9.06,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-9B-200K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 8.72,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-6B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 8.5,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-9B-Chat-16K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 7.83,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AGI-0/smartllama3.1-8B-001",
+      "provider": "AGI-0",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 7.49,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AALF/FuseChat-Llama-3.1-8B-Instruct-preview",
+      "provider": "AALF",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 7.38,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AALF/FuseChat-Llama-3.1-8B-SFT-preview",
+      "provider": "AALF",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 7.27,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-6B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 6.94,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-6B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 5.93,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AALF/gemma-2-27b-it-SimPO-37K-100steps",
+      "provider": "AALF",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 5.15,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1TuanPham/T-VisStar-7B-v0.1",
+      "provider": "1TuanPham",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 4.7,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1TuanPham/T-VisStar-v0.1",
+      "provider": "1TuanPham",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 4.7,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-6B-200K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 4.25,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AALF/gemma-2-27b-it-SimPO-37K",
+      "provider": "AALF",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 4.03,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "3rd-Degree-Burn/L-3.1-Science-Writer-8B",
+      "provider": "3rd-Degree-Burn",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 3.24,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "3rd-Degree-Burn/Llama-Squared-8B",
+      "provider": "3rd-Degree-Burn",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 2.91,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-6B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 2.57,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AGI-0/Artificium-llama3.1-8B-001",
+      "provider": "AGI-0",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 2.13,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI-MO/NuminaMath-7B-CoT",
+      "provider": "AI-MO",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 2.13,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI-Sweden-Models/Llama-3-8B-instruct",
+      "provider": "AI-Sweden-Models",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 2.13,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "0-hero/Matter-0.2-7B-DPO",
+      "provider": "0-hero",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 1.23,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AGI-0/Art-v0-3B",
+      "provider": "AGI-0",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 1.23,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AIDC-AI/Marco-o1",
+      "provider": "AIDC-AI",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 1.23,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI-MO/NuminaMath-7B-TIR",
+      "provider": "AI-MO",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 1.12,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI4free/t2",
+      "provider": "AI4free",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 1.01,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "3rd-Degree-Burn/Llama-3.1-8B-Squareroot",
+      "provider": "3rd-Degree-Burn",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 0.89,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "3rd-Degree-Burn/Llama-3.1-8B-Squareroot-v1",
+      "provider": "3rd-Degree-Burn",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 0.78,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI4free/Dhanishtha",
+      "provider": "AI4free",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 0.34,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-Coder-9B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 0.0,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI-Sweden-Models/gpt-sw3-40b",
+      "provider": "AI-Sweden-Models",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "GPQA",
+      "score": 0.0,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1024m/QWEN-14B-B100",
+      "provider": "1024m",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 41.92,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1-800-LLMs/Qwen-2.5-14B-Hindi",
+      "provider": "1-800-LLMs",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 36.27,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "Aashraf995/Gemma-Evo-10B",
+      "provider": "Aashraf995",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 34.33,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-34B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 33.36,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AELLM/gemma-2-aeria-infinity-9b",
+      "provider": "AELLM",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 31.92,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1-800-LLMs/Qwen-2.5-14B-Hindi-Custom-Instruct",
+      "provider": "1-800-LLMs",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 31.02,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AELLM/gemma-2-lyco-infinity-9b",
+      "provider": "AELLM",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 30.05,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "Aashraf995/Creative-7B-nerd",
+      "provider": "Aashraf995",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 29.98,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-9B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 29.53,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-34B-Chat-16K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 29.4,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AALF/FuseChat-Llama-3.1-8B-SFT-preview",
+      "provider": "AALF",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 29.23,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "152334H/miqu-1-70b-sf",
+      "provider": "152334H",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 29.1,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AALF/FuseChat-Llama-3.1-8B-Instruct-preview",
+      "provider": "AALF",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 28.57,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AIDC-AI/Marco-o1",
+      "provider": "AIDC-AI",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 27.64,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1024m/PHI-4-Hindi",
+      "provider": "1024m",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 27.49,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-34B-32K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 26.73,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-34B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 25.65,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-34B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 24.23,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-9B-Chat-16K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 23.77,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "4season/final_model_test_v2",
+      "provider": "4season",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 23.09,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-6B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 22.78,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-34B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 22.37,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-9B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 22.15,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "3rd-Degree-Burn/L-3.1-Science-Writer-8B",
+      "provider": "3rd-Degree-Burn",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 21.09,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AGI-0/smartllama3.1-8B-001",
+      "provider": "AGI-0",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 20.42,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-34B-200K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 20.01,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-9B-32K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 19.81,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AGI-0/Artificium-llama3.1-8B-001",
+      "provider": "AGI-0",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 19.49,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1TuanPham/T-VisStar-7B-v0.1",
+      "provider": "1TuanPham",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 19.14,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1TuanPham/T-VisStar-v0.1",
+      "provider": "1TuanPham",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 19.14,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-9B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 17.81,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-9B-200K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 17.73,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-Coder-9B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 16.99,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-6B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 16.75,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI-MO/NuminaMath-7B-CoT",
+      "provider": "AI-MO",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 16.12,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI-Sweden-Models/Llama-3-8B-instruct",
+      "provider": "AI-Sweden-Models",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 14.34,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI-MO/NuminaMath-7B-TIR",
+      "provider": "AI-MO",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 14.18,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-6B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 14.12,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-6B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 13.61,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "3rd-Degree-Burn/Llama-Squared-8B",
+      "provider": "3rd-Degree-Burn",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 12.43,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AGI-0/Art-v0-3B",
+      "provider": "AGI-0",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 12.13,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-6B-200K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 12.0,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI4free/t2",
+      "provider": "AI4free",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 11.33,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI4free/Dhanishtha",
+      "provider": "AI4free",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 11.25,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "3rd-Degree-Burn/Llama-3.1-8B-Squareroot",
+      "provider": "3rd-Degree-Burn",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 11.22,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AALF/gemma-2-27b-it-SimPO-37K-100steps",
+      "provider": "AALF",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 10.25,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AALF/gemma-2-27b-it-SimPO-37K",
+      "provider": "AALF",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 9.51,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "0-hero/Matter-0.2-7B-DPO",
+      "provider": "0-hero",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 8.91,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "3rd-Degree-Burn/Llama-3.1-8B-Squareroot-v1",
+      "provider": "3rd-Degree-Burn",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 8.04,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI-Sweden-Models/gpt-sw3-40b",
+      "provider": "AI-Sweden-Models",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "HF Avg",
+      "score": 4.87,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1024m/QWEN-14B-B100",
+      "provider": "1024m",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 77.62,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AELLM/gemma-2-aeria-infinity-9b",
+      "provider": "AELLM",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 75.94,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "Aashraf995/Gemma-Evo-10B",
+      "provider": "Aashraf995",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 73.32,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AELLM/gemma-2-lyco-infinity-9b",
+      "provider": "AELLM",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 73.16,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AALF/FuseChat-Llama-3.1-8B-SFT-preview",
+      "provider": "AALF",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 72.81,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AALF/FuseChat-Llama-3.1-8B-Instruct-preview",
+      "provider": "AALF",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 71.9,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-34B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 60.67,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-9B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 60.46,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1-800-LLMs/Qwen-2.5-14B-Hindi",
+      "provider": "1-800-LLMs",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 58.26,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AGI-0/Artificium-llama3.1-8B-001",
+      "provider": "AGI-0",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 52.48,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "152334H/miqu-1-70b-sf",
+      "provider": "152334H",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 51.82,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-6B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 51.45,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-Coder-9B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 48.17,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AIDC-AI/Marco-o1",
+      "provider": "AIDC-AI",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 47.71,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "Aashraf995/Creative-7B-nerd",
+      "provider": "Aashraf995",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 47.22,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-34B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 46.99,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-34B-Chat-16K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 45.64,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "3rd-Degree-Burn/L-3.1-Science-Writer-8B",
+      "provider": "3rd-Degree-Burn",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 42.63,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-9B-Chat-16K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 42.14,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI4free/t2",
+      "provider": "AI4free",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 38.67,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1TuanPham/T-VisStar-7B-v0.1",
+      "provider": "1TuanPham",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 36.07,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1TuanPham/T-VisStar-v0.1",
+      "provider": "1TuanPham",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 36.07,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AGI-0/smartllama3.1-8B-001",
+      "provider": "AGI-0",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 35.18,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-6B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 33.95,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "0-hero/Matter-0.2-7B-DPO",
+      "provider": "0-hero",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 33.03,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AGI-0/Art-v0-3B",
+      "provider": "AGI-0",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 31.92,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "4season/final_model_test_v2",
+      "provider": "4season",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 31.91,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-34B-32K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 31.19,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1-800-LLMs/Qwen-2.5-14B-Hindi-Custom-Instruct",
+      "provider": "1-800-LLMs",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 30.77,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-34B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 30.46,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-9B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 29.36,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-6B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 28.93,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "3rd-Degree-Burn/Llama-3.1-8B-Squareroot-v1",
+      "provider": "3rd-Degree-Burn",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 28.92,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-34B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 28.41,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI-MO/NuminaMath-7B-TIR",
+      "provider": "AI-MO",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 27.56,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "3rd-Degree-Burn/Llama-Squared-8B",
+      "provider": "3rd-Degree-Burn",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 27.55,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-9B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 27.09,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI-MO/NuminaMath-7B-CoT",
+      "provider": "AI-MO",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 26.89,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-6B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 26.17,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AALF/gemma-2-27b-it-SimPO-37K-100steps",
+      "provider": "AALF",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 25.68,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI4free/Dhanishtha",
+      "provider": "AI4free",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 24.51,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AALF/gemma-2-27b-it-SimPO-37K",
+      "provider": "AALF",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 24.07,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI-Sweden-Models/Llama-3-8B-instruct",
+      "provider": "AI-Sweden-Models",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 24.01,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-9B-200K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 23.27,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-9B-32K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 23.03,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "3rd-Degree-Burn/Llama-3.1-8B-Squareroot",
+      "provider": "3rd-Degree-Burn",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 22.13,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-34B-200K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 15.42,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI-Sweden-Models/gpt-sw3-40b",
+      "provider": "AI-Sweden-Models",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 14.7,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-6B-200K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 8.43,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1024m/PHI-4-Hindi",
+      "provider": "1024m",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "IFEval",
+      "score": 0.82,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1024m/QWEN-14B-B100",
+      "provider": "1024m",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 54.38,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AIDC-AI/Marco-o1",
+      "provider": "AIDC-AI",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 37.46,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1-800-LLMs/Qwen-2.5-14B-Hindi",
+      "provider": "1-800-LLMs",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 33.31,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "Aashraf995/Creative-7B-nerd",
+      "provider": "Aashraf995",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 31.65,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1-800-LLMs/Qwen-2.5-14B-Hindi-Custom-Instruct",
+      "provider": "1-800-LLMs",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 31.12,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-34B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 27.72,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI-MO/NuminaMath-7B-CoT",
+      "provider": "AI-MO",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 26.96,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "3rd-Degree-Burn/Llama-3.1-8B-Squareroot",
+      "provider": "3rd-Degree-Burn",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 26.59,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI4free/Dhanishtha",
+      "provider": "AI4free",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 25.6,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AALF/FuseChat-Llama-3.1-8B-Instruct-preview",
+      "provider": "AALF",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 24.77,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AGI-0/Art-v0-3B",
+      "provider": "AGI-0",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 24.62,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1024m/PHI-4-Hindi",
+      "provider": "1024m",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 23.34,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-9B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 22.58,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AALF/FuseChat-Llama-3.1-8B-SFT-preview",
+      "provider": "AALF",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 22.51,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "Aashraf995/Gemma-Evo-10B",
+      "provider": "Aashraf995",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 22.28,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AELLM/gemma-2-aeria-infinity-9b",
+      "provider": "AELLM",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 21.45,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-34B-Chat-16K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 21.37,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI4free/t2",
+      "provider": "AI4free",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 18.96,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-9B-Chat-16K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 17.82,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AELLM/gemma-2-lyco-infinity-9b",
+      "provider": "AELLM",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 17.07,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-6B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 16.24,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI-MO/NuminaMath-7B-TIR",
+      "provider": "AI-MO",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 16.09,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-34B-32K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 15.41,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-34B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 15.33,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AGI-0/Artificium-llama3.1-8B-001",
+      "provider": "AGI-0",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 13.6,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AGI-0/smartllama3.1-8B-001",
+      "provider": "AGI-0",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 12.99,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "152334H/miqu-1-70b-sf",
+      "provider": "152334H",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 12.46,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-9B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 11.4,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-9B-32K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 10.8,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "3rd-Degree-Burn/L-3.1-Science-Writer-8B",
+      "provider": "3rd-Degree-Burn",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 10.35,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "3rd-Degree-Burn/Llama-3.1-8B-Squareroot-v1",
+      "provider": "3rd-Degree-Burn",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 8.84,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "4season/final_model_test_v2",
+      "provider": "4season",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 8.38,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-6B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 6.65,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-9B-200K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 6.65,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-34B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 6.27,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-34B-200K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 5.74,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1TuanPham/T-VisStar-7B-v0.1",
+      "provider": "1TuanPham",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 5.74,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1TuanPham/T-VisStar-v0.1",
+      "provider": "1TuanPham",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 5.74,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "3rd-Degree-Burn/Llama-Squared-8B",
+      "provider": "3rd-Degree-Burn",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 5.74,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-9B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 5.59,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-34B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 5.14,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-Coder-9B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 4.0,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI-Sweden-Models/Llama-3-8B-instruct",
+      "provider": "AI-Sweden-Models",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 3.85,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AALF/gemma-2-27b-it-SimPO-37K-100steps",
+      "provider": "AALF",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 2.11,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-6B-200K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 1.81,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI-Sweden-Models/gpt-sw3-40b",
+      "provider": "AI-Sweden-Models",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 1.74,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-6B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 1.59,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "0-hero/Matter-0.2-7B-DPO",
+      "provider": "0-hero",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 1.44,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-6B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 1.36,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AALF/gemma-2-27b-it-SimPO-37K",
+      "provider": "AALF",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MATH Lvl 5",
+      "score": 1.28,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1-800-LLMs/Qwen-2.5-14B-Hindi",
+      "provider": "1-800-LLMs",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 47.36,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1024m/PHI-4-Hindi",
+      "provider": "1024m",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 47.1,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1024m/QWEN-14B-B100",
+      "provider": "1024m",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 46.43,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1-800-LLMs/Qwen-2.5-14B-Hindi-Custom-Instruct",
+      "provider": "1-800-LLMs",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 46.26,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-34B-32K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 41.21,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-34B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 40.73,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-34B-Chat-16K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 39.38,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-34B-200K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 39.27,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-34B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 39.12,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "Aashraf995/Creative-7B-nerd",
+      "provider": "Aashraf995",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 38.8,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-34B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 37.91,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "Aashraf995/Gemma-Evo-10B",
+      "provider": "Aashraf995",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 36.39,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "152334H/miqu-1-70b-sf",
+      "provider": "152334H",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 35.87,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AIDC-AI/Marco-o1",
+      "provider": "AIDC-AI",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 34.63,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-34B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 34.37,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-9B-Chat-16K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 33.26,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-9B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 33.06,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-9B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 32.4,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AELLM/gemma-2-aeria-infinity-9b",
+      "provider": "AELLM",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 31.8,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AELLM/gemma-2-lyco-infinity-9b",
+      "provider": "AELLM",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 30.96,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-9B-32K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 30.72,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AALF/FuseChat-Llama-3.1-8B-SFT-preview",
+      "provider": "AALF",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 30.48,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AALF/FuseChat-Llama-3.1-8B-Instruct-preview",
+      "provider": "AALF",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 30.36,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "3rd-Degree-Burn/L-3.1-Science-Writer-8B",
+      "provider": "3rd-Degree-Burn",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 29.44,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-9B-200K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 29.13,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-9B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 28.6,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "4season/final_model_test_v2",
+      "provider": "4season",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 28.09,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AGI-0/smartllama3.1-8B-001",
+      "provider": "AGI-0",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 27.63,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1TuanPham/T-VisStar-7B-v0.1",
+      "provider": "1TuanPham",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 24.56,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "1TuanPham/T-VisStar-v0.1",
+      "provider": "1TuanPham",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 24.56,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-6B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 24.37,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AGI-0/Artificium-llama3.1-8B-001",
+      "provider": "AGI-0",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 24.24,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-1.5-6B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 23.82,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-6B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 22.9,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-6B",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 22.12,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI-MO/NuminaMath-7B-CoT",
+      "provider": "AI-MO",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 20.76,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-6B-200K",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 20.49,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI-MO/NuminaMath-7B-TIR",
+      "provider": "AI-MO",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 19.25,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI-Sweden-Models/Llama-3-8B-instruct",
+      "provider": "AI-Sweden-Models",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 17.75,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "01-ai/Yi-Coder-9B-Chat",
+      "provider": "01-ai",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 15.84,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "3rd-Degree-Burn/Llama-Squared-8B",
+      "provider": "3rd-Degree-Burn",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 15.18,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AALF/gemma-2-27b-it-SimPO-37K-100steps",
+      "provider": "AALF",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 12.5,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AALF/gemma-2-27b-it-SimPO-37K",
+      "provider": "AALF",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 10.79,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "3rd-Degree-Burn/Llama-3.1-8B-Squareroot",
+      "provider": "3rd-Degree-Burn",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 8.33,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI4free/Dhanishtha",
+      "provider": "AI4free",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 7.15,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI-Sweden-Models/gpt-sw3-40b",
+      "provider": "AI-Sweden-Models",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 3.06,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AGI-0/Art-v0-3B",
+      "provider": "AGI-0",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 1.98,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "0-hero/Matter-0.2-7B-DPO",
+      "provider": "0-hero",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 1.82,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "AI4free/t2",
+      "provider": "AI4free",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 1.6,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "3rd-Degree-Burn/Llama-3.1-8B-Squareroot-v1",
+      "provider": "3rd-Degree-Burn",
+      "source": "Open LLM Leaderboard",
+      "category": "General",
+      "metric": "MMLU-PRO",
+      "score": 1.41,
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    },
+    {
+      "model": "ExpeRepair-v1.0 + Claude 4 Sonnet",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 60.33,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Refact.ai Agent",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 60.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "KGCompass + Claude 4 Sonnet (20250514)",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 58.33,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SWE-agent + Claude 4 Sonnet",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 56.67,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Isoform",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 55.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SemAgent_Multi-v1.0",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 51.67,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Isea",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 51.33,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "EntroPO + R2E + Qwen3-Coder-30B-A3B-Instruct",
+      "provider": "Alibaba",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 49.67,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Blackbox AI Agent",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 49.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Codev",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 49.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Gru(2024-12-08)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 48.67,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Globant Code Fixer Agent",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 48.33,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "ExpeRepair-v1.0",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 48.33,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SWE-agent + Claude 3.7 Sonnet",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 48.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "devlo",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 47.33,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "DARS Agent",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 47.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "KGCompass + Claude 3.5 Sonnet (20241022)",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 46.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Kodu-v1 + Claude-3.5 Sonnet (20241022)",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 44.67,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "CodeFuse-CGM",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 44.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "CodeStory Aide + Mixed Models",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 43.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Lingxi",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 42.67,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "OpenHands + CodeAct v2.1 (claude-3-5-sonnet-20241022)",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 41.67,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Codart AI",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 41.67,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "PatchKitty-0.9 + Claude-3.5 Sonnet (20241022)",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 41.33,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Composio SWE-Kit (2024-10-30)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 41.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "OrcaLoca + Agentless-1.5 + Claude-3.5 Sonnet (20241022)",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 41.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Agentless-1.5 + Claude-3.5 Sonnet (20241022)",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 40.67,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "OpenCSG Starship Agentic Coder + GPT 4 (0806)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 39.67,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Bytedance MarsCode Agent",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 39.33,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Moatless Tools + Claude 3.5 Sonnet (20241022)",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 39.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Honeycomb",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 38.33,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "AbanteAI MentatBot + GPT 4o (2024-05-13)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 38.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Patched.Codes Patchwork",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 37.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "KGCompass + DeepSeek V3",
+      "provider": "DeepSeek",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 36.67,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "AppMap Navie v2",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 36.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Gru(2024-08-11)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 35.67,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "CodeFuse-AAIS",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 35.67,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Bytedance MarsCode Agent + GPT 4o (2024-05-13)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 34.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SuperCoder2.0",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 34.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Alibaba Lingma Agent",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 33.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Agentless Lite + O3 Mini (20250214)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 32.33,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Agentless-1.5 + GPT 4o (2024-05-13)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 32.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Factory Code Droid",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 31.33,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "CodeShellTester + GPT 4o (2024-05-13)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 31.33,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "AutoCodeRover (v20240620) + GPT 4o (2024-05-13)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 30.67,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Moatless Tools + Deepseek V3",
+      "provider": "DeepSeek",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 30.67,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Aegis - o3-mini_1.0",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 30.33,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "AIGCode Infant-Coder(2024-08-30)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 30.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Kortix AI (claude-3-5-sonnet-20241022)",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 30.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Amazon Q Developer Agent (v20240719-dev)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 29.67,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Agentless + RepoGraph + GPT-4o",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 29.67,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "CodeR + GPT 4 (1106)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 28.33,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "reproducedRG",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 28.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SIMA + GPT 4o (2024-05-13)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 27.67,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "MASAI + GPT 4o (2024-05-13)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 27.33,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Agentless + GPT 4o (2024-05-13)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 27.33,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "IBM Research Agent-101",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 26.67,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Moatless Tools + Claude 3.5 Sonnet",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 26.67,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "OpenHands + CodeAct v1.8",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 26.67,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Aider + GPT 4o & Claude 3 Opus",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 26.33,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "HyperAgent",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 25.33,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Moatless Tools + GPT 4o (2024-05-13)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 24.67,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SWE-Fixer (Qwen2.5-7b retriever + Qwen2.5-72b editor)",
+      "provider": "Alibaba",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 24.67,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "OpenCSG StarShip CodeGenAgent + GPT 4 (0613)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 23.67,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "IBM AI Agent SWE-1.0 (with open LLMs)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 23.67,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SWE-Fixer (Qwen2.5-7b retriever + Qwen2.5-72b editor) 20241128",
+      "provider": "Alibaba",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 23.33,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SWE-agent + Claude 3.5 Sonnet",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 23.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "AppMap Navie + GPT 4o (2024-05-13)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 21.67,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Bytedance AutoSE (based on SWE-Agent) + GPT4/GPT4o Mixed (20240828)",
+      "provider": "Bytedance AutoSE (based on SWE-Agent) + GPT4",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 21.67,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Amazon Q Developer Agent (v20240430-dev)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 20.33,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "AutoCodeRover (v20240408) + GPT 4 (0125)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 19.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SWE-agent + GPT 4o (2024-05-13)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 18.33,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SWE-agent + GPT 4 (1106)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 18.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "MCTS-Refine-7B",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 16.33,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SWE-agent + Claude 3 Opus",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 11.67,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "RAG + Claude 3 Opus",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 4.33,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "RAG + Claude 2",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 3.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "RAG + GPT 4 (1106)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 2.67,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "RAG + SWE-Llama 7B",
+      "provider": "Meta",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 1.33,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "RAG + SWE-Llama 13B",
+      "provider": "Meta",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 1.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "RAG + ChatGPT 3.5",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Lite)",
+      "score": 0.33,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Gemini 3 Flash",
+      "provider": "Google",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multilingual)",
+      "score": 72.7,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Claude 4.6 Opus",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multilingual)",
+      "score": 72.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Claude 4.5 Opus",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multilingual)",
+      "score": 70.7,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "GLM 5",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multilingual)",
+      "score": 69.7,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Gemini 3 Pro",
+      "provider": "Google",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multilingual)",
+      "score": 68.7,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "MiniMax M2.5",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multilingual)",
+      "score": 68.3,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Kimi K2.5",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multilingual)",
+      "score": 67.3,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Claude 4.5 Sonnet",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multilingual)",
+      "score": 67.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "GPT 5.2 (high)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multilingual)",
+      "score": 66.7,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "GPT 5.2 Codex",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multilingual)",
+      "score": 66.3,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Claude 4.5 Haiku",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multilingual)",
+      "score": 64.7,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "DeepSeek V3.2",
+      "provider": "DeepSeek",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multilingual)",
+      "score": 59.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "GPT 5 mini",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multilingual)",
+      "score": 39.7,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "GUIRepair + o3 (2025-04-16)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multimodal)",
+      "score": 35.98,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Codefuse_Pycfuse_SVR",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multimodal)",
+      "score": 35.98,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Refact.ai Agent",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multimodal)",
+      "score": 35.59,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "OpenHands-Versa (Claude-Sonnet 4)",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multimodal)",
+      "score": 34.43,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "GUIRepair + o4-mini (2025-04-16)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multimodal)",
+      "score": 33.85,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "OpenHands-Versa (Claude-3.7 Sonnet)",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multimodal)",
+      "score": 31.33,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "GUIRepair + GPT 4.1 (2025-04-14)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multimodal)",
+      "score": 31.14,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Zencoder (2025-04-01)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multimodal)",
+      "score": 30.56,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "GUIRepair + GPT 4o (2024-08-06)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multimodal)",
+      "score": 30.37,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Globant Code Fixer Agent",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multimodal)",
+      "score": 29.59,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Zencoder (2025-03-10)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multimodal)",
+      "score": 27.08,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Agentless Lite + Claude-3.5 Sonnet",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multimodal)",
+      "score": 25.34,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SWE-agent Multimodal + GPT 4o (2024-08-06)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multimodal)",
+      "score": 12.19,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SWE-agent + Claude Sonnet 3.5",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multimodal)",
+      "score": 12.19,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SWE-agent JavaScript + Claude Sonnet 3.5",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multimodal)",
+      "score": 11.99,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SWE-agent + GPT 4o (2024-08-06)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multimodal)",
+      "score": 11.99,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SWE-agent Multimodal + Claude 3.5 Sonnet",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multimodal)",
+      "score": 11.41,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SWE-agent JavaScript + GPT 4o (2024-08-06)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multimodal)",
+      "score": 9.28,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Agentless + Claude 3.5 Sonnet",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multimodal)",
+      "score": 6.19,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "RAG + GPT 4o (2024-08-06)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multimodal)",
+      "score": 6.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "RAG + Claude 3.5 Sonnet",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multimodal)",
+      "score": 5.03,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Agentless + GPT 4o (2024-08-06)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Multimodal)",
+      "score": 3.09,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Sonar Foundation Agent + Claude 4.5 Opus",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Test)",
+      "score": 52.62,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Salesforce AI Research SAGE (bash-only)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Test)",
+      "score": 44.25,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Atlassian Rovo Dev (2025-06-05)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Test)",
+      "score": 41.98,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Amazon Q Developer Agent (v20250405-dev)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Test)",
+      "score": 37.1,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SWE-agent 1.0 (Claude 3.7 Sonnet)",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Test)",
+      "score": 33.83,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Amazon Q Developer Agent (v20241202-dev)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Test)",
+      "score": 29.99,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "OpenHands + CodeAct v2.1 (claude-3-5-sonnet-20241022)",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Test)",
+      "score": 29.38,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "AutoCodeRover-v2.0 (Claude-3.5-Sonnet-20241022)",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Test)",
+      "score": 24.89,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Honeycomb",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Test)",
+      "score": 22.06,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Amazon Q Developer Agent (v20240719-dev)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Test)",
+      "score": 19.75,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Factory Code Droid",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Test)",
+      "score": 19.27,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "AutoCodeRover (v20240620) + GPT 4o (2024-05-13)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Test)",
+      "score": 18.83,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SWE-agent + Claude 3.5 Sonnet",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Test)",
+      "score": 18.13,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "AppMap Navie + GPT 4o (2024-05-13)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Test)",
+      "score": 14.6,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Amazon Q Developer Agent (v20240430-dev)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Test)",
+      "score": 13.82,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SWE-agent + GPT 4 (1106)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Test)",
+      "score": 12.47,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SWE-agent + GPT 4o (2024-05-13)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Test)",
+      "score": 11.99,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SWE-agent + Claude 3 Opus",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Test)",
+      "score": 10.51,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "RAG + Claude 3 Opus",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Test)",
+      "score": 3.79,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "RAG + Claude 2",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Test)",
+      "score": 1.96,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "RAG + GPT 4 (1106)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Test)",
+      "score": 1.31,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "RAG + SWE-Llama 13B",
+      "provider": "Meta",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Test)",
+      "score": 0.7,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "RAG + SWE-Llama 7B",
+      "provider": "Meta",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Test)",
+      "score": 0.7,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "RAG + ChatGPT 3.5",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Test)",
+      "score": 0.17,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Sonar Foundation Agent + Claude 4.5 Opus",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 79.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "live-SWE-agent + Claude 4.5 Opus medium (20251101)",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 79.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "TRAE + Doubao-Seed-Code",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 78.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "live-SWE-agent + Gemini 3 Pro Preview (2025-11-18)",
+      "provider": "Google",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 77.4,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "EPAM AI/Run Developer Agent v20250719 + Claude 4 Sonnet",
+      "provider": "EPAM AI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 76.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Atlassian Rovo Dev (2025-09-02)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 76.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Claude 4.5 Opus (high)",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 76.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "ACoder",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 76.4,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Gemini 3 Flash (high)",
+      "provider": "Google",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 75.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "MiniMax M2.5 (high)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 75.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Warp",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 75.6,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Claude 4.6 Opus",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 75.6,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "TRAE + Claude Sonnet 4 + Opus 4 + Sonnet 3.7 + Gemini 2.5 Pro",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 75.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Harness AI",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 74.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Sonar Foundation Agent + Claude 4.5 Sonnet",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 74.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Lingxi-v1.5_claude-4-sonnet-20250514",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 74.6,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "JoyCode + Claude 4 Sonnet + GPT-4.1",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 74.6,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Refact.ai Agent + Claude 4 Sonnet + o4-mini",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 74.4,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Prometheus-v1.2.1 + GPT-5",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 74.4,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Claude 4.5 Opus (20251101) (medium)",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 74.4,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Gemini 3 Pro Preview (2025-11-18)",
+      "provider": "Google",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 74.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Salesforce AI Research SAGE (OpenHands)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 73.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Tools + Claude 4 Opus (2025-05-22)",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 73.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Salesforce AI Research SAGE (bash-only)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 73.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "GLM 5 (high)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 72.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "GPT 5.2 (high)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 72.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "GPT 5.2 Codex",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 72.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Tools + Claude 4 Sonnet (2025-05-22)",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 72.4,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "OpenHands + GPT-5",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 71.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "GPT 5.2 (2025-12-11) (high)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 71.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Claude 4.5 Sonnet (high)",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 71.4,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Bloop",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 71.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Qodo Command",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 71.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Prometheus-v1.2 + GPT-5",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 71.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Lingxi v1.5 x Kimi K2",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 71.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Moatless Tools + Claude 4 Sonnet",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 70.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Kimi K2.5 (high)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 70.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "TRAE",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 70.6,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Claude 4.5 Sonnet (20250929)",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 70.6,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Refact.ai Agent",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 70.4,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "OpenHands + Claude 4 Sonnet",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 70.4,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Augment Agent v1",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 70.4,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "devlo",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 70.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Zencoder (2025-04-30)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 70.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "DeepSeek V3.2 (high)",
+      "provider": "DeepSeek",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 70.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "OpenHands + Qwen3-Coder-480B-A35B-Instruct",
+      "provider": "Alibaba",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 69.6,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Gemini 3 Pro",
+      "provider": "Google",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 69.6,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "GPT 5.2 (2025-12-11)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 69.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Nemotron-CORTEXA",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 68.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "GLM-4.6",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 68.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Claude 4 Opus (20250514)",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 67.6,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SWE-agent + Claude 4 Sonnet",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 66.6,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Claude 4.5 Haiku (high)",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 66.6,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Aime-coder v1 + Anthopic Claude 3.7 Sonnet",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 66.4,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "GPT 5.1 (2025-11-13) (medium)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 66.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "GPT 5.1 Codex (medium)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 66.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "OpenHands",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 65.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Augment Agent v0",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 65.4,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Amazon Q Developer Agent (v20250405-dev)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 65.4,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "OpenHands + Kimi K2",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 65.4,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "GPT 5 (2025-08-07) (medium)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 65.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Claude 4 Sonnet (20250514)",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 64.93,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "W&B Programmer O1 crosscheck5",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 64.6,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "PatchPilot-v1.1",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 64.6,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "GLM-4.5",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 64.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "AgentScope",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 63.4,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Kimi K2 Thinking",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 63.4,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Tools + Claude 3.7 Sonnet (2025-02-24)",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 63.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Blackbox AI Agent",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 62.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "EPAM AI/Run Developer Agent v20250219 + Anthopic Claude 3.5 Sonnet",
+      "provider": "EPAM AI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 62.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SWE-agent + Claude 3.7 Sonnet w/ Review Heavy",
+      "provider": "SWE-agent + Claude 3.7 Sonnet w",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 62.4,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "CodeStory Midwit Agent + swe-search",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 62.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "MiniMax M2",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 61.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "OpenHands + 4x Scaled (2024-02-03)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 60.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "EntroPO + R2E + Qwen3-Coder-30B-A3B-Instruct",
+      "provider": "Alibaba",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 60.4,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Learn-by-interact",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 60.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "DeepSeek V3.2 Reasoner",
+      "provider": "DeepSeek",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 60.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "GPT 5 mini (2025-08-07) (medium)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 59.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "DeepSWE-Preview + TTS(Bo16)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 58.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "o3 (2025-04-16)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 58.4,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Emergent E1 (v2024-12-23)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 57.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Gru(2024-12-08)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 57.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Artemis Agent v2 (2025-09-24)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 57.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SWE-Rizzo",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 56.6,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Devstral Small (2512)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 56.4,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "GPT 5 mini",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 56.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "EPAM AI/Run Developer Agent v20241212 + Anthopic Claude 3.5 Sonnet",
+      "provider": "EPAM AI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 55.4,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Qwen3-Coder 480B/A35B Instruct",
+      "provider": "Qwen3-Coder 480B",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 55.4,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "GLM 4.6 (T=1)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 55.4,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Amazon Q Developer Agent (v20241202-dev)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 55.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "GLM 4.5 (2025-08-22)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 54.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Devstral (2512)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 53.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "FrogBoss-32B-2510",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 53.6,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Gemini 2.5 Pro (2025-05-06)",
+      "provider": "Google",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 53.6,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "CodeSweep - SWE-agent - Kimi K2 Instruct",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 53.4,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Bracket.sh",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 53.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "OpenHands + CodeAct v2.1 (claude-3-5-sonnet-20241022)",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 53.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Claude 3.7 Sonnet (20250219)",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 52.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Google Jules + Gemini 2.0 Flash (v20241212-experimental)",
+      "provider": "Google",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 52.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Engine Labs (2024-11-25)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 51.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "AutoCodeRover-v2.1 (Claude-3.5-Sonnet-20241022)",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 51.6,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "OpenHands + Qwen3-Coder-30B-A3B-Instruct",
+      "provider": "Alibaba",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 51.6,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Agentless-1.5 + Claude-3.5 Sonnet (20241022)",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 50.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Solver (2024-10-28)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 50.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Bytedance MarsCode Agent",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 50.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "nFactorial (2024-11-05)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 49.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Tools + Claude 3.5 Sonnet (2024-10-22)",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 49.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Composio SWE-Kit (2024-10-25)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 48.6,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "AppMap Navie v2",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 47.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Skywork-SWE-32B + TTS(Bo8)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 47.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "OpenHands + DevStral Small 2505",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 46.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Emergent E1 (v2024-10-12)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 46.6,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "AutoCodeRover-v2.0 (Claude-3.5-Sonnet-20241022)",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 46.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "PatchPilot + Co-PatcheR",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 46.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Solver (2024-09-12)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 45.4,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Gru(2024-08-24)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 45.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "FrogMini-14B-2510",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 45.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "o4-mini (2025-04-16)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 45.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "CodeShellAgent + Gemini 2.0 Flash (Experimental)",
+      "provider": "Google",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 44.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Kimi K2 Instruct",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 43.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Agentless Lite + O3 Mini (20250214)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 42.4,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Amazon Nova Premier 1.0 (2025-04-30)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 42.4,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "DeepSWE-Preview",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 42.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SWE-Exp",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 42.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "nFactorial (2024-10-30)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 41.6,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "ugaiforge",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 41.6,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SWE-RL (Llama3-SWE-RL-70B + Agentless Mini) (20250226)",
+      "provider": "Meta",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 41.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Honeycomb",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 40.6,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Composio SWEkit + Claude 3.5 Sonnet (2024-10-16)",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 40.6,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Tools + Claude 3.5 Haiku",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 40.6,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Nebius AI Qwen 2.5 72B Generator + LLama 3.1 70B Critic",
+      "provider": "Meta",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 40.6,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SWE-agent + SWE-agent-LM-32B",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 40.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "EPAM AI/Run Developer Agent v20241029 + Anthopic Claude 3.5 Sonnet",
+      "provider": "EPAM AI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 39.6,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "GPT 4.1 (2025-04-14)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 39.58,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Amazon Q Developer Agent (v20240719-dev)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 38.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Agentless-1.5 + GPT 4o (2024-05-13)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 38.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "AutoCodeRover (v20240620) + GPT 4o (2024-05-13)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 38.4,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Skywork-SWE-32B",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 38.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SWE-agent + DevStral Small 2507",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 38.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Factory Code Droid",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 37.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "GPT 5 nano (2025-08-07) (medium)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 34.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SWE-agent + Claude 3.5 Sonnet",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 33.6,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SWE-Fixer (Qwen2.5-7b retriever + Qwen2.5-72b editor)",
+      "provider": "Alibaba",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 32.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "MASAI + GPT 4o (2024-06-12)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 32.6,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Artemis Agent v1 (2024-11-20)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 32.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "nFactorial (2024-10-07)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 31.6,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SWE-Fixer (Qwen2.5-7b retriever + Qwen2.5-72b editor) 20241128",
+      "provider": "Alibaba",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 30.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Lingma Agent + Lingma SWE-GPT 72b (v0925)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 28.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Gemini 2.5 Flash (2025-04-17)",
+      "provider": "Google",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 28.73,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "EPAM AI/Run Developer Agent + GPT4o",
+      "provider": "EPAM AI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 27.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "AppMap Navie + GPT 4o (2024-05-13)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 26.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "gpt-oss-120b",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 26.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "nFactorial (2024-10-01)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 25.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Amazon Q Developer Agent (v20240430-dev)",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 25.6,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Lingma Agent + Lingma SWE-GPT 72b (v0918)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 25.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "GPT 4.1 mini (2025-04-14)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 23.94,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SWE-agent + GPT 4o (2024-05-13)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 23.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "MCTS-Refine-7B",
+      "provider": "Other",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 23.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SWE-agent + GPT 4 (1106)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 22.4,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "GPT 4o (2024-11-20)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 21.62,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Llama 4 Maverick Instruct",
+      "provider": "Meta",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 21.04,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Lingma Agent + Lingma SWE-GPT 7b (v0925)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 18.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "SWE-agent + Claude 3 Opus",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 15.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Gemini 2.0 Flash",
+      "provider": "Google",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 13.52,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Lingma Agent + Lingma SWE-GPT 7b (v0918)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 10.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Llama 4 Scout Instruct",
+      "provider": "Meta",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 9.06,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "Qwen2.5-Coder 32B Instruct",
+      "provider": "Alibaba",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 9.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "RAG + Claude 3 Opus",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 7.0,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "RAG + Claude 2",
+      "provider": "Anthropic",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 4.4,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "RAG + GPT 4 (1106)",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 2.8,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "RAG + SWE-Llama 7B",
+      "provider": "Meta",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 1.4,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "RAG + SWE-Llama 13B",
+      "provider": "Meta",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 1.2,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "model": "RAG + ChatGPT 3.5",
+      "provider": "OpenAI",
+      "source": "SWE-bench",
+      "category": "Coding",
+      "metric": "SWE-bench (Verified)",
+      "score": 0.4,
+      "url": "https://www.swebench.com/"
+    }
+  ]
 }
