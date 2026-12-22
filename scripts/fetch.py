@@ -149,20 +149,20 @@ def fetch_artificial_analysis(featured, aliases, tier_priority, matrix):
     if matched_slugs:
         print("[INFO] Matched AA models:", matched_slugs)
 
+    fields = [
+        ("artificial_analysis_intelligence_index", "AA Intelligence Index (live)", "General intelligence"),
+        ("artificial_analysis_coding_index", "AA Coding Index (live)", "Agentic coding"),
+        ("artificial_analysis_agentic_index", "AA Agentic Index (live)", "Agentic coding"),
+        ("artificial_analysis_finance_and_accounting_index", "AA Finance & Accounting (live)", "Business workflows"),
+        ("artificial_analysis_strategy_and_ops_index", "AA Strategy & Ops (live)", "Business workflows"),
+        ("artificial_analysis_legal_index", "AA Legal Index (live)", "Legal work"),
+        ("artificial_analysis_healthcare_and_medical_index", "AA Healthcare Index (live)", "Healthcare"),
+        ("artificial_analysis_engineering_index", "AA Engineering Index (live)", "Agentic coding"),
+        ("artificial_analysis_economics_index", "AA Economics Index (live)", "Knowledge work"),
+    ]
+    buckets = {f: {} for f, _, _ in fields}
     for model, (_, m) in best_by_model.items():
         evals = m.get("evaluations") or {}
-        fields = [
-            ("artificial_analysis_intelligence_index", "AA Intelligence Index (live)", "General intelligence"),
-            ("artificial_analysis_coding_index", "AA Coding Index (live)", "Agentic coding"),
-            ("artificial_analysis_agentic_index", "AA Agentic Index (live)", "Agentic coding"),
-            ("artificial_analysis_finance_and_accounting_index", "AA Finance & Accounting (live)", "Business workflows"),
-            ("artificial_analysis_strategy_and_ops_index", "AA Strategy & Ops (live)", "Business workflows"),
-            ("artificial_analysis_legal_index", "AA Legal Index (live)", "Legal work"),
-            ("artificial_analysis_healthcare_and_medical_index", "AA Healthcare Index (live)", "Healthcare"),
-            ("artificial_analysis_engineering_index", "AA Engineering Index (live)", "Agentic coding"),
-            ("artificial_analysis_economics_index", "AA Economics Index (live)", "Knowledge work"),
-        ]
-        buckets = {f: {} for f, _, _ in fields}
         for field, _, _ in fields:
             val = evals.get(field)
             if isinstance(val, (int, float)):
