@@ -17,20 +17,6 @@
       }
     },
     {
-      "benchmark": "AA Intelligence Index v5.1",
-      "category": "General intelligence",
-      "source": "Artificial Analysis",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "unit": "score",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 65,
-        "Fable 5.2": 62,
-        "GPT-6.3 Astra": 61,
-        "Gemini 4 Neon": 59
-      }
-    },
-    {
       "benchmark": "FrontierCode 2.0",
       "category": "Agentic coding",
       "source": "System Card",

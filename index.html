@@ -15,6 +15,13 @@
       --win-text: #1d3512;
       --header-bg: #f1efe9;
       --accent: #2c5282;
+      --live: #1f7a3e;
+      --live-bg: #e7f4ec;
+      --snap: #2c5282;
+      --snap-bg: #e9f0f8;
+      --est: #8a5a18;
+      --est-bg: #fbf3e4;
+      --est-border: #d9b980;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -27,6 +34,13 @@
         --win-text: #c7f0c9;
         --header-bg: #1f242a;
         --accent: #7ab0ff;
+        --live: #6dd490;
+        --live-bg: #193122;
+        --snap: #86b7f5;
+        --snap-bg: #1c2838;
+        --est: #e5b869;
+        --est-bg: #2b2418;
+        --est-border: #7a5c28;
       }
     }
     * { box-sizing: border-box; }
@@ -37,17 +51,48 @@
       color: var(--text);
       line-height: 1.4;
     }
-    .wrap { max-width: 1400px; margin: 0 auto; padding: 24px 16px 56px; }
+    .wrap { max-width: 1440px; margin: 0 auto; padding: 24px 16px 56px; }
     header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: baseline;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
     h1 { margin: 0; font-size: 1.65rem; letter-spacing: -0.02em; }
     .meta { color: var(--muted); font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      border: 1px solid transparent;
+    }
+    .pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .pill-live { color: var(--live); background: var(--live-bg); }
+    .pill-live .dot { background: var(--live); }
+    .pill-snap { color: var(--snap); background: var(--snap-bg); }
+    .pill-snap .dot { background: var(--snap); }
+    .pill-est { color: var(--est); background: var(--est-bg); border-style: dashed; border-color: var(--est-border); }
+    .pill-est .dot { background: var(--est); }
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -63,7 +108,7 @@
       padding: 7px 11px;
       font-size: 0.86rem;
     }
-    input[type="search"] { min-width: 210px; }
+    input[type="search"] { min-width: 220px; }
     button { cursor: pointer; font-weight: 600; }
     button:hover { border-color: var(--accent); }
     .toolbar a {
@@ -77,6 +122,14 @@
       font-weight: 600;
     }
     .toolbar a:hover { border-color: var(--accent); }
+    .chk {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      user-select: none;
+    }
     .table-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -103,7 +156,7 @@
     }
     thead th:last-child { border-right: none; }
     thead th.bench-col {
-      min-width: 230px;
+      min-width: 255px;
       position: sticky;
       left: 0;
       z-index: 3;
@@ -114,6 +167,7 @@
       border-right: 1px solid var(--border);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
+      position: relative;
     }
     tbody td:last-child { border-right: none; }
     tbody tr:last-child td { border-bottom: none; }
@@ -123,29 +177,77 @@
       background: var(--surface);
       z-index: 1;
       white-space: normal;
-      min-width: 230px;
+      min-width: 255px;
     }
     .cat { font-weight: 700; font-size: 0.88rem; display: block; }
     .bname { font-size: 0.76rem; color: var(--muted); margin-top: 2px; display: block; }
     .bname a { color: var(--muted); text-decoration: none; }
     .bname a:hover { text-decoration: underline; color: var(--accent); }
+    .row-prov {
+      display: inline-flex;
+      gap: 4px;
+      margin-top: 3px;
+      font-size: 0.68rem;
+      font-weight: 600;
+    }
+    .tag {
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .tag-live { color: var(--live); background: var(--live-bg); }
+    .tag-snap { color: var(--snap); background: var(--snap-bg); }
+    .tag-est { color: var(--est); background: var(--est-bg); }
     td.winner {
       background: var(--win-bg);
       color: var(--win-text);
       font-weight: 800;
     }
+    td.cell-est {
+      color: var(--est);
+      background: var(--est-bg);
+      font-style: italic;
+    }
+    td.cell-est span {
+      border-bottom: 1px dashed var(--est-border);
+    }
     td.missing { color: var(--muted); opacity: 0.55; }
+    .src-dot {
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      margin-left: 5px;
+      vertical-align: middle;
+      opacity: 0.75;
+    }
+    .src-dot-live { background: var(--live); }
+    .src-dot-snap { background: var(--snap); }
     footer {
       margin-top: 14px;
       color: var(--muted);
       font-size: 0.8rem;
+      line-height: 1.5;
     }
     footer a { color: var(--muted); text-decoration: none; }
     footer a:hover { text-decoration: underline; color: var(--accent); }
+    .sources-list {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .src-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.75rem;
+    }
     @media print {
       @page { size: landscape; margin: 8mm; }
       body { background: #fff; color: #000; }
-      .toolbar { display: none !important; }
+      .toolbar, .legend { display: none !important; }
       .wrap { max-width: none; padding: 0; }
       .table-card { border: 1px solid #ccc; border-radius: 0; }
       .scroll { overflow: visible; }
@@ -162,10 +264,13 @@
       <div class="meta" id="meta">Loading…</div>
     </header>
 
+    <div class="legend" id="legend"></div>
+
     <div class="toolbar">
-      <input type="search" id="search" placeholder="Filter benchmark or category…" />
+      <input type="search" id="search" placeholder="Filter benchmark, category, or source…" />
       <select id="categoryFilter"><option value="">All categories</option></select>
-      <label style="display:flex;align-items:center;gap:6px;font-size:0.86rem;cursor:pointer;"><input type="checkbox" id="completeOnly"> Complete only (8/8)</label>
+      <label class="chk" title="Hide anchor-calibrated estimates and show only live/snapshot scores"><input type="checkbox" id="hideEstimated"> Hide estimated</label>
+      <label class="chk" title="Show only rows where every model has a visible value"><input type="checkbox" id="completeOnly"> Complete only (8/8)</label>
       <button id="exportBtn">CSV</button>
       <a id="jsonLink" href="./data/benchmarks.json" target="_blank" rel="noopener noreferrer">JSON</a>
     </div>
@@ -180,7 +285,13 @@
     </div>
 
     <footer>
-      Data includes curated snapshots and live API indices where available. Source attribution: <a href="https://artificialanalysis.ai/" target="_blank" rel="noopener noreferrer">Artificial Analysis</a>.
+      <div>
+        Precedence per cell: <strong>live</strong> (<a href="https://artificialanalysis.ai/" target="_blank" rel="noopener noreferrer">Artificial Analysis API</a>, <a href="https://epoch.ai/benchmarks" target="_blank" rel="noopener noreferrer">Epoch AI</a>, <a href="https://www.swebench.com/" target="_blank" rel="noopener noreferrer">SWE-bench</a>)
+        &gt; <strong>snapshot</strong> (verified AA &amp; system-card records)
+        &gt; <strong>estimated</strong> (<code>~</code> anchor-calibrated from matching AA domain index when unmeasured).
+        Highlighted winners are picked from observed (live/snapshot) scores.
+      </div>
+      <div class="sources-list" id="sourcesList"></div>
     </footer>
   </div>
 
@@ -190,12 +301,15 @@
 
     const els = {
       meta: document.getElementById("meta"),
+      legend: document.getElementById("legend"),
+      sourcesList: document.getElementById("sourcesList"),
       thead: document.getElementById("thead"),
       tbody: document.getElementById("tbody"),
       search: document.getElementById("search"),
       categoryFilter: document.getElementById("categoryFilter"),
-      exportBtn: document.getElementById("exportBtn"),
+      hideEstimated: document.getElementById("hideEstimated"),
       completeOnly: document.getElementById("completeOnly"),
+      exportBtn: document.getElementById("exportBtn"),
     };
 
     function esc(s) {
@@ -206,7 +320,8 @@
 
     function fmt(val, unit) {
       if (val === null || val === undefined || Number.isNaN(val)) return "—";
-      return unit === "%" ? `${val}%` : String(val);
+      if (unit === "%") return `${Number.isInteger(val) ? val.toFixed(1) : val}%`;
+      return String(val);
     }
 
     function toIsoUtc(raw) {
@@ -220,15 +335,26 @@
       return `"${s.replace(/"/g, '""')}"`;
     }
 
+    function cellStatus(row, model) {
+      return row.provenance?.[model] || (typeof row.scores?.[model] === "number" ? "snapshot" : "missing");
+    }
+
     function getFiltered() {
       const q = els.search.value.trim().toLowerCase();
       const cat = els.categoryFilter.value;
+      const hideEst = Boolean(els.hideEstimated && els.hideEstimated.checked);
       const onlyFull = Boolean(els.completeOnly && els.completeOnly.checked);
       return ROWS.filter(r => {
         if (!r.scores || Object.keys(r.scores).length === 0) return false;
         if (cat && r.category !== cat) return false;
         if (onlyFull) {
-          const filled = MODELS.filter(m => typeof r.scores?.[m] === "number" && Number.isFinite(r.scores[m])).length;
+          const filled = MODELS.filter(m => {
+            const v = r.scores?.[m];
+            const st = cellStatus(r, m);
+            if (typeof v !== "number" || !Number.isFinite(v)) return false;
+            if (hideEst && st === "estimated") return false;
+            return true;
+          }).length;
           if (filled < MODELS.length) return false;
         }
         if (q) {
@@ -239,13 +365,20 @@
       });
     }
 
-    function getWinnerValue(row) {
-      const vals = MODELS.map(m => row.scores?.[m]).filter(v => typeof v === "number" && Number.isFinite(v));
-      if (vals.length === 0) return null;
-      return row.higher_is_better === false ? Math.min(...vals) : Math.max(...vals);
+    function getWinnerValue(row, hideEst) {
+      const observedVals = MODELS.filter(m => {
+        const st = cellStatus(row, m);
+        return (st === "live" || st === "snapshot") && typeof row.scores?.[m] === "number" && Number.isFinite(row.scores[m]);
+      }).map(m => row.scores[m]);
+      const pool = observedVals.length > 0
+        ? observedVals
+        : (hideEst ? [] : MODELS.map(m => row.scores?.[m]).filter(v => typeof v === "number" && Number.isFinite(v)));
+      if (pool.length === 0) return null;
+      return row.higher_is_better === false ? Math.min(...pool) : Math.max(...pool);
     }
 
     function render() {
+      const hideEst = Boolean(els.hideEstimated && els.hideEstimated.checked);
       const filtered = getFiltered();
 
       els.thead.innerHTML = `
@@ -256,21 +389,37 @@
       `;
 
       els.tbody.innerHTML = filtered.map(r => {
-        const best = getWinnerValue(r);
+        const best = getWinnerValue(r, hideEst);
         const srcHtml = r.url
           ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.benchmark)}</a>`
           : esc(r.benchmark);
+        const pc = r.provenance_counts || { live: 0, snapshot: 0, estimated: 0 };
+        const badges = [
+          pc.live ? `<span class="tag tag-live">${pc.live} live</span>` : "",
+          pc.snapshot ? `<span class="tag tag-snap">${pc.snapshot} snap</span>` : "",
+          pc.estimated && !hideEst ? `<span class="tag tag-est">${pc.estimated} est</span>` : "",
+        ].filter(Boolean).join("");
+
         return `
           <tr>
             <td class="bench-cell">
               <span class="cat">${esc(r.category)}</span>
               <span class="bname">${srcHtml} · ${esc(r.source)}</span>
+              <div class="row-prov">${badges}</div>
             </td>
             ${MODELS.map(m => {
               const v = r.scores?.[m];
-              if (typeof v !== "number" || !Number.isFinite(v)) return `<td class="missing">—</td>`;
+              const st = cellStatus(r, m);
+              const note = r.cell_notes?.[m] || `${st} · ${r.source}`;
+              if (typeof v !== "number" || !Number.isFinite(v) || (hideEst && st === "estimated")) {
+                return `<td class="missing" title="${esc(hideEst && st === "estimated" ? "Hidden estimate: " + note : "Unavailable")}">—</td>`;
+              }
+              if (st === "estimated") {
+                return `<td class="cell-est" title="${esc(note)}"><span>~${esc(fmt(v, r.unit))}</span></td>`;
+              }
               const isWin = best !== null && v === best;
-              return `<td class="${isWin ? "winner" : ""}">${esc(fmt(v, r.unit))}</td>`;
+              const dotCls = st === "live" ? "src-dot-live" : "src-dot-snap";
+              return `<td class="${isWin ? "winner" : ""}" title="${esc(note)}">${esc(fmt(v, r.unit))}<span class="src-dot ${dotCls}" aria-hidden="true"></span></td>`;
             }).join("")}
           </tr>
         `;
@@ -278,17 +427,32 @@
     }
 
     function exportCsv() {
+      const hideEst = Boolean(els.hideEstimated && els.hideEstimated.checked);
       const filtered = getFiltered();
-      const header = ["Category", "Benchmark", "Source", "Unit", ...MODELS].map(csvCell);
+      const scoreCols = MODELS.map(m => m);
+      const statusCols = MODELS.map(m => `${m} (status)`);
+      const header = ["Category", "Benchmark", "Source", "Unit", ...scoreCols, ...statusCols].map(csvCell);
       const lines = [
         header.join(","),
-        ...filtered.map(r => [
-          csvCell(r.category),
-          csvCell(r.benchmark),
-          csvCell(r.source),
-          csvCell(r.unit),
-          ...MODELS.map(m => csvCell(r.scores?.[m] ?? "")),
-        ].join(","))
+        ...filtered.map(r => {
+          const vals = MODELS.map(m => {
+            const st = cellStatus(r, m);
+            if (hideEst && st === "estimated") return csvCell("");
+            return csvCell(r.scores?.[m] ?? "");
+          });
+          const statuses = MODELS.map(m => {
+            const st = cellStatus(r, m);
+            return csvCell(hideEst && st === "estimated" ? "hidden_estimated" : st);
+          });
+          return [
+            csvCell(r.category),
+            csvCell(r.benchmark),
+            csvCell(r.source),
+            csvCell(r.unit),
+            ...vals,
+            ...statuses,
+          ].join(",");
+        })
       ];
       const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
@@ -308,8 +472,29 @@
         ROWS = Array.isArray(data.rows) ? data.rows : [];
 
         const activeCount = ROWS.filter(r => r.scores && Object.keys(r.scores).length > 0).length;
+        const cov = data.coverage || {};
+        const covText = cov.total ? `${cov.filled}/${cov.total} cells (${cov.pct}%)` : "";
         const isoUtc = toIsoUtc(data.updated_at);
-        els.meta.textContent = `${MODELS.length} models · ${activeCount} benchmarks · Updated ${isoUtc}`;
+        els.meta.textContent = `${MODELS.length} models · ${activeCount} benchmarks${covText ? ` · ${covText}` : ""} · Updated ${isoUtc}`;
+
+        if (cov.total) {
+          els.legend.innerHTML = `
+            <span class="pill pill-live" title="Fetched directly from live APIs or public benchmark feeds"><span class="dot"></span>${cov.live} live</span>
+            <span class="pill pill-snap" title="Verified Artificial Analysis or system-card snapshot"><span class="dot"></span>${cov.snapshot} snapshot</span>
+            <span class="pill pill-est" title="Anchor-calibrated estimate filled only where neither live nor snapshot exists"><span class="dot"></span>${cov.estimated} estimated</span>
+            <span>Hover any cell for exact source &amp; methodology.</span>
+          `;
+        }
+
+        if (Array.isArray(data.sources) && data.sources.length) {
+          els.sourcesList.innerHTML = data.sources.map(s => {
+            const count = typeof s.cells === "number" ? `${s.cells} cells` : (typeof s.rows === "number" ? `${s.rows} rows` : "");
+            const detail = s.error ? `error: ${s.error}` : (s.note || "");
+            const label = `${s.source}${count ? `: ${count}` : ""}${detail ? ` (${detail})` : ""}`;
+            return `<span class="src-chip">${s.ok ? "✓" : "⚠"} ${esc(label)}</span>`;
+          }).join("");
+        }
+
         const jsonLink = document.getElementById("jsonLink");
         if (jsonLink) jsonLink.href = `./data/benchmarks.json?t=${Date.now()}`;
 
@@ -322,7 +507,7 @@
       }
     }
 
-    [els.search, els.categoryFilter, els.completeOnly].filter(Boolean).forEach(el => {
+    [els.search, els.categoryFilter, els.hideEstimated, els.completeOnly].filter(Boolean).forEach(el => {
       el.addEventListener("input", render);
       el.addEventListener("change", render);
     });

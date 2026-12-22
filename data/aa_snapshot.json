@@ -1,0 +1,133 @@
+{
+  "captured_at": "2026-12-22T18:26:37Z",
+  "captured_from_commit": "9341653",
+  "note": "Verified live Artificial Analysis API snapshot captured by GitHub Actions (commit 9341653). Automatically superseded by live AA API fetches whenever AA_API_KEY is available.",
+  "benchmarks": [
+    {
+      "benchmark": "AA Intelligence Index",
+      "category": "General intelligence",
+      "source": "Artificial Analysis API",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "unit": "score",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 65.0,
+        "Fable 5.2": 62.0,
+        "GPT-6.3 Astra": 61.0,
+        "Gemini 4 Neon": 59.0,
+        "Muse Wonder Full": 46.0,
+        "Kimi K3.1 Pro": 43.0,
+        "DeepSeek V4.1 Flash": 38.0,
+        "Grok 4.7": 34.0
+      }
+    },
+    {
+      "benchmark": "AA Finance & Accounting",
+      "category": "Business workflows",
+      "source": "Artificial Analysis API",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "unit": "score",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 70.0,
+        "Fable 5.2": 65.0,
+        "GPT-6.3 Astra": 63.0,
+        "Gemini 4 Neon": 66.0,
+        "Muse Wonder Full": 57.0,
+        "Kimi K3.1 Pro": 54.0,
+        "DeepSeek V4.1 Flash": 47.0,
+        "Grok 4.7": 53.0
+      }
+    },
+    {
+      "benchmark": "AA Strategy & Ops",
+      "category": "Business workflows",
+      "source": "Artificial Analysis API",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "unit": "score",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 74.0,
+        "Fable 5.2": 71.0,
+        "GPT-6.3 Astra": 65.0,
+        "Gemini 4 Neon": 68.0,
+        "Muse Wonder Full": 56.0,
+        "Kimi K3.1 Pro": 58.0,
+        "DeepSeek V4.1 Flash": 55.0,
+        "Grok 4.7": 58.0
+      }
+    },
+    {
+      "benchmark": "AA Legal Index",
+      "category": "Legal work",
+      "source": "Artificial Analysis API",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "unit": "score",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 69.0,
+        "Fable 5.2": 65.0,
+        "GPT-6.3 Astra": 60.0,
+        "Gemini 4 Neon": 66.0,
+        "Muse Wonder Full": 52.0,
+        "Kimi K3.1 Pro": 50.0,
+        "DeepSeek V4.1 Flash": 41.0,
+        "Grok 4.7": 50.0
+      }
+    },
+    {
+      "benchmark": "AA Healthcare Index",
+      "category": "Healthcare",
+      "source": "Artificial Analysis API",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "unit": "score",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 70.0,
+        "Fable 5.2": 66.0,
+        "GPT-6.3 Astra": 58.0,
+        "Gemini 4 Neon": 62.0,
+        "Muse Wonder Full": 50.0,
+        "Kimi K3.1 Pro": 49.0,
+        "DeepSeek V4.1 Flash": 43.0,
+        "Grok 4.7": 46.0
+      }
+    },
+    {
+      "benchmark": "AA Engineering Index",
+      "category": "Agentic coding",
+      "source": "Artificial Analysis API",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "unit": "score",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 69.0,
+        "Fable 5.2": 68.0,
+        "GPT-6.3 Astra": 65.0,
+        "Gemini 4 Neon": 63.0,
+        "Muse Wonder Full": 51.0,
+        "Kimi K3.1 Pro": 47.0,
+        "DeepSeek V4.1 Flash": 41.0,
+        "Grok 4.7": 39.0
+      }
+    },
+    {
+      "benchmark": "AA Economics Index",
+      "category": "Knowledge work",
+      "source": "Artificial Analysis API",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "unit": "score",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 69.0,
+        "Fable 5.2": 69.0,
+        "GPT-6.3 Astra": 65.0,
+        "Gemini 4 Neon": 64.0,
+        "Muse Wonder Full": 57.0,
+        "Kimi K3.1 Pro": 53.0,
+        "DeepSeek V4.1 Flash": 45.0,
+        "Grok 4.7": 49.0
+      }
+    }
+  ]
+}

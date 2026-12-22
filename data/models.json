@@ -12,6 +12,7 @@
   "tier_priority": {
     "Opus 5.6": [
       "claude-opus-5-6",
+      "claude-opus-5-6-max",
       "claude-opus-5-6-xhigh",
       "claude-opus-5-6-high",
       "claude-opus-5-6-medium",
@@ -19,6 +20,7 @@
     ],
     "Fable 5.2": [
       "claude-fable-5-2",
+      "claude-fable-5-2-max",
       "claude-fable-5-2-xhigh",
       "claude-fable-5-2-high",
       "claude-fable-5-2-medium",
@@ -26,20 +28,29 @@
     ],
     "GPT-6.3 Astra": [
       "gpt-6-3-astra",
+      "gpt-6-3-astra-max",
       "gpt-6-3-astra-xhigh",
+      "gpt-6-3-astra-high",
+      "gpt-6-3-astra-medium",
       "gpt-6-3-astra-low"
     ],
     "Gemini 4 Neon": [
       "gemini-4-neon",
+      "gemini-4-neon-max",
+      "gemini-4-neon-xhigh",
       "gemini-4-neon-high",
       "gemini-4-neon-medium",
       "gemini-4-neon-low"
     ],
     "Muse Wonder Full": [
-      "muse-wonder-full"
+      "muse-wonder-full",
+      "muse-wonder-1.0",
+      "muse-wonder"
     ],
     "Kimi K3.1 Pro": [
       "kimi-k3-1-pro",
+      "kimi-k3-1-pro-max",
+      "kimi-k3-1-pro-xhigh",
       "kimi-k3-1-pro-high"
     ],
     "DeepSeek V4.1 Flash": [
@@ -54,41 +65,70 @@
     ],
     "Grok 4.7": [
       "grok-4-7",
+      "grok-4-7-max",
+      "grok-4-7-xhigh",
       "grok-4-7-high",
+      "grok-4-7-medium",
       "grok-4-7-low"
     ]
   },
   "aliases": {
     "claude-opus-5-6": "Opus 5.6",
+    "claude-opus-5-6-max": "Opus 5.6",
     "claude-opus-5-6-xhigh": "Opus 5.6",
     "claude-opus-5-6-high": "Opus 5.6",
     "claude-opus-5-6-medium": "Opus 5.6",
     "claude-opus-5-6-low": "Opus 5.6",
     "claude-opus-5.6": "Opus 5.6",
     "claude opus 5.6": "Opus 5.6",
+    "opus 5.6": "Opus 5.6",
+    "opus-5.6": "Opus 5.6",
+    "claude 5.6 opus": "Opus 5.6",
+
     "claude-fable-5-2": "Fable 5.2",
+    "claude-fable-5-2-max": "Fable 5.2",
     "claude-fable-5-2-xhigh": "Fable 5.2",
     "claude-fable-5-2-high": "Fable 5.2",
     "claude-fable-5-2-medium": "Fable 5.2",
     "claude-fable-5-2-low": "Fable 5.2",
+    "claude-fable-5.2": "Fable 5.2",
     "fable-5.2": "Fable 5.2",
+    "fable 5.2": "Fable 5.2",
     "claude fable 5.2": "Fable 5.2",
+    "claude 5.2 fable": "Fable 5.2",
+
     "gpt-6-3-astra": "GPT-6.3 Astra",
+    "gpt-6-3-astra-max": "GPT-6.3 Astra",
     "gpt-6-3-astra-xhigh": "GPT-6.3 Astra",
+    "gpt-6-3-astra-high": "GPT-6.3 Astra",
+    "gpt-6-3-astra-medium": "GPT-6.3 Astra",
     "gpt-6-3-astra-low": "GPT-6.3 Astra",
     "gpt-6.3-astra": "GPT-6.3 Astra",
     "gpt-6.3 astra": "GPT-6.3 Astra",
+    "gpt 6.3 astra": "GPT-6.3 Astra",
+
     "gemini-4-neon": "Gemini 4 Neon",
+    "gemini-4-neon-max": "Gemini 4 Neon",
+    "gemini-4-neon-xhigh": "Gemini 4 Neon",
     "gemini-4-neon-high": "Gemini 4 Neon",
     "gemini-4-neon-medium": "Gemini 4 Neon",
     "gemini-4-neon-low": "Gemini 4 Neon",
     "gemini 4 neon": "Gemini 4 Neon",
+
     "muse-wonder-full": "Muse Wonder Full",
     "muse wonder full": "Muse Wonder Full",
+    "muse-wonder-1.0": "Muse Wonder Full",
+    "muse-wonder": "Muse Wonder Full",
+    "muse wonder": "Muse Wonder Full",
+    "muse wonder 1.0": "Muse Wonder Full",
+
     "kimi-k3-1-pro": "Kimi K3.1 Pro",
+    "kimi-k3-1-pro-max": "Kimi K3.1 Pro",
+    "kimi-k3-1-pro-xhigh": "Kimi K3.1 Pro",
     "kimi-k3-1-pro-high": "Kimi K3.1 Pro",
     "kimi-k3.1-pro": "Kimi K3.1 Pro",
     "kimi k3.1 pro": "Kimi K3.1 Pro",
+
     "deepseek-v4-1-flash": "DeepSeek V4.1 Flash",
     "deepseek-v4-1-flash-1214": "DeepSeek V4.1 Flash",
     "deepseek-v4-1-flash-1214-high": "DeepSeek V4.1 Flash",
@@ -98,10 +138,20 @@
     "deepseek-v4-1-flash-non-reasoning": "DeepSeek V4.1 Flash",
     "deepseek-v4-1-flash-1017-non-reasoning": "DeepSeek V4.1 Flash",
     "deepseek-v4.1-flash": "DeepSeek V4.1 Flash",
+    "deepseek-v4.1-flash-1214": "DeepSeek V4.1 Flash",
+    "deepseek-v4.1-flash-1017": "DeepSeek V4.1 Flash",
+    "deepseek-v4.1-flash-0910": "DeepSeek V4.1 Flash",
     "deepseek v4.1 flash": "DeepSeek V4.1 Flash",
+    "deepseek v4.1 flash 1214": "DeepSeek V4.1 Flash",
+    "deepseek v4.1 flash 1017": "DeepSeek V4.1 Flash",
+
     "grok-4-7": "Grok 4.7",
+    "grok-4-7-max": "Grok 4.7",
+    "grok-4-7-xhigh": "Grok 4.7",
     "grok-4-7-high": "Grok 4.7",
+    "grok-4-7-medium": "Grok 4.7",
     "grok-4-7-low": "Grok 4.7",
+    "grok-4.7": "Grok 4.7",
     "grok 4.7": "Grok 4.7"
   }
 }
