@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T18:15:54Z",
+  "updated_at": "2026-12-22T18:18:50Z",
   "models": [
     "Opus 5.6",
     "Fable 5.2",
@@ -15,18 +15,6 @@
       "source": "Verified / System Card Overrides",
       "ok": true,
       "rows": 18
-    },
-    {
-      "source": "SWE-bench",
-      "ok": true,
-      "rows": 0,
-      "note": ""
-    },
-    {
-      "source": "Artificial Analysis API",
-      "ok": true,
-      "rows": 0,
-      "note": ""
     }
   ],
   "rows": [

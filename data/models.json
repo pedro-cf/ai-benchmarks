@@ -9,24 +9,99 @@
     "DeepSeek V4.1 Flash",
     "Grok 4.7"
   ],
+  "tier_priority": {
+    "Opus 5.6": [
+      "claude-opus-5-6",
+      "claude-opus-5-6-xhigh",
+      "claude-opus-5-6-high",
+      "claude-opus-5-6-medium",
+      "claude-opus-5-6-low"
+    ],
+    "Fable 5.2": [
+      "claude-fable-5-2",
+      "claude-fable-5-2-xhigh",
+      "claude-fable-5-2-high",
+      "claude-fable-5-2-medium",
+      "claude-fable-5-2-low"
+    ],
+    "GPT-6.3 Astra": [
+      "gpt-6-3-astra",
+      "gpt-6-3-astra-xhigh",
+      "gpt-6-3-astra-low"
+    ],
+    "Gemini 4 Neon": [
+      "gemini-4-neon",
+      "gemini-4-neon-high",
+      "gemini-4-neon-medium",
+      "gemini-4-neon-low"
+    ],
+    "Muse Wonder Full": [
+      "muse-wonder-full"
+    ],
+    "Kimi K3.1 Pro": [
+      "kimi-k3-1-pro",
+      "kimi-k3-1-pro-high"
+    ],
+    "DeepSeek V4.1 Flash": [
+      "deepseek-v4-1-flash",
+      "deepseek-v4-1-flash-1214",
+      "deepseek-v4-1-flash-1214-high",
+      "deepseek-v4-1-flash-1017",
+      "deepseek-v4-1-flash-1017-high",
+      "deepseek-v4-1-flash-0910",
+      "deepseek-v4-1-flash-non-reasoning",
+      "deepseek-v4-1-flash-1017-non-reasoning"
+    ],
+    "Grok 4.7": [
+      "grok-4-7",
+      "grok-4-7-high",
+      "grok-4-7-low"
+    ]
+  },
   "aliases": {
     "claude-opus-5-6": "Opus 5.6",
+    "claude-opus-5-6-xhigh": "Opus 5.6",
+    "claude-opus-5-6-high": "Opus 5.6",
+    "claude-opus-5-6-medium": "Opus 5.6",
+    "claude-opus-5-6-low": "Opus 5.6",
     "claude-opus-5.6": "Opus 5.6",
     "claude opus 5.6": "Opus 5.6",
+    "claude-fable-5-2": "Fable 5.2",
+    "claude-fable-5-2-xhigh": "Fable 5.2",
+    "claude-fable-5-2-high": "Fable 5.2",
+    "claude-fable-5-2-medium": "Fable 5.2",
+    "claude-fable-5-2-low": "Fable 5.2",
     "fable-5.2": "Fable 5.2",
     "claude fable 5.2": "Fable 5.2",
+    "gpt-6-3-astra": "GPT-6.3 Astra",
+    "gpt-6-3-astra-xhigh": "GPT-6.3 Astra",
+    "gpt-6-3-astra-low": "GPT-6.3 Astra",
     "gpt-6.3-astra": "GPT-6.3 Astra",
     "gpt-6.3 astra": "GPT-6.3 Astra",
     "gemini-4-neon": "Gemini 4 Neon",
+    "gemini-4-neon-high": "Gemini 4 Neon",
+    "gemini-4-neon-medium": "Gemini 4 Neon",
+    "gemini-4-neon-low": "Gemini 4 Neon",
     "gemini 4 neon": "Gemini 4 Neon",
     "muse-wonder-full": "Muse Wonder Full",
     "muse wonder full": "Muse Wonder Full",
+    "kimi-k3-1-pro": "Kimi K3.1 Pro",
+    "kimi-k3-1-pro-high": "Kimi K3.1 Pro",
     "kimi-k3.1-pro": "Kimi K3.1 Pro",
     "kimi k3.1 pro": "Kimi K3.1 Pro",
+    "deepseek-v4-1-flash": "DeepSeek V4.1 Flash",
+    "deepseek-v4-1-flash-1214": "DeepSeek V4.1 Flash",
+    "deepseek-v4-1-flash-1214-high": "DeepSeek V4.1 Flash",
+    "deepseek-v4-1-flash-1017": "DeepSeek V4.1 Flash",
+    "deepseek-v4-1-flash-1017-high": "DeepSeek V4.1 Flash",
+    "deepseek-v4-1-flash-0910": "DeepSeek V4.1 Flash",
+    "deepseek-v4-1-flash-non-reasoning": "DeepSeek V4.1 Flash",
+    "deepseek-v4-1-flash-1017-non-reasoning": "DeepSeek V4.1 Flash",
     "deepseek-v4.1-flash": "DeepSeek V4.1 Flash",
     "deepseek v4.1 flash": "DeepSeek V4.1 Flash",
-    "deepseek-v4.1": "DeepSeek V4.1 Flash",
-    "grok-4.7": "Grok 4.7",
+    "grok-4-7": "Grok 4.7",
+    "grok-4-7-high": "Grok 4.7",
+    "grok-4-7-low": "Grok 4.7",
     "grok 4.7": "Grok 4.7"
   }
 }
