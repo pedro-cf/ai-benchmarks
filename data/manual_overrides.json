@@ -1,0 +1,245 @@
+{
+  "benchmarks": [
+    {
+      "benchmark": "CursorBench 4.1",
+      "category": "Agentic coding",
+      "source": "Cursor / System Card",
+      "url": "https://llmleaderboard.com/benchmarks/cursorbench",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 63.9,
+        "Fable 5.2": 61.3,
+        "GPT-6.3 Astra": 67.7,
+        "Gemini 4 Neon": 65.4,
+        "DeepSeek V4.1 Flash": 47.7,
+        "Grok 4.7": 48.6
+      }
+    },
+    {
+      "benchmark": "AA Intelligence Index v5.1",
+      "category": "General intelligence",
+      "source": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "unit": "score",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 65,
+        "Fable 5.2": 62,
+        "GPT-6.3 Astra": 61,
+        "Gemini 4 Neon": 59
+      }
+    },
+    {
+      "benchmark": "FrontierCode 2.0",
+      "category": "Agentic coding",
+      "source": "System Card",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 57.6,
+        "Fable 5.2": 50.2,
+        "GPT-6.3 Astra": 44.1,
+        "Gemini 4 Neon": 46.2
+      }
+    },
+    {
+      "benchmark": "Terminal-Bench 4.1",
+      "category": "Agentic coding",
+      "source": "Terminal-Bench",
+      "url": "https://www.tbench.ai/",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 73.0,
+        "Fable 5.2": 68.0,
+        "GPT-6.3 Astra": 67.3,
+        "Gemini 4 Neon": 65.2
+      }
+    },
+    {
+      "benchmark": "Terminal-Bench-Science 0.1",
+      "category": "Agentic scientific research",
+      "source": "Terminal-Bench",
+      "url": "https://www.tbench.ai/",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 79.3,
+        "Fable 5.2": 74.6,
+        "GPT-6.3 Astra": 78.9,
+        "Gemini 4 Neon": 70.5
+      }
+    },
+    {
+      "benchmark": "ArXivMath (No tools)",
+      "category": "Math",
+      "source": "System Card (unverified)",
+      "url": "https://www.anthropic.com/",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 92.9,
+        "Fable 5.2": 81.1
+      }
+    },
+    {
+      "benchmark": "ArXivMath (With tools)",
+      "category": "Math",
+      "source": "System Card (unverified)",
+      "url": "https://www.anthropic.com/",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 96.4,
+        "Fable 5.2": 84.2
+      }
+    },
+    {
+      "benchmark": "STEM Professor Bench",
+      "category": "Science & reasoning",
+      "source": "System Card (unverified)",
+      "url": "https://www.anthropic.com/",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 76.6,
+        "Fable 5.2": 44.4
+      }
+    },
+    {
+      "benchmark": "Humanity's Last Exam Diamond (No tools)",
+      "category": "Reasoning",
+      "source": "HLE / System Card (partial)",
+      "url": "https://agi.safe.ai/",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 78.5,
+        "Fable 5.2": 79.3,
+        "GPT-6.3 Astra": 73.9,
+        "Gemini 4 Neon": 71.3
+      }
+    },
+    {
+      "benchmark": "Humanity's Last Exam Diamond (With tools)",
+      "category": "Reasoning",
+      "source": "HLE / System Card (partial)",
+      "url": "https://agi.safe.ai/",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 90.2,
+        "Fable 5.2": 88.3
+      }
+    },
+    {
+      "benchmark": "BenchCAD 2.1 (with tools)",
+      "category": "Visual reasoning",
+      "source": "System Card (partial)",
+      "url": "https://www.anthropic.com/",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 91.4,
+        "Fable 5.2": 83.5
+      }
+    },
+    {
+      "benchmark": "OSWorld 2.1 (offline, partial)",
+      "category": "Computer use",
+      "source": "OSWorld (partial)",
+      "url": "https://os-world.github.io/",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 89.9,
+        "Fable 5.2": 89.6,
+        "GPT-6.3 Astra": 87.4,
+        "Gemini 4 Neon": 87.8
+      }
+    },
+    {
+      "benchmark": "RoboDojo Sim",
+      "category": "Robotics",
+      "source": "RoboDojo (partial)",
+      "url": "https://www.anthropic.com/",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 82.2,
+        "Fable 5.2": 64.9,
+        "GPT-6.3 Astra": 75.5,
+        "Gemini 4 Neon": 44.2
+      }
+    },
+    {
+      "benchmark": "Harvey LAB 2.0",
+      "category": "Legal work",
+      "source": "Harvey LAB (partial)",
+      "url": "https://www.harvey.ai/",
+      "unit": "Elo",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 2219,
+        "Fable 5.2": 2132,
+        "GPT-6.3 Astra": 1996,
+        "Gemini 4 Neon": 1719
+      }
+    },
+    {
+      "benchmark": "GDPval-AA v2.1",
+      "category": "Knowledge work",
+      "source": "Artificial Analysis (partial)",
+      "url": "https://artificialanalysis.ai/",
+      "unit": "Elo",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 1766,
+        "Fable 5.2": 1833
+      }
+    },
+    {
+      "benchmark": "AA-Briefcase v1.1",
+      "category": "Legal / knowledge work",
+      "source": "Artificial Analysis (partial)",
+      "url": "https://artificialanalysis.ai/",
+      "unit": "Elo",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 1758,
+        "Fable 5.2": 1776,
+        "GPT-6.3 Astra": 1751,
+        "Gemini 4 Neon": 1692
+      }
+    },
+    {
+      "benchmark": "AutomationBench 1.5",
+      "category": "Business workflows",
+      "source": "AutomationBench (partial)",
+      "url": "https://artificialanalysis.ai/",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 63,
+        "Fable 5.2": 45,
+        "GPT-6.3 Astra": 45,
+        "Gemini 4 Neon": 71
+      }
+    },
+    {
+      "benchmark": "HealthBench Professional",
+      "category": "Healthcare",
+      "source": "Artificial Analysis (partial)",
+      "url": "https://artificialanalysis.ai/",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 76.7,
+        "GPT-6.3 Astra": 72.0,
+        "Gemini 4 Neon": 75.1
+      }
+    }
+  ]
+}
