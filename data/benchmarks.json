@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T18:20:08Z",
+  "updated_at": "2026-12-22T18:23:48Z",
   "models": [
     "Opus 5.6",
     "Fable 5.2",
@@ -25,7 +25,7 @@
     {
       "source": "Artificial Analysis API",
       "ok": true,
-      "rows": 8,
+      "rows": 7,
       "note": ""
     }
   ],
@@ -279,14 +279,73 @@
       "unit": "score",
       "higher_is_better": true,
       "scores": {
-        "Gemini 4 Neon": 59.0,
-        "Fable 5.2": 62.0,
-        "GPT-6.3 Astra": 61.0,
-        "Opus 5.6": 65.0,
-        "Grok 4.7": 34.0,
-        "Kimi K3.1 Pro": 43.0,
-        "DeepSeek V4.1 Flash": 38.0,
         "Muse Wonder Full": 46.0
+      }
+    },
+    {
+      "benchmark": "AA Finance & Accounting (live)",
+      "category": "Business workflows",
+      "source": "Artificial Analysis API",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "unit": "score",
+      "higher_is_better": true,
+      "scores": {
+        "Muse Wonder Full": 57.0
+      }
+    },
+    {
+      "benchmark": "AA Strategy & Ops (live)",
+      "category": "Business workflows",
+      "source": "Artificial Analysis API",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "unit": "score",
+      "higher_is_better": true,
+      "scores": {
+        "Muse Wonder Full": 56.0
+      }
+    },
+    {
+      "benchmark": "AA Legal Index (live)",
+      "category": "Legal work",
+      "source": "Artificial Analysis API",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "unit": "score",
+      "higher_is_better": true,
+      "scores": {
+        "Muse Wonder Full": 52.0
+      }
+    },
+    {
+      "benchmark": "AA Healthcare Index (live)",
+      "category": "Healthcare",
+      "source": "Artificial Analysis API",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "unit": "score",
+      "higher_is_better": true,
+      "scores": {
+        "Muse Wonder Full": 50.0
+      }
+    },
+    {
+      "benchmark": "AA Engineering Index (live)",
+      "category": "Agentic coding",
+      "source": "Artificial Analysis API",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "unit": "score",
+      "higher_is_better": true,
+      "scores": {
+        "Muse Wonder Full": 51.0
+      }
+    },
+    {
+      "benchmark": "AA Economics Index (live)",
+      "category": "Knowledge work",
+      "source": "Artificial Analysis API",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "unit": "score",
+      "higher_is_better": true,
+      "scores": {
+        "Muse Wonder Full": 57.0
       }
     }
   ]
