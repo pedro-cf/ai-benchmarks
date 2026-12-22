@@ -149,28 +149,24 @@ def fetch_artificial_analysis(featured, aliases, tier_priority, matrix):
     if matched_slugs:
         print("[INFO] Matched AA models:", matched_slugs)
 
-    fields = [
-        ("artificial_analysis_intelligence_index", "AA Intelligence Index (live)", "General intelligence"),
-        ("artificial_analysis_coding_index", "AA Coding Index (live)", "Agentic coding"),
-        ("artificial_analysis_agentic_index", "AA Agentic Index (live)", "Agentic coding"),
-        ("artificial_analysis_finance_and_accounting_index", "AA Finance & Accounting (live)", "Business workflows"),
-        ("artificial_analysis_strategy_and_ops_index", "AA Strategy & Ops (live)", "Business workflows"),
-        ("artificial_analysis_legal_index", "AA Legal Index (live)", "Legal work"),
-        ("artificial_analysis_healthcare_and_medical_index", "AA Healthcare Index (live)", "Healthcare"),
-        ("artificial_analysis_engineering_index", "AA Engineering Index (live)", "Agentic coding"),
-        ("artificial_analysis_economics_index", "AA Economics Index (live)", "Knowledge work"),
-    ]
-    buckets = {f: {} for f, _, _ in fields}
+    intel, coding, agentic = {}, {}, {}
     for model, (_, m) in best_by_model.items():
         evals = m.get("evaluations") or {}
-        for field, _, _ in fields:
+        for field, bucket in [
+            ("artificial_analysis_intelligence_index", intel),
+            ("artificial_analysis_coding_index", coding),
+            ("artificial_analysis_agentic_index", agentic),
+        ]:
             val = evals.get(field)
             if isinstance(val, (int, float)):
-                buckets[field][model] = round(float(val), 1)
+                bucket[model] = round(float(val), 1)
 
     count = 0
-    for field, label, cat in fields:
-        bucket = buckets[field]
+    for label, cat, bucket in [
+        ("AA Intelligence Index (live)", "General intelligence", intel),
+        ("AA Coding Index (live)", "Agentic coding", coding),
+        ("AA Agentic Index (live)", "Agentic coding", agentic),
+    ]:
         if bucket:
             upsert_row(matrix, {
                 "benchmark": label,

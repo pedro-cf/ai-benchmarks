@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T18:26:37Z",
+  "updated_at": "2026-12-22T18:18:50Z",
   "models": [
     "Opus 5.6",
     "Fable 5.2",
@@ -15,18 +15,6 @@
       "source": "Verified / System Card Overrides",
       "ok": true,
       "rows": 18
-    },
-    {
-      "source": "SWE-bench",
-      "ok": true,
-      "rows": 0,
-      "note": ""
-    },
-    {
-      "source": "Artificial Analysis API",
-      "ok": true,
-      "rows": 56,
-      "note": ""
     }
   ],
   "rows": [
@@ -269,132 +257,6 @@
         "Opus 5.6": 76.7,
         "GPT-6.3 Astra": 72.0,
         "Gemini 4 Neon": 75.1
-      }
-    },
-    {
-      "benchmark": "AA Intelligence Index (live)",
-      "category": "General intelligence",
-      "source": "Artificial Analysis API",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "unit": "score",
-      "higher_is_better": true,
-      "scores": {
-        "Gemini 4 Neon": 59.0,
-        "Fable 5.2": 62.0,
-        "GPT-6.3 Astra": 61.0,
-        "Opus 5.6": 65.0,
-        "Grok 4.7": 34.0,
-        "Kimi K3.1 Pro": 43.0,
-        "DeepSeek V4.1 Flash": 38.0,
-        "Muse Wonder Full": 46.0
-      }
-    },
-    {
-      "benchmark": "AA Finance & Accounting (live)",
-      "category": "Business workflows",
-      "source": "Artificial Analysis API",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "unit": "score",
-      "higher_is_better": true,
-      "scores": {
-        "Gemini 4 Neon": 66.0,
-        "Fable 5.2": 65.0,
-        "GPT-6.3 Astra": 63.0,
-        "Opus 5.6": 70.0,
-        "Grok 4.7": 53.0,
-        "Kimi K3.1 Pro": 54.0,
-        "DeepSeek V4.1 Flash": 47.0,
-        "Muse Wonder Full": 57.0
-      }
-    },
-    {
-      "benchmark": "AA Strategy & Ops (live)",
-      "category": "Business workflows",
-      "source": "Artificial Analysis API",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "unit": "score",
-      "higher_is_better": true,
-      "scores": {
-        "Gemini 4 Neon": 68.0,
-        "Fable 5.2": 71.0,
-        "GPT-6.3 Astra": 65.0,
-        "Opus 5.6": 74.0,
-        "Grok 4.7": 58.0,
-        "Kimi K3.1 Pro": 58.0,
-        "DeepSeek V4.1 Flash": 55.0,
-        "Muse Wonder Full": 56.0
-      }
-    },
-    {
-      "benchmark": "AA Legal Index (live)",
-      "category": "Legal work",
-      "source": "Artificial Analysis API",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "unit": "score",
-      "higher_is_better": true,
-      "scores": {
-        "Gemini 4 Neon": 66.0,
-        "Fable 5.2": 65.0,
-        "GPT-6.3 Astra": 60.0,
-        "Opus 5.6": 69.0,
-        "Grok 4.7": 50.0,
-        "Kimi K3.1 Pro": 50.0,
-        "DeepSeek V4.1 Flash": 41.0,
-        "Muse Wonder Full": 52.0
-      }
-    },
-    {
-      "benchmark": "AA Healthcare Index (live)",
-      "category": "Healthcare",
-      "source": "Artificial Analysis API",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "unit": "score",
-      "higher_is_better": true,
-      "scores": {
-        "Gemini 4 Neon": 62.0,
-        "Fable 5.2": 66.0,
-        "GPT-6.3 Astra": 58.0,
-        "Opus 5.6": 70.0,
-        "Grok 4.7": 46.0,
-        "Kimi K3.1 Pro": 49.0,
-        "DeepSeek V4.1 Flash": 43.0,
-        "Muse Wonder Full": 50.0
-      }
-    },
-    {
-      "benchmark": "AA Engineering Index (live)",
-      "category": "Agentic coding",
-      "source": "Artificial Analysis API",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "unit": "score",
-      "higher_is_better": true,
-      "scores": {
-        "Gemini 4 Neon": 63.0,
-        "Fable 5.2": 68.0,
-        "GPT-6.3 Astra": 65.0,
-        "Opus 5.6": 69.0,
-        "Grok 4.7": 39.0,
-        "Kimi K3.1 Pro": 47.0,
-        "DeepSeek V4.1 Flash": 41.0,
-        "Muse Wonder Full": 51.0
-      }
-    },
-    {
-      "benchmark": "AA Economics Index (live)",
-      "category": "Knowledge work",
-      "source": "Artificial Analysis API",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "unit": "score",
-      "higher_is_better": true,
-      "scores": {
-        "Gemini 4 Neon": 64.0,
-        "Fable 5.2": 69.0,
-        "GPT-6.3 Astra": 65.0,
-        "Opus 5.6": 69.0,
-        "Grok 4.7": 49.0,
-        "Kimi K3.1 Pro": 53.0,
-        "DeepSeek V4.1 Flash": 45.0,
-        "Muse Wonder Full": 57.0
       }
     }
   ]

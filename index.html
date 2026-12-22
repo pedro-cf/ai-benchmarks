@@ -66,6 +66,17 @@
     input[type="search"] { min-width: 210px; }
     button { cursor: pointer; font-weight: 600; }
     button:hover { border-color: var(--accent); }
+    .toolbar a {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.86rem;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .toolbar a:hover { border-color: var(--accent); }
     .table-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -155,6 +166,7 @@
       <input type="search" id="search" placeholder="Filter benchmark or category…" />
       <select id="categoryFilter"><option value="">All categories</option></select>
       <button id="exportBtn">Export CSV</button>
+      <a id="jsonLink" href="./data/benchmarks.json" target="_blank" rel="noopener noreferrer">Raw JSON</a>
     </div>
 
     <div class="table-card">
@@ -291,6 +303,8 @@
         const activeCount = ROWS.filter(r => r.scores && Object.keys(r.scores).length > 0).length;
         const isoUtc = toIsoUtc(data.updated_at);
         els.meta.textContent = `${MODELS.length} models · ${activeCount} benchmarks · Updated ${isoUtc}`;
+        const jsonLink = document.getElementById("jsonLink");
+        if (jsonLink) jsonLink.href = `./data/benchmarks.json?t=${Date.now()}`;
 
         const cats = [...new Set(ROWS.map(r => r.category))].sort();
         els.categoryFilter.innerHTML = `<option value="">All categories</option>` + cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
