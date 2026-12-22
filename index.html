@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Frontier AI Benchmarks Matrix</title>
+  <title>Model Benchmarks</title>
   <style>
     :root {
       --bg: #f8f7f4;
@@ -37,59 +37,50 @@
       color: var(--text);
       line-height: 1.4;
     }
-    .wrap { max-width: 1320px; margin: 0 auto; padding: 28px 18px 64px; }
+    .wrap { max-width: 1400px; margin: 0 auto; padding: 24px 16px 56px; }
     header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: baseline;
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 10px;
+      margin-bottom: 16px;
     }
-    h1 {
-      margin: 0;
-      font-size: 1.8rem;
-      letter-spacing: -0.02em;
-    }
-    .meta { color: var(--muted); font-size: 0.88rem; }
+    h1 { margin: 0; font-size: 1.65rem; letter-spacing: -0.02em; }
+    .meta { color: var(--muted); font-size: 0.86rem; }
     .toolbar {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     input, select, button {
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.88rem;
+      padding: 7px 11px;
+      font-size: 0.86rem;
     }
-    input[type="search"] { min-width: 220px; }
-    button {
-      cursor: pointer;
-      font-weight: 600;
-    }
+    input[type="search"] { min-width: 210px; }
+    button { cursor: pointer; font-weight: 600; }
     button:hover { border-color: var(--accent); }
     .table-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 10px;
       overflow: hidden;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
     }
     .scroll { overflow-x: auto; }
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 820px;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
     }
     thead th {
       background: var(--header-bg);
-      padding: 13px 14px;
+      padding: 12px 11px;
       text-align: left;
       font-weight: 700;
       border-bottom: 1px solid var(--border);
@@ -101,20 +92,13 @@
     }
     thead th:last-child { border-right: none; }
     thead th.bench-col {
-      min-width: 250px;
+      min-width: 230px;
       position: sticky;
       left: 0;
       z-index: 3;
     }
-    thead th .wins {
-      display: block;
-      font-weight: 500;
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
     tbody td {
-      padding: 12px 14px;
+      padding: 10px 11px;
       border-bottom: 1px solid var(--border);
       border-right: 1px solid var(--border);
       font-variant-numeric: tabular-nums;
@@ -128,19 +112,10 @@
       background: var(--surface);
       z-index: 1;
       white-space: normal;
-      min-width: 250px;
+      min-width: 230px;
     }
-    .cat {
-      font-weight: 700;
-      font-size: 0.92rem;
-      display: block;
-    }
-    .bname {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 2px;
-      display: block;
-    }
+    .cat { font-weight: 700; font-size: 0.88rem; display: block; }
+    .bname { font-size: 0.76rem; color: var(--muted); margin-top: 2px; display: block; }
     .bname a { color: var(--muted); text-decoration: none; }
     .bname a:hover { text-decoration: underline; color: var(--accent); }
     td.winner {
@@ -148,16 +123,13 @@
       color: var(--win-text);
       font-weight: 800;
     }
-    td.missing {
-      color: var(--muted);
-      opacity: 0.65;
-    }
+    td.missing { color: var(--muted); opacity: 0.55; }
     .status-strip {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 14px;
-      font-size: 0.78rem;
+      margin-top: 12px;
+      font-size: 0.76rem;
       color: var(--muted);
     }
     .pill {
@@ -166,21 +138,29 @@
       border: 1px solid var(--border);
       background: var(--surface);
     }
+    @media print {
+      @page { size: landscape; margin: 8mm; }
+      body { background: #fff; color: #000; }
+      .toolbar, .status-strip { display: none !important; }
+      .wrap { max-width: none; padding: 0; }
+      .table-card { border: 1px solid #ccc; border-radius: 0; }
+      .scroll { overflow: visible; }
+      table { font-size: 8px; width: 100%; }
+      thead th, tbody td { padding: 4px 5px; position: static !important; }
+      thead th.bench-col, tbody td.bench-cell { min-width: 140px; }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <h1>Frontier AI Benchmarks Matrix</h1>
-      <div class="meta" id="meta">Loading matrix…</div>
+      <h1>Model Benchmarks</h1>
+      <div class="meta" id="meta">Loading…</div>
     </header>
 
     <div class="toolbar">
       <input type="search" id="search" placeholder="Filter benchmark or category…" />
       <select id="categoryFilter"><option value="">All categories</option></select>
-      <label style="font-size:0.86rem; color:var(--muted); display:flex; align-items:center; gap:6px;">
-        <input type="checkbox" id="hideEmpty" /> Hide rows with no scores
-      </label>
       <button id="exportBtn">Export CSV</button>
     </div>
 
@@ -206,7 +186,6 @@
       tbody: document.getElementById("tbody"),
       search: document.getElementById("search"),
       categoryFilter: document.getElementById("categoryFilter"),
-      hideEmpty: document.getElementById("hideEmpty"),
       exportBtn: document.getElementById("exportBtn"),
       statusStrip: document.getElementById("statusStrip"),
     };
@@ -219,17 +198,15 @@
 
     function fmt(val, unit) {
       if (val === null || val === undefined || Number.isNaN(val)) return "—";
-      if (unit === "%") return `${val}%`;
-      return String(val);
+      return unit === "%" ? `${val}%` : String(val);
     }
 
     function getFiltered() {
       const q = els.search.value.trim().toLowerCase();
       const cat = els.categoryFilter.value;
-      const hideEmpty = els.hideEmpty.checked;
       return ROWS.filter(r => {
+        if (!r.scores || Object.keys(r.scores).length === 0) return false;
         if (cat && r.category !== cat) return false;
-        if (hideEmpty && Object.keys(r.scores || {}).length === 0) return false;
         if (q) {
           const hay = `${r.benchmark} ${r.category} ${r.source}`.toLowerCase();
           if (!hay.includes(q)) return false;
@@ -246,20 +223,11 @@
 
     function render() {
       const filtered = getFiltered();
-      const winCounts = Object.fromEntries(MODELS.map(m => [m, 0]));
-
-      filtered.forEach(r => {
-        const best = getWinnerValue(r);
-        if (best === null) return;
-        MODELS.forEach(m => {
-          if (r.scores?.[m] === best) winCounts[m] += 1;
-        });
-      });
 
       els.thead.innerHTML = `
         <tr>
           <th class="bench-col">Benchmark</th>
-          ${MODELS.map(m => `<th>${esc(m)}<span class="wins">${winCounts[m]} win${winCounts[m] === 1 ? "" : "s"}</span></th>`).join("")}
+          ${MODELS.map(m => `<th>${esc(m)}</th>`).join("")}
         </tr>
       `;
 
@@ -301,7 +269,7 @@
       const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "frontier-ai-benchmarks.csv";
+      a.download = "model-benchmarks.csv";
       a.click();
     }
 
@@ -311,8 +279,9 @@
       MODELS = data.models || [];
       ROWS = data.rows || [];
 
-      const dt = data.updated_at ? new Date(data.updated_at).toLocaleString() : "local snapshot";
-      els.meta.textContent = `${MODELS.length} frontier models · ${ROWS.length} benchmarks · Updated ${dt}`;
+      const activeCount = ROWS.filter(r => r.scores && Object.keys(r.scores).length > 0).length;
+      const dt = data.updated_at ? new Date(data.updated_at).toLocaleString() : "snapshot";
+      els.meta.textContent = `${MODELS.length} models · ${activeCount} benchmarks · Updated ${dt}`;
 
       const cats = [...new Set(ROWS.map(r => r.category))].sort();
       els.categoryFilter.innerHTML = `<option value="">All categories</option>` + cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
@@ -324,7 +293,7 @@
       render();
     }
 
-    [els.search, els.categoryFilter, els.hideEmpty].forEach(el => {
+    [els.search, els.categoryFilter].forEach(el => {
       el.addEventListener("input", render);
       el.addEventListener("change", render);
     });
