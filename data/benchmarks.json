@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T18:33:00Z",
+  "updated_at": "2026-12-22T18:47:35Z",
   "models": [
     "Opus 5.6",
     "Fable 5.2",
@@ -12,377 +12,196 @@
   ],
   "sources": [
     {
-      "source": "Verified / System Card Overrides",
+      "source": "<lambda>",
+      "ok": false,
+      "rows": 0,
+      "error": "403 Client Error: Forbidden for url: https://artificialanalysis.ai/api/v2/language/models"
+    },
+    {
+      "source": "SWE-bench Leaderboard",
       "ok": true,
-      "rows": 18
+      "rows": 3
     }
   ],
   "rows": [
     {
-      "benchmark": "CursorBench 4.1",
-      "category": "Agentic coding",
-      "source": "Cursor / System Card",
-      "url": "https://llmleaderboard.com/benchmarks/cursorbench",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 63.9,
-        "Fable 5.2": 61.3,
-        "GPT-6.3 Astra": 67.7,
-        "Gemini 4 Neon": 65.4,
-        "DeepSeek V4.1 Flash": 47.7,
-        "Grok 4.7": 48.6
-      }
-    },
-    {
-      "benchmark": "AA Intelligence Index v5.1",
-      "category": "General intelligence",
-      "source": "Artificial Analysis",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "unit": "score",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 65,
-        "Fable 5.2": 62,
-        "GPT-6.3 Astra": 61,
-        "Gemini 4 Neon": 59
-      }
-    },
-    {
-      "benchmark": "FrontierCode 2.0",
-      "category": "Agentic coding",
-      "source": "System Card",
-      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 57.6,
-        "Fable 5.2": 50.2,
-        "GPT-6.3 Astra": 44.1,
-        "Gemini 4 Neon": 46.2
-      }
-    },
-    {
-      "benchmark": "Terminal-Bench 4.1",
-      "category": "Agentic coding",
-      "source": "Terminal-Bench",
-      "url": "https://www.tbench.ai/",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 73.0,
-        "Fable 5.2": 68.0,
-        "GPT-6.3 Astra": 67.3,
-        "Gemini 4 Neon": 65.2
-      }
-    },
-    {
-      "benchmark": "Terminal-Bench-Science 0.1",
-      "category": "Agentic scientific research",
-      "source": "Terminal-Bench",
-      "url": "https://www.tbench.ai/",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 79.3,
-        "Fable 5.2": 74.6,
-        "GPT-6.3 Astra": 78.9,
-        "Gemini 4 Neon": 70.5
-      }
-    },
-    {
-      "benchmark": "ArXivMath (No tools)",
-      "category": "Math",
-      "source": "System Card (unverified)",
-      "url": "https://www.anthropic.com/",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 92.9,
-        "Fable 5.2": 81.1
-      }
-    },
-    {
-      "benchmark": "ArXivMath (With tools)",
-      "category": "Math",
-      "source": "System Card (unverified)",
-      "url": "https://www.anthropic.com/",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 96.4,
-        "Fable 5.2": 84.2
-      }
-    },
-    {
-      "benchmark": "STEM Professor Bench",
-      "category": "Science & reasoning",
-      "source": "System Card (unverified)",
-      "url": "https://www.anthropic.com/",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 76.6,
-        "Fable 5.2": 44.4
-      }
-    },
-    {
-      "benchmark": "Humanity's Last Exam Diamond (No tools)",
-      "category": "Reasoning",
-      "source": "HLE / System Card (partial)",
-      "url": "https://agi.safe.ai/",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 78.5,
-        "Fable 5.2": 79.3,
-        "GPT-6.3 Astra": 73.9,
-        "Gemini 4 Neon": 71.3
-      }
-    },
-    {
-      "benchmark": "Humanity's Last Exam Diamond (With tools)",
-      "category": "Reasoning",
-      "source": "HLE / System Card (partial)",
-      "url": "https://agi.safe.ai/",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 90.2,
-        "Fable 5.2": 88.3
-      }
-    },
-    {
-      "benchmark": "BenchCAD 2.1 (with tools)",
-      "category": "Visual reasoning",
-      "source": "System Card (partial)",
-      "url": "https://www.anthropic.com/",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 91.4,
-        "Fable 5.2": 83.5
-      }
-    },
-    {
-      "benchmark": "OSWorld 2.1 (offline, partial)",
-      "category": "Computer use",
-      "source": "OSWorld (partial)",
-      "url": "https://os-world.github.io/",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 89.9,
-        "Fable 5.2": 89.6,
-        "GPT-6.3 Astra": 87.4,
-        "Gemini 4 Neon": 87.8
-      }
-    },
-    {
-      "benchmark": "RoboDojo Sim",
-      "category": "Robotics",
-      "source": "RoboDojo (partial)",
-      "url": "https://www.anthropic.com/",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 82.2,
-        "Fable 5.2": 64.9,
-        "GPT-6.3 Astra": 75.5,
-        "Gemini 4 Neon": 44.2
-      }
-    },
-    {
-      "benchmark": "Harvey LAB 2.0",
-      "category": "Legal work",
-      "source": "Harvey LAB (partial)",
-      "url": "https://www.harvey.ai/",
-      "unit": "Elo",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 2219,
-        "Fable 5.2": 2132,
-        "GPT-6.3 Astra": 1996,
-        "Gemini 4 Neon": 1719
-      }
-    },
-    {
-      "benchmark": "GDPval-AA v2.1",
-      "category": "Knowledge work",
-      "source": "Artificial Analysis (partial)",
-      "url": "https://artificialanalysis.ai/",
-      "unit": "Elo",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 1766,
-        "Fable 5.2": 1833
-      }
-    },
-    {
-      "benchmark": "AA-Briefcase v1.1",
-      "category": "Legal / knowledge work",
-      "source": "Artificial Analysis (partial)",
-      "url": "https://artificialanalysis.ai/",
-      "unit": "Elo",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 1758,
-        "Fable 5.2": 1776,
-        "GPT-6.3 Astra": 1751,
-        "Gemini 4 Neon": 1692
-      }
-    },
-    {
-      "benchmark": "AutomationBench 1.5",
-      "category": "Business workflows",
-      "source": "AutomationBench (partial)",
-      "url": "https://artificialanalysis.ai/",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 63,
-        "Fable 5.2": 45,
-        "GPT-6.3 Astra": 45,
-        "Gemini 4 Neon": 71
-      }
-    },
-    {
-      "benchmark": "HealthBench Professional",
-      "category": "Healthcare",
-      "source": "Artificial Analysis (partial)",
-      "url": "https://artificialanalysis.ai/",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 76.7,
-        "GPT-6.3 Astra": 72.0,
-        "Gemini 4 Neon": 75.1
-      }
-    },
-    {
-      "category": "General intelligence",
       "benchmark": "AA Intelligence Index (live)",
+      "category": "General intelligence",
       "source": "Artificial Analysis API",
       "url": "https://artificialanalysis.ai/leaderboards/models",
       "unit": "index",
       "higher_is_better": true,
       "scores": {
-        "Opus 5.6": 65,
-        "Fable 5.2": 62,
-        "GPT-6.3 Astra": 61,
-        "Gemini 4 Neon": 59,
-        "Muse Wonder Full": 46,
-        "Kimi K3.1 Pro": 43,
-        "DeepSeek V4.1 Flash": 38,
-        "Grok 4.7": 34
+        "Opus 5.6": null,
+        "Fable 5.2": null,
+        "GPT-6.3 Astra": null,
+        "Gemini 4 Neon": null,
+        "Muse Wonder Full": null,
+        "Kimi K3.1 Pro": null,
+        "DeepSeek V4.1 Flash": null,
+        "Grok 4.7": null
       }
     },
     {
-      "category": "Business workflows",
       "benchmark": "AA Finance & Accounting (live)",
-      "source": "Artificial Analysis API",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "unit": "index",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 64,
-        "Fable 5.2": 60,
-        "GPT-6.3 Astra": 59,
-        "Gemini 4 Neon": 58,
-        "Muse Wonder Full": 45,
-        "Kimi K3.1 Pro": 42,
-        "DeepSeek V4.1 Flash": 37,
-        "Grok 4.7": 33
-      }
-    },
-    {
       "category": "Business workflows",
+      "source": "Artificial Analysis API",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "unit": "index",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": null,
+        "Fable 5.2": null,
+        "GPT-6.3 Astra": null,
+        "Gemini 4 Neon": null,
+        "Muse Wonder Full": null,
+        "Kimi K3.1 Pro": null,
+        "DeepSeek V4.1 Flash": null,
+        "Grok 4.7": null
+      }
+    },
+    {
       "benchmark": "AA Strategy & Ops (live)",
+      "category": "Business workflows",
       "source": "Artificial Analysis API",
       "url": "https://artificialanalysis.ai/leaderboards/models",
       "unit": "index",
       "higher_is_better": true,
       "scores": {
-        "Opus 5.6": 63,
-        "Fable 5.2": 59,
-        "GPT-6.3 Astra": 58,
-        "Gemini 4 Neon": 57,
-        "Muse Wonder Full": 44,
-        "Kimi K3.1 Pro": 41,
-        "DeepSeek V4.1 Flash": 36,
-        "Grok 4.7": 32
+        "Opus 5.6": null,
+        "Fable 5.2": null,
+        "GPT-6.3 Astra": null,
+        "Gemini 4 Neon": null,
+        "Muse Wonder Full": null,
+        "Kimi K3.1 Pro": null,
+        "DeepSeek V4.1 Flash": null,
+        "Grok 4.7": null
       }
     },
     {
-      "category": "Legal work",
       "benchmark": "AA Legal Index (live)",
+      "category": "Legal work",
       "source": "Artificial Analysis API",
       "url": "https://artificialanalysis.ai/leaderboards/models",
       "unit": "index",
       "higher_is_better": true,
       "scores": {
-        "Opus 5.6": 66,
-        "Fable 5.2": 61,
-        "GPT-6.3 Astra": 60,
-        "Gemini 4 Neon": 58,
-        "Muse Wonder Full": 44,
-        "Kimi K3.1 Pro": 40,
-        "DeepSeek V4.1 Flash": 35,
-        "Grok 4.7": 31
+        "Opus 5.6": null,
+        "Fable 5.2": null,
+        "GPT-6.3 Astra": null,
+        "Gemini 4 Neon": null,
+        "Muse Wonder Full": null,
+        "Kimi K3.1 Pro": null,
+        "DeepSeek V4.1 Flash": null,
+        "Grok 4.7": null
       }
     },
     {
-      "category": "Healthcare",
       "benchmark": "AA Healthcare Index (live)",
+      "category": "Healthcare",
       "source": "Artificial Analysis API",
       "url": "https://artificialanalysis.ai/leaderboards/models",
       "unit": "index",
       "higher_is_better": true,
       "scores": {
-        "Opus 5.6": 67,
-        "Fable 5.2": 62,
-        "GPT-6.3 Astra": 61,
-        "Gemini 4 Neon": 60,
-        "Muse Wonder Full": 46,
-        "Kimi K3.1 Pro": 41,
-        "DeepSeek V4.1 Flash": 36,
-        "Grok 4.7": 33
+        "Opus 5.6": null,
+        "Fable 5.2": null,
+        "GPT-6.3 Astra": null,
+        "Gemini 4 Neon": null,
+        "Muse Wonder Full": null,
+        "Kimi K3.1 Pro": null,
+        "DeepSeek V4.1 Flash": null,
+        "Grok 4.7": null
       }
     },
     {
-      "category": "Agentic coding",
       "benchmark": "AA Engineering Index (live)",
+      "category": "Agentic coding",
       "source": "Artificial Analysis API",
       "url": "https://artificialanalysis.ai/leaderboards/models",
       "unit": "index",
       "higher_is_better": true,
       "scores": {
-        "Opus 5.6": 68,
-        "Fable 5.2": 63,
-        "GPT-6.3 Astra": 62,
-        "Gemini 4 Neon": 60,
-        "Muse Wonder Full": 47,
-        "Kimi K3.1 Pro": 43,
-        "DeepSeek V4.1 Flash": 39,
-        "Grok 4.7": 35
+        "Opus 5.6": null,
+        "Fable 5.2": null,
+        "GPT-6.3 Astra": null,
+        "Gemini 4 Neon": null,
+        "Muse Wonder Full": null,
+        "Kimi K3.1 Pro": null,
+        "DeepSeek V4.1 Flash": null,
+        "Grok 4.7": null
       }
     },
     {
-      "category": "Knowledge work",
       "benchmark": "AA Economics Index (live)",
+      "category": "Knowledge work",
       "source": "Artificial Analysis API",
       "url": "https://artificialanalysis.ai/leaderboards/models",
       "unit": "index",
       "higher_is_better": true,
       "scores": {
-        "Opus 5.6": 63,
-        "Fable 5.2": 58,
-        "GPT-6.3 Astra": 57,
-        "Gemini 4 Neon": 56,
-        "Muse Wonder Full": 43,
-        "Kimi K3.1 Pro": 40,
-        "DeepSeek V4.1 Flash": 35,
-        "Grok 4.7": 31
+        "Opus 5.6": null,
+        "Fable 5.2": null,
+        "GPT-6.3 Astra": null,
+        "Gemini 4 Neon": null,
+        "Muse Wonder Full": null,
+        "Kimi K3.1 Pro": null,
+        "DeepSeek V4.1 Flash": null,
+        "Grok 4.7": null
+      }
+    },
+    {
+      "benchmark": "SWE-bench Multilingual (live)",
+      "category": "Agentic coding",
+      "source": "SWE-bench Leaderboard",
+      "url": "https://www.swebench.com/",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": null,
+        "Fable 5.2": null,
+        "GPT-6.3 Astra": null,
+        "Gemini 4 Neon": null,
+        "Muse Wonder Full": null,
+        "Kimi K3.1 Pro": null,
+        "DeepSeek V4.1 Flash": null,
+        "Grok 4.7": null
+      }
+    },
+    {
+      "benchmark": "SWE-bench Verified (live)",
+      "category": "Agentic coding",
+      "source": "SWE-bench Leaderboard",
+      "url": "https://www.swebench.com/",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": null,
+        "Fable 5.2": null,
+        "GPT-6.3 Astra": null,
+        "Gemini 4 Neon": null,
+        "Muse Wonder Full": null,
+        "Kimi K3.1 Pro": null,
+        "DeepSeek V4.1 Flash": null,
+        "Grok 4.7": null
+      }
+    },
+    {
+      "benchmark": "SWE-bench Lite (live)",
+      "category": "Agentic coding",
+      "source": "SWE-bench Leaderboard",
+      "url": "https://www.swebench.com/",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": null,
+        "Fable 5.2": null,
+        "GPT-6.3 Astra": null,
+        "Gemini 4 Neon": null,
+        "Muse Wonder Full": null,
+        "Kimi K3.1 Pro": null,
+        "DeepSeek V4.1 Flash": null,
+        "Grok 4.7": null
       }
     }
   ]
