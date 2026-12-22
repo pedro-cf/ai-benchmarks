@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
   "updated_at": null,
   "models": [
     "Opus 5.6",
@@ -15,6 +16,35 @@
       "source": "System Card / Curated",
       "ok": true,
       "rows": 17
+=======
+  "updated_at": "2026-12-22T17:46:29.408678+00:00",
+  "models": [
+    "Opus 5.6",
+    "Sonnet 5.6",
+    "GPT-6.3 Astra",
+    "Gemini 4 Neon",
+    "Gemini Helium",
+    "Fable 5.2",
+    "GPT-6.2 Sol"
+  ],
+  "sources": [
+    {
+      "source": "Curated Matrix (manual_overrides.json)",
+      "ok": true,
+      "rows": 15
+    },
+    {
+      "source": "SWE-bench",
+      "ok": true,
+      "rows": 0,
+      "note": ""
+    },
+    {
+      "source": "Artificial Analysis API",
+      "ok": true,
+      "rows": 0,
+      "note": "set AA_API_KEY secret to enable"
+>>>>>>> 734a41a27383fcb8332555d498bd702eda27a23d
     }
   ],
   "rows": [
@@ -27,6 +57,7 @@
       "higher_is_better": true,
       "scores": {
         "Opus 5.6": 65,
+<<<<<<< HEAD
         "Fable 5.2": 62,
         "GPT-6.3 Astra": 61,
         "Gemini 4 Neon": 59,
@@ -34,20 +65,41 @@
         "Kimi K3.1 Pro": 43,
         "DeepSeek V4.1 Flash": 38,
         "Grok 4.7": 34
+=======
+        "Sonnet 5.6": 59,
+        "GPT-6.3 Astra": 61,
+        "Gemini 4 Neon": 59,
+        "Gemini Helium": 55,
+        "Fable 5.2": 62,
+        "GPT-6.2 Sol": 54
+>>>>>>> 734a41a27383fcb8332555d498bd702eda27a23d
       }
     },
     {
       "benchmark": "FrontierCode 2.0",
       "category": "Agentic coding",
+<<<<<<< HEAD
       "source": "System Card",
+=======
+      "source": "Release / System Card",
+>>>>>>> 734a41a27383fcb8332555d498bd702eda27a23d
       "url": "https://www.anthropic.com/",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
         "Opus 5.6": 57.6,
+<<<<<<< HEAD
         "Fable 5.2": 50.2,
         "GPT-6.3 Astra": 44.1,
         "Gemini 4 Neon": 46.2
+=======
+        "Sonnet 5.6": 52.1,
+        "GPT-6.3 Astra": 44.1,
+        "Gemini 4 Neon": 46.2,
+        "Gemini Helium": 37.0,
+        "Fable 5.2": 50.2,
+        "GPT-6.2 Sol": 43.8
+>>>>>>> 734a41a27383fcb8332555d498bd702eda27a23d
       }
     },
     {
@@ -59,9 +111,18 @@
       "higher_is_better": true,
       "scores": {
         "Opus 5.6": 73.0,
+<<<<<<< HEAD
         "Fable 5.2": 68.0,
         "GPT-6.3 Astra": 67.3,
         "Gemini 4 Neon": 65.2
+=======
+        "Sonnet 5.6": 67.9,
+        "GPT-6.3 Astra": 67.3,
+        "Gemini 4 Neon": 65.2,
+        "Gemini Helium": 60.0,
+        "Fable 5.2": 68.0,
+        "GPT-6.2 Sol": 61.5
+>>>>>>> 734a41a27383fcb8332555d498bd702eda27a23d
       }
     },
     {
@@ -73,6 +134,7 @@
       "higher_is_better": true,
       "scores": {
         "Opus 5.6": 79.3,
+<<<<<<< HEAD
         "Fable 5.2": 74.6,
         "GPT-6.3 Astra": 78.9,
         "Gemini 4 Neon": 70.5
@@ -112,6 +174,14 @@
       "scores": {
         "Opus 5.6": 76.6,
         "Fable 5.2": 44.4
+=======
+        "Sonnet 5.6": 74.9,
+        "GPT-6.3 Astra": 78.9,
+        "Gemini 4 Neon": 70.5,
+        "Gemini Helium": 61.0,
+        "Fable 5.2": 74.6,
+        "GPT-6.2 Sol": 68.0
+>>>>>>> 734a41a27383fcb8332555d498bd702eda27a23d
       }
     },
     {
@@ -123,9 +193,18 @@
       "higher_is_better": true,
       "scores": {
         "Opus 5.6": 78.5,
+<<<<<<< HEAD
         "Fable 5.2": 79.3,
         "GPT-6.3 Astra": 73.9,
         "Gemini 4 Neon": 71.3
+=======
+        "Sonnet 5.6": 69.3,
+        "GPT-6.3 Astra": 73.9,
+        "Gemini 4 Neon": 71.3,
+        "Gemini Helium": 64.7,
+        "Fable 5.2": 79.3,
+        "GPT-6.2 Sol": 64.0
+>>>>>>> 734a41a27383fcb8332555d498bd702eda27a23d
       }
     },
     {
@@ -137,10 +216,15 @@
       "higher_is_better": true,
       "scores": {
         "Opus 5.6": 90.2,
+<<<<<<< HEAD
+=======
+        "Sonnet 5.6": 84.3,
+>>>>>>> 734a41a27383fcb8332555d498bd702eda27a23d
         "Fable 5.2": 88.3
       }
     },
     {
+<<<<<<< HEAD
       "benchmark": "BenchCAD 2.1 (with tools)",
       "category": "Visual reasoning",
       "source": "System Card",
@@ -153,6 +237,8 @@
       }
     },
     {
+=======
+>>>>>>> 734a41a27383fcb8332555d498bd702eda27a23d
       "benchmark": "OSWorld 2.1 (offline, partial)",
       "category": "Computer use",
       "source": "OSWorld",
@@ -161,6 +247,7 @@
       "higher_is_better": true,
       "scores": {
         "Opus 5.6": 89.9,
+<<<<<<< HEAD
         "Fable 5.2": 89.6,
         "GPT-6.3 Astra": 87.4,
         "Gemini 4 Neon": 87.8
@@ -178,6 +265,13 @@
         "Fable 5.2": 64.9,
         "GPT-6.3 Astra": 75.5,
         "Gemini 4 Neon": 44.2
+=======
+        "Sonnet 5.6": 89.1,
+        "GPT-6.3 Astra": 87.4,
+        "Gemini 4 Neon": 87.8,
+        "Fable 5.2": 89.6,
+        "GPT-6.2 Sol": 78.0
+>>>>>>> 734a41a27383fcb8332555d498bd702eda27a23d
       }
     },
     {
@@ -189,6 +283,7 @@
       "higher_is_better": true,
       "scores": {
         "Opus 5.6": 2219,
+<<<<<<< HEAD
         "Fable 5.2": 2132,
         "GPT-6.3 Astra": 1996,
         "Gemini 4 Neon": 1719
@@ -218,6 +313,12 @@
         "Fable 5.2": 1776,
         "GPT-6.3 Astra": 1751,
         "Gemini 4 Neon": 1692
+=======
+        "Sonnet 5.6": 2109,
+        "GPT-6.3 Astra": 1996,
+        "Gemini 4 Neon": 1719,
+        "Fable 5.2": 2132
+>>>>>>> 734a41a27383fcb8332555d498bd702eda27a23d
       }
     },
     {
@@ -228,10 +329,19 @@
       "unit": "%",
       "higher_is_better": true,
       "scores": {
+<<<<<<< HEAD
         "Opus 5.6": 63,
         "Fable 5.2": 45,
         "GPT-6.3 Astra": 45,
         "Gemini 4 Neon": 71
+=======
+        "Opus 5.6": 63.0,
+        "Sonnet 5.6": 50.0,
+        "GPT-6.3 Astra": 45.0,
+        "Gemini 4 Neon": 71.0,
+        "Gemini Helium": 52.0,
+        "Fable 5.2": 45.0
+>>>>>>> 734a41a27383fcb8332555d498bd702eda27a23d
       }
     },
     {
@@ -243,9 +353,86 @@
       "higher_is_better": true,
       "scores": {
         "Opus 5.6": 76.7,
+<<<<<<< HEAD
         "GPT-6.3 Astra": 72.0,
         "Gemini 4 Neon": 75.1
       }
+=======
+        "Sonnet 5.6": 76.1,
+        "GPT-6.3 Astra": 72.0,
+        "Gemini 4 Neon": 75.1
+      }
+    },
+    {
+      "benchmark": "BenchCAD 2.1 (with tools)",
+      "category": "Visual reasoning",
+      "source": "Release / System Card",
+      "url": "https://www.anthropic.com/",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 91.4,
+        "Sonnet 5.6": 82.0,
+        "Fable 5.2": 83.5,
+        "GPT-6.2 Sol": 73.1
+      }
+    },
+    {
+      "benchmark": "RoboDojo Sim",
+      "category": "Robotics",
+      "source": "RoboDojo",
+      "url": "https://www.anthropic.com/",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 82.2,
+        "Sonnet 5.6": 59.6,
+        "GPT-6.3 Astra": 75.5,
+        "Gemini 4 Neon": 44.2,
+        "Fable 5.2": 64.9,
+        "GPT-6.2 Sol": 53.2
+      }
+    },
+    {
+      "benchmark": "GDPval-AA v2.1",
+      "category": "Knowledge work",
+      "source": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/",
+      "unit": "Elo",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 1766,
+        "Sonnet 5.6": 1801,
+        "Fable 5.2": 1833,
+        "GPT-6.2 Sol": 1549
+      }
+    },
+    {
+      "benchmark": "AA-Briefcase v1.1",
+      "category": "Legal / knowledge work",
+      "source": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/",
+      "unit": "Elo",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 1758,
+        "Sonnet 5.6": 1733,
+        "GPT-6.3 Astra": 1751,
+        "Gemini 4 Neon": 1692,
+        "Gemini Helium": 1753,
+        "Fable 5.2": 1776,
+        "GPT-6.2 Sol": 1608
+      }
+    },
+    {
+      "benchmark": "CursorBench",
+      "category": "Agentic coding",
+      "source": "Cursor",
+      "url": "https://cursor.com/",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {}
+>>>>>>> 734a41a27383fcb8332555d498bd702eda27a23d
     }
   ]
 }
