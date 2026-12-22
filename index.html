@@ -3,246 +3,332 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Live AI Benchmarks Aggregator</title>
+  <title>Frontier AI Benchmarks Matrix</title>
   <style>
     :root {
-      --bg: #0f1117;
-      --card: #161b22;
-      --border: #30363d;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --accent: #58a6ff;
-      --green: #3fb950;
-      --red: #f85149;
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --border: #e2e0da;
+      --text: #1c1b18;
+      --muted: #66635c;
+      --win-bg: #dbe6d1;
+      --win-text: #1d3512;
+      --header-bg: #f1efe9;
+      --accent: #2c5282;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111315;
+        --surface: #181b1f;
+        --border: #2a2f36;
+        --text: #eef0f2;
+        --muted: #98a0a8;
+        --win-bg: #263d28;
+        --win-text: #c7f0c9;
+        --header-bg: #1f242a;
+        --accent: #7ab0ff;
+      }
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.4;
     }
-    .container { max-width: 1200px; margin: 0 auto; padding: 24px 16px 64px; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 20px; }
-    h1 { margin: 0; font-size: 1.6rem; }
-    .meta { color: var(--muted); font-size: 0.9rem; }
-    .status-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .pill {
-      font-size: 0.8rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--border);
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 28px 18px 64px; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 18px;
     }
-    .pill.ok { border-color: rgba(63, 185, 80, 0.5); color: var(--green); }
-    .pill.err { border-color: rgba(248, 81, 73, 0.5); color: var(--red); }
-    .controls {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr auto;
+    h1 {
+      margin: 0;
+      font-size: 1.8rem;
+      letter-spacing: -0.02em;
+    }
+    .meta { color: var(--muted); font-size: 0.88rem; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 16px;
-    }
-    @media (max-width: 820px) {
-      .controls { grid-template-columns: 1fr 1fr; }
+      align-items: center;
+      margin-bottom: 14px;
     }
     input, select, button {
-      background: var(--card);
+      background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 9px 12px;
-      font-size: 0.9rem;
+      padding: 8px 12px;
+      font-size: 0.88rem;
     }
-    button { cursor: pointer; background: #1f6feb; border-color: #1f6feb; font-weight: 600; }
-    button:hover { opacity: 0.92; }
-    .table-wrap {
-      overflow-x: auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); }
-    th {
-      color: var(--muted);
-      font-weight: 600;
+    input[type="search"] { min-width: 220px; }
+    button {
       cursor: pointer;
-      user-select: none;
+      font-weight: 600;
+    }
+    button:hover { border-color: var(--accent); }
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+    .scroll { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 820px;
+      font-size: 0.92rem;
+    }
+    thead th {
+      background: var(--header-bg);
+      padding: 13px 14px;
+      text-align: left;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
       white-space: nowrap;
       position: sticky;
       top: 0;
-      background: var(--card);
+      z-index: 2;
     }
-    th:hover { color: var(--text); }
-    tr:last-child td { border-bottom: none; }
-    tr:hover td { background: rgba(255, 255, 255, 0.03); }
-    .score { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--accent); }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .empty { text-align: center; padding: 36px; color: var(--muted); }
+    thead th:last-child { border-right: none; }
+    thead th.bench-col {
+      min-width: 250px;
+      position: sticky;
+      left: 0;
+      z-index: 3;
+    }
+    thead th .wins {
+      display: block;
+      font-weight: 500;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    tbody td:last-child { border-right: none; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody td.bench-cell {
+      position: sticky;
+      left: 0;
+      background: var(--surface);
+      z-index: 1;
+      white-space: normal;
+      min-width: 250px;
+    }
+    .cat {
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: block;
+    }
+    .bname {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+      display: block;
+    }
+    .bname a { color: var(--muted); text-decoration: none; }
+    .bname a:hover { text-decoration: underline; color: var(--accent); }
+    td.winner {
+      background: var(--win-bg);
+      color: var(--win-text);
+      font-weight: 800;
+    }
+    td.missing {
+      color: var(--muted);
+      opacity: 0.65;
+    }
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="wrap">
     <header>
-      <h1>Live AI Benchmarks</h1>
-      <div class="meta" id="meta">Loading data…</div>
+      <h1>Frontier AI Benchmarks Matrix</h1>
+      <div class="meta" id="meta">Loading matrix…</div>
     </header>
 
-    <div class="status-bar" id="statusBar"></div>
-
-    <div class="controls">
-      <input type="search" id="search" placeholder="Search model or provider…" />
-      <select id="sourceFilter"><option value="">All sources</option></select>
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Filter benchmark or category…" />
       <select id="categoryFilter"><option value="">All categories</option></select>
-      <select id="metricFilter"><option value="">All metrics</option></select>
+      <label style="font-size:0.86rem; color:var(--muted); display:flex; align-items:center; gap:6px;">
+        <input type="checkbox" id="hideEmpty" /> Hide rows with no scores
+      </label>
       <button id="exportBtn">Export CSV</button>
     </div>
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th data-col="model">Model</th>
-            <th data-col="provider">Provider</th>
-            <th data-col="source">Source</th>
-            <th data-col="category">Category</th>
-            <th data-col="metric">Metric</th>
-            <th data-col="score">Score</th>
-          </tr>
-        </thead>
-        <tbody id="tbody"></tbody>
-      </table>
-      <div class="empty" id="empty" hidden>No matching benchmarks found.</div>
+    <div class="table-card">
+      <div class="scroll">
+        <table>
+          <thead id="thead"></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
     </div>
+
+    <div class="status-strip" id="statusStrip"></div>
   </div>
 
   <script>
-    let allRows = [];
-    let sortCol = "score";
-    let sortAsc = false;
+    let MODELS = [];
+    let ROWS = [];
 
     const els = {
       meta: document.getElementById("meta"),
-      statusBar: document.getElementById("statusBar"),
-      search: document.getElementById("search"),
-      sourceFilter: document.getElementById("sourceFilter"),
-      categoryFilter: document.getElementById("categoryFilter"),
-      metricFilter: document.getElementById("metricFilter"),
+      thead: document.getElementById("thead"),
       tbody: document.getElementById("tbody"),
-      empty: document.getElementById("empty"),
+      search: document.getElementById("search"),
+      categoryFilter: document.getElementById("categoryFilter"),
+      hideEmpty: document.getElementById("hideEmpty"),
       exportBtn: document.getElementById("exportBtn"),
+      statusStrip: document.getElementById("statusStrip"),
     };
 
-    function escapeHtml(s) {
+    function esc(s) {
       return String(s ?? "").replace(/[&<>"']/g, c => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[c]));
     }
 
-    function populateSelect(select, values) {
-      const current = select.value;
-      const first = select.options[0].outerHTML;
-      select.innerHTML = first + values.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join("");
-      if (values.includes(current)) select.value = current;
+    function fmt(val, unit) {
+      if (val === null || val === undefined || Number.isNaN(val)) return "—";
+      if (unit === "%") return `${val}%`;
+      return String(val);
     }
 
-    function getFilteredRows() {
+    function getFiltered() {
       const q = els.search.value.trim().toLowerCase();
-      const src = els.sourceFilter.value;
       const cat = els.categoryFilter.value;
-      const met = els.metricFilter.value;
-
-      return allRows.filter(r => {
-        if (src && r.source !== src) return false;
+      const hideEmpty = els.hideEmpty.checked;
+      return ROWS.filter(r => {
         if (cat && r.category !== cat) return false;
-        if (met && r.metric !== met) return false;
+        if (hideEmpty && Object.keys(r.scores || {}).length === 0) return false;
         if (q) {
-          const hay = `${r.model} ${r.provider} ${r.source} ${r.metric}`.toLowerCase();
+          const hay = `${r.benchmark} ${r.category} ${r.source}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
-      }).sort((a, b) => {
-        const av = a[sortCol], bv = b[sortCol];
-        const cmp = (typeof av === "number" && typeof bv === "number")
-          ? av - bv
-          : String(av ?? "").localeCompare(String(bv ?? ""));
-        return sortAsc ? cmp : -cmp;
       });
+    }
+
+    function getWinnerValue(row) {
+      const vals = MODELS.map(m => row.scores?.[m]).filter(v => typeof v === "number");
+      if (vals.length === 0) return null;
+      return row.higher_is_better === false ? Math.min(...vals) : Math.max(...vals);
     }
 
     function render() {
-      const rows = getFilteredRows();
-      els.empty.hidden = rows.length > 0;
-      els.tbody.innerHTML = rows.map(r => `
+      const filtered = getFiltered();
+      const winCounts = Object.fromEntries(MODELS.map(m => [m, 0]));
+
+      filtered.forEach(r => {
+        const best = getWinnerValue(r);
+        if (best === null) return;
+        MODELS.forEach(m => {
+          if (r.scores?.[m] === best) winCounts[m] += 1;
+        });
+      });
+
+      els.thead.innerHTML = `
         <tr>
-          <td>${escapeHtml(r.model)}</td>
-          <td>${escapeHtml(r.provider)}</td>
-          <td><a href="${escapeHtml(r.url || "#")}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.source)}</a></td>
-          <td>${escapeHtml(r.category)}</td>
-          <td>${escapeHtml(r.metric)}</td>
-          <td class="score">${escapeHtml(r.score)}</td>
+          <th class="bench-col">Benchmark</th>
+          ${MODELS.map(m => `<th>${esc(m)}<span class="wins">${winCounts[m]} win${winCounts[m] === 1 ? "" : "s"}</span></th>`).join("")}
         </tr>
-      `).join("");
+      `;
+
+      els.tbody.innerHTML = filtered.map(r => {
+        const best = getWinnerValue(r);
+        const srcHtml = r.url
+          ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.benchmark)}</a>`
+          : esc(r.benchmark);
+        return `
+          <tr>
+            <td class="bench-cell">
+              <span class="cat">${esc(r.category)}</span>
+              <span class="bname">${srcHtml} · ${esc(r.source)}</span>
+            </td>
+            ${MODELS.map(m => {
+              const v = r.scores?.[m];
+              if (typeof v !== "number") return `<td class="missing">—</td>`;
+              const isWin = best !== null && v === best;
+              return `<td class="${isWin ? "winner" : ""}">${esc(fmt(v, r.unit))}</td>`;
+            }).join("")}
+          </tr>
+        `;
+      }).join("");
     }
 
     function exportCsv() {
-      const rows = getFilteredRows();
-      const headers = ["model", "provider", "source", "category", "metric", "score", "url"];
-      const csv = [
-        headers.join(","),
-        ...rows.map(r => headers.map(h => JSON.stringify(r[h] ?? "")).join(","))
-      ].join("\n");
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
+      const filtered = getFiltered();
+      const header = ["Category", "Benchmark", "Source", "Unit", ...MODELS];
+      const lines = [
+        header.join(","),
+        ...filtered.map(r => [
+          JSON.stringify(r.category),
+          JSON.stringify(r.benchmark),
+          JSON.stringify(r.source),
+          JSON.stringify(r.unit),
+          ...MODELS.map(m => r.scores?.[m] ?? "")
+        ].join(","))
+      ];
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
-      a.href = url;
-      a.download = "ai-benchmarks.csv";
+      a.href = URL.createObjectURL(blob);
+      a.download = "frontier-ai-benchmarks.csv";
       a.click();
-      URL.revokeObjectURL(url);
     }
 
     async function init() {
-      try {
-        const res = await fetch("./data/benchmarks.json?t=" + Date.now());
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const data = await res.json();
-        allRows = data.benchmarks || [];
+      const res = await fetch("./data/benchmarks.json?t=" + Date.now());
+      const data = await res.json();
+      MODELS = data.models || [];
+      ROWS = data.rows || [];
 
-        const updated = data.updated_at ? new Date(data.updated_at).toLocaleString() : "unknown";
-        els.meta.textContent = `${data.total_models ?? 0} models · ${data.total_entries ?? allRows.length} entries · Updated ${updated}`;
+      const dt = data.updated_at ? new Date(data.updated_at).toLocaleString() : "local snapshot";
+      els.meta.textContent = `${MODELS.length} frontier models · ${ROWS.length} benchmarks · Updated ${dt}`;
 
-        els.statusBar.innerHTML = (data.sources || []).map(s =>
-          `<span class="pill ${s.ok ? "ok" : "err"}">${escapeHtml(s.source)}: ${s.ok ? s.rows + " rows" : "offline"}</span>`
-        ).join("");
+      const cats = [...new Set(ROWS.map(r => r.category))].sort();
+      els.categoryFilter.innerHTML = `<option value="">All categories</option>` + cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
 
-        populateSelect(els.sourceFilter, [...new Set(allRows.map(r => r.source))].sort());
-        populateSelect(els.categoryFilter, [...new Set(allRows.map(r => r.category))].sort());
-        populateSelect(els.metricFilter, [...new Set(allRows.map(r => r.metric))].sort());
-        render();
-      } catch (err) {
-        els.meta.textContent = "Failed to load data/benchmarks.json";
-        els.empty.hidden = false;
-        els.empty.textContent = "Could not load ./data/benchmarks.json. Run scripts/fetch.py or trigger the GitHub Action first.";
-      }
+      els.statusStrip.innerHTML = (data.sources || []).map(s =>
+        `<span class="pill">${esc(s.source)}: ${s.ok ? s.rows + " rows" : "error"}${s.note ? " (" + esc(s.note) + ")" : ""}</span>`
+      ).join("");
+
+      render();
     }
 
-    document.querySelectorAll("th[data-col]").forEach(th => {
-      th.addEventListener("click", () => {
-        const col = th.dataset.col;
-        if (sortCol === col) sortAsc = !sortAsc;
-        else { sortCol = col; sortAsc = col !== "score"; }
-        render();
-      });
-    });
-
-    [els.search, els.sourceFilter, els.categoryFilter, els.metricFilter].forEach(el => {
+    [els.search, els.categoryFilter, els.hideEmpty].forEach(el => {
       el.addEventListener("input", render);
       el.addEventListener("change", render);
     });
     els.exportBtn.addEventListener("click", exportCsv);
-
     init();
   </script>
 </body>

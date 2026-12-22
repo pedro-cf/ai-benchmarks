@@ -1,7 +1,250 @@
 {
   "updated_at": null,
-  "total_entries": 0,
-  "total_models": 0,
-  "sources": [],
-  "benchmarks": []
+  "models": [
+    "Opus 5.6",
+    "Sonnet 5.6",
+    "GPT-6.3 Astra",
+    "Gemini 4 Neon",
+    "Gemini Helium",
+    "Fable 5.2",
+    "GPT-6.2 Sol"
+  ],
+  "sources": [
+    {
+      "source": "Curated Matrix (manual_overrides.json)",
+      "ok": true,
+      "rows": 15
+    }
+  ],
+  "rows": [
+    {
+      "benchmark": "AA Intelligence Index v5.1",
+      "category": "General intelligence",
+      "source": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "unit": "score",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 65,
+        "Sonnet 5.6": 59,
+        "GPT-6.3 Astra": 61,
+        "Gemini 4 Neon": 59,
+        "Gemini Helium": 55,
+        "Fable 5.2": 62,
+        "GPT-6.2 Sol": 54
+      }
+    },
+    {
+      "benchmark": "FrontierCode 2.0",
+      "category": "Agentic coding",
+      "source": "Release / System Card",
+      "url": "https://www.anthropic.com/",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 57.6,
+        "Sonnet 5.6": 52.1,
+        "GPT-6.3 Astra": 44.1,
+        "Gemini 4 Neon": 46.2,
+        "Gemini Helium": 37.0,
+        "Fable 5.2": 50.2,
+        "GPT-6.2 Sol": 43.8
+      }
+    },
+    {
+      "benchmark": "Terminal-Bench 4.1",
+      "category": "Agentic coding",
+      "source": "Terminal-Bench",
+      "url": "https://www.tbench.ai/",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 73.0,
+        "Sonnet 5.6": 67.9,
+        "GPT-6.3 Astra": 67.3,
+        "Gemini 4 Neon": 65.2,
+        "Gemini Helium": 60.0,
+        "Fable 5.2": 68.0,
+        "GPT-6.2 Sol": 61.5
+      }
+    },
+    {
+      "benchmark": "Terminal-Bench-Science 0.1",
+      "category": "Agentic scientific research",
+      "source": "Terminal-Bench",
+      "url": "https://www.tbench.ai/",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 79.3,
+        "Sonnet 5.6": 74.9,
+        "GPT-6.3 Astra": 78.9,
+        "Gemini 4 Neon": 70.5,
+        "Gemini Helium": 61.0,
+        "Fable 5.2": 74.6,
+        "GPT-6.2 Sol": 68.0
+      }
+    },
+    {
+      "benchmark": "Humanity's Last Exam Diamond (No tools)",
+      "category": "Reasoning",
+      "source": "HLE / System Card",
+      "url": "https://agi.safe.ai/",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 78.5,
+        "Sonnet 5.6": 69.3,
+        "GPT-6.3 Astra": 73.9,
+        "Gemini 4 Neon": 71.3,
+        "Gemini Helium": 64.7,
+        "Fable 5.2": 79.3,
+        "GPT-6.2 Sol": 64.0
+      }
+    },
+    {
+      "benchmark": "Humanity's Last Exam Diamond (With tools)",
+      "category": "Reasoning",
+      "source": "HLE / System Card",
+      "url": "https://agi.safe.ai/",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 90.2,
+        "Sonnet 5.6": 84.3,
+        "Fable 5.2": 88.3
+      }
+    },
+    {
+      "benchmark": "OSWorld 2.1 (offline, partial)",
+      "category": "Computer use",
+      "source": "OSWorld",
+      "url": "https://os-world.github.io/",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 89.9,
+        "Sonnet 5.6": 89.1,
+        "GPT-6.3 Astra": 87.4,
+        "Gemini 4 Neon": 87.8,
+        "Fable 5.2": 89.6,
+        "GPT-6.2 Sol": 78.0
+      }
+    },
+    {
+      "benchmark": "Harvey LAB 2.0",
+      "category": "Legal work",
+      "source": "Harvey LAB",
+      "url": "https://www.harvey.ai/",
+      "unit": "Elo",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 2219,
+        "Sonnet 5.6": 2109,
+        "GPT-6.3 Astra": 1996,
+        "Gemini 4 Neon": 1719,
+        "Fable 5.2": 2132
+      }
+    },
+    {
+      "benchmark": "AutomationBench 1.5",
+      "category": "Business workflows",
+      "source": "AutomationBench",
+      "url": "https://artificialanalysis.ai/",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 63.0,
+        "Sonnet 5.6": 50.0,
+        "GPT-6.3 Astra": 45.0,
+        "Gemini 4 Neon": 71.0,
+        "Gemini Helium": 52.0,
+        "Fable 5.2": 45.0
+      }
+    },
+    {
+      "benchmark": "HealthBench Professional",
+      "category": "Healthcare",
+      "source": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 76.7,
+        "Sonnet 5.6": 76.1,
+        "GPT-6.3 Astra": 72.0,
+        "Gemini 4 Neon": 75.1
+      }
+    },
+    {
+      "benchmark": "BenchCAD 2.1 (with tools)",
+      "category": "Visual reasoning",
+      "source": "Release / System Card",
+      "url": "https://www.anthropic.com/",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 91.4,
+        "Sonnet 5.6": 82.0,
+        "Fable 5.2": 83.5,
+        "GPT-6.2 Sol": 73.1
+      }
+    },
+    {
+      "benchmark": "RoboDojo Sim",
+      "category": "Robotics",
+      "source": "RoboDojo",
+      "url": "https://www.anthropic.com/",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 82.2,
+        "Sonnet 5.6": 59.6,
+        "GPT-6.3 Astra": 75.5,
+        "Gemini 4 Neon": 44.2,
+        "Fable 5.2": 64.9,
+        "GPT-6.2 Sol": 53.2
+      }
+    },
+    {
+      "benchmark": "GDPval-AA v2.1",
+      "category": "Knowledge work",
+      "source": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/",
+      "unit": "Elo",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 1766,
+        "Sonnet 5.6": 1801,
+        "Fable 5.2": 1833,
+        "GPT-6.2 Sol": 1549
+      }
+    },
+    {
+      "benchmark": "AA-Briefcase v1.1",
+      "category": "Legal / knowledge work",
+      "source": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/",
+      "unit": "Elo",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 1758,
+        "Sonnet 5.6": 1733,
+        "GPT-6.3 Astra": 1751,
+        "Gemini 4 Neon": 1692,
+        "Gemini Helium": 1753,
+        "Fable 5.2": 1776,
+        "GPT-6.2 Sol": 1608
+      }
+    },
+    {
+      "benchmark": "CursorBench",
+      "category": "Agentic coding",
+      "source": "Cursor",
+      "url": "https://cursor.com/",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {}
+    }
+  ]
 }

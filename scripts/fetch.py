@@ -6,207 +6,191 @@ import requests
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
-ALIASES_PATH = DATA_DIR / "aliases.json"
+MODELS_PATH = DATA_DIR / "models.json"
+OVERRIDES_PATH = DATA_DIR / "manual_overrides.json"
 OUT_PATH = DATA_DIR / "benchmarks.json"
 
 TIMEOUT = 25
-HEADERS = {"User-Agent": "ai-benchmarks-aggregator/1.0 (github-actions)"}
+HEADERS = {"User-Agent": "ai-benchmarks-matrix/2.0 (github-actions)"}
 
 
-def load_aliases() -> dict[str, str]:
-    if not ALIASES_PATH.exists():
-        return {}
-    with open(ALIASES_PATH, "r", encoding="utf-8") as f:
-        raw = json.load(f)
-    return {k.strip().lower(): v.strip() for k, v in raw.items()}
+def load_config():
+    with open(MODELS_PATH, "r", encoding="utf-8") as f:
+        cfg = json.load(f)
+    featured = cfg.get("featured_models", [])
+    aliases = {k.strip().lower(): v.strip() for k, v in cfg.get("aliases", {}).items()}
+    return featured, aliases
 
 
-def normalize_name(name: str, aliases: dict[str, str]) -> str:
-    if not name:
-        return "Unknown"
-    cleaned = name.strip()
-    key = cleaned.lower()
-    if key in aliases:
-        return aliases[key]
-    short = key.split("/")[-1]
+def normalize_model(raw_name: str, featured: list[str], aliases: dict[str, str]) -> str | None:
+    if not raw_name:
+        return None
+    low = raw_name.strip().lower()
+    if low in aliases:
+        return aliases[low]
+    short = low.split("/")[-1]
     if short in aliases:
         return aliases[short]
-    return cleaned
+    for m in featured:
+        if m.lower() == low or m.lower() == short:
+            return m
+    return None
 
 
-def infer_provider(raw_name: str) -> str:
-    low = raw_name.lower()
-    if "/" in raw_name:
-        return raw_name.split("/")[0]
-    for prefix, provider in [
-        ("claude", "Anthropic"),
-        ("gpt", "OpenAI"),
-        ("o1", "OpenAI"),
-        ("o3", "OpenAI"),
-        ("o4", "OpenAI"),
-        ("gemini", "Google"),
-        ("llama", "Meta"),
-        ("qwen", "Alibaba"),
-        ("deepseek", "DeepSeek"),
-        ("mistral", "Mistral"),
-        ("grok", "xAI"),
-    ]:
-        if prefix in low:
-            return provider
-    return "Other"
-
-
-def fetch_open_llm_hf(aliases: dict[str, str], limit: int = 50) -> list[dict]:
-    url = (
-        "https://datasets-server.huggingface.co/rows"
-        f"?dataset=open-llm-leaderboard%2Fcontents&config=default&split=train&offset=0&length={limit}"
-    )
-    r = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
-    r.raise_for_status()
-    payload = r.json()
-    rows = []
-
-    for item in payload.get("rows", []):
-        row = item.get("row", {})
-        raw_model = row.get("fullname") or row.get("Model") or ""
-        if not raw_model:
-            continue
-        model = normalize_name(raw_model, aliases)
-        provider = infer_provider(raw_model)
-
-        metrics = {
-            "HF Avg": row.get("Average ⬆️"),
-            "IFEval": row.get("IFEval"),
-            "BBH": row.get("BBH"),
-            "MATH Lvl 5": row.get("MATH Lvl 5"),
-            "GPQA": row.get("GPQA"),
-            "MMLU-PRO": row.get("MMLU-PRO"),
+def upsert_row(matrix: dict, bench: dict):
+    key = bench["benchmark"].strip().lower()
+    if key not in matrix:
+        matrix[key] = {
+            "benchmark": bench["benchmark"],
+            "category": bench.get("category", "General"),
+            "source": bench.get("source", "Manual"),
+            "url": bench.get("url", ""),
+            "unit": bench.get("unit", "%"),
+            "higher_is_better": bench.get("higher_is_better", True),
+            "scores": {},
         }
-        for metric, val in metrics.items():
-            if isinstance(val, (int, float)):
-                rows.append({
-                    "model": model,
-                    "provider": provider,
-                    "source": "Open LLM Leaderboard",
-                    "category": "General",
-                    "metric": metric,
-                    "score": round(float(val), 2),
-                    "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard",
-                })
-    return rows
+    target = matrix[key]
+    for model, score in (bench.get("scores") or {}).items():
+        if isinstance(score, (int, float)):
+            target["scores"][model] = round(float(score), 2) if isinstance(score, float) else score
 
 
-def fetch_swebench(aliases: dict[str, str]) -> list[dict]:
+def fetch_swebench(featured, aliases, matrix) -> int:
     url = "https://raw.githubusercontent.com/SWE-bench/swe-bench.github.io/master/data/leaderboards.json"
     r = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
     r.raise_for_status()
     data = r.json()
-    rows = []
+    updated = 0
 
     for board in data.get("leaderboards", []):
-        board_name = board.get("name", "SWE-bench")
+        board_name = board.get("name", "Verified")
+        if board_name.lower() not in ("verified", "pro", "lite"):
+            continue
+        scores = {}
         for res in board.get("results", []):
-            raw_model = res.get("name") or ""
-            score = res.get("resolved")
-            if not raw_model or not isinstance(score, (int, float)):
-                continue
-            rows.append({
-                "model": normalize_name(raw_model, aliases),
-                "provider": infer_provider(raw_model),
+            model = normalize_model(res.get("name", ""), featured, aliases)
+            val = res.get("resolved")
+            if model and isinstance(val, (int, float)):
+                if model not in scores or val > scores[model]:
+                    scores[model] = round(float(val), 1)
+        if scores:
+            upsert_row(matrix, {
+                "benchmark": f"SWE-bench {board_name}",
+                "category": "Agentic coding",
                 "source": "SWE-bench",
-                "category": "Coding",
-                "metric": f"SWE-bench ({board_name})",
-                "score": round(float(score), 2),
                 "url": "https://www.swebench.com/",
+                "unit": "%",
+                "higher_is_better": True,
+                "scores": scores,
             })
-    return rows
+            updated += len(scores)
+    return updated
 
 
-def fetch_optional_artificial_analysis(aliases: dict[str, str]) -> list[dict]:
+def fetch_artificial_analysis(featured, aliases, matrix) -> int:
     api_key = os.getenv("AA_API_KEY", "").strip()
     if not api_key:
-        return []
+        return 0
     url = "https://artificialanalysis.ai/api/v2/data/llms/models"
     r = requests.get(url, headers={"x-api-key": api_key, **HEADERS}, timeout=TIMEOUT)
     r.raise_for_status()
     data = r.json()
-    rows = []
+    intel_scores = {}
+    coding_scores = {}
+    math_scores = {}
 
     for m in data.get("data", []):
-        raw_name = m.get("name", "")
-        if not raw_name:
+        model = normalize_model(m.get("name", ""), featured, aliases)
+        if not model:
             continue
         evals = m.get("evaluations", {}) or {}
-        intel = evals.get("artificial_analysis_intelligence_index")
-        if isinstance(intel, (int, float)):
-            rows.append({
-                "model": normalize_name(raw_name, aliases),
-                "provider": (m.get("model_creator") or {}).get("name") or infer_provider(raw_name),
-                "source": "Artificial Analysis",
-                "category": "General",
-                "metric": "AA Intelligence Index",
-                "score": round(float(intel), 2),
-                "url": "https://artificialanalysis.ai/leaderboards/models",
-            })
-        coding = evals.get("artificial_analysis_coding_index")
-        if isinstance(coding, (int, float)):
-            rows.append({
-                "model": normalize_name(raw_name, aliases),
-                "provider": (m.get("model_creator") or {}).get("name") or infer_provider(raw_name),
-                "source": "Artificial Analysis",
-                "category": "Coding",
-                "metric": "AA Coding Index",
-                "score": round(float(coding), 2),
-                "url": "https://artificialanalysis.ai/leaderboards/models",
-            })
-    return rows
+        if isinstance(evals.get("artificial_analysis_intelligence_index"), (int, float)):
+            intel_scores[model] = round(float(evals["artificial_analysis_intelligence_index"]), 1)
+        if isinstance(evals.get("artificial_analysis_coding_index"), (int, float)):
+            coding_scores[model] = round(float(evals["artificial_analysis_coding_index"]), 1)
+        if isinstance(evals.get("artificial_analysis_math_index"), (int, float)):
+            math_scores[model] = round(float(evals["artificial_analysis_math_index"]), 1)
+
+    count = 0
+    if intel_scores:
+        upsert_row(matrix, {
+            "benchmark": "AA Intelligence Index (live)",
+            "category": "General intelligence",
+            "source": "Artificial Analysis API",
+            "url": "https://artificialanalysis.ai/leaderboards/models",
+            "unit": "score",
+            "higher_is_better": True,
+            "scores": intel_scores,
+        })
+        count += len(intel_scores)
+    if coding_scores:
+        upsert_row(matrix, {
+            "benchmark": "AA Coding Index (live)",
+            "category": "Agentic coding",
+            "source": "Artificial Analysis API",
+            "url": "https://artificialanalysis.ai/leaderboards/models",
+            "unit": "score",
+            "higher_is_better": True,
+            "scores": coding_scores,
+        })
+        count += len(coding_scores)
+    if math_scores:
+        upsert_row(matrix, {
+            "benchmark": "AA Math Index (live)",
+            "category": "Math",
+            "source": "Artificial Analysis API",
+            "url": "https://artificialanalysis.ai/leaderboards/models",
+            "unit": "score",
+            "higher_is_better": True,
+            "scores": math_scores,
+        })
+        count += len(math_scores)
+    return count
 
 
 def main():
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    aliases = load_aliases()
+    featured, aliases = load_config()
+    matrix = {}
 
-    collectors = [
-        ("Open LLM Leaderboard", fetch_open_llm_hf),
-        ("SWE-bench", fetch_swebench),
-        ("Artificial Analysis", fetch_optional_artificial_analysis),
+    # 1. Load curated / system card / manual overrides (including CursorBench placeholder)
+    if OVERRIDES_PATH.exists():
+        with open(OVERRIDES_PATH, "r", encoding="utf-8") as f:
+            ov = json.load(f)
+        for b in ov.get("benchmarks", []):
+            upsert_row(matrix, b)
+
+    sources_status = [
+        {"source": "Curated Matrix (manual_overrides.json)", "ok": True, "rows": len(matrix)}
     ]
 
-    all_rows = []
-    status = []
-
-    for name, fn in collectors:
+    # 2. Overlay live neutral feeds (only for featured models)
+    for name, fn in [
+        ("SWE-bench", fetch_swebench),
+        ("Artificial Analysis API", fetch_artificial_analysis),
+    ]:
         try:
-            rows = fn(aliases)
-            all_rows.extend(rows)
-            status.append({"source": name, "ok": True, "rows": len(rows)})
-            print(f"[OK] {name}: {len(rows)} entries")
+            n = fn(featured, aliases, matrix)
+            sources_status.append({
+                "source": name,
+                "ok": True,
+                "rows": n,
+                "note": "set AA_API_KEY secret to enable" if (name.startswith("Artificial") and n == 0 and not os.getenv("AA_API_KEY")) else ""
+            })
+            print(f"[OK] {name}: {n} scores matched featured models")
         except Exception as e:
-            status.append({"source": name, "ok": False, "error": str(e), "rows": 0})
-            print(f"[WARN] {name} failed: {e}")
-
-    dedup = {}
-    for row in all_rows:
-        key = (row["model"].lower(), row["source"], row["metric"])
-        if key not in dedup or row["score"] > dedup[key]["score"]:
-            dedup[key] = row
-
-    final_rows = sorted(
-        dedup.values(),
-        key=lambda x: (x["source"], x["metric"], -x["score"]),
-    )
+            sources_status.append({"source": name, "ok": False, "rows": 0, "error": str(e)})
+            print(f"[WARN] {name}: {e}")
 
     payload = {
         "updated_at": datetime.now(timezone.utc).isoformat(),
-        "total_entries": len(final_rows),
-        "total_models": len({r["model"] for r in final_rows}),
-        "sources": status,
-        "benchmarks": final_rows,
+        "models": featured,
+        "sources": sources_status,
+        "rows": list(matrix.values()),
     }
 
     with open(OUT_PATH, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
-    print(f"Wrote {len(final_rows)} entries to {OUT_PATH}")
+    print(f"Wrote {len(payload['rows'])} benchmark rows across {len(featured)} models -> {OUT_PATH}")
 
 
 if __name__ == "__main__":

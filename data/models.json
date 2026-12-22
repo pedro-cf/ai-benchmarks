@@ -1,0 +1,28 @@
+{
+  "featured_models": [
+    "Opus 5.6",
+    "Sonnet 5.6",
+    "GPT-6.3 Astra",
+    "Gemini 4 Neon",
+    "Gemini Helium",
+    "Fable 5.2",
+    "GPT-6.2 Sol"
+  ],
+  "aliases": {
+    "claude-opus-5-6": "Opus 5.6",
+    "claude-opus-5.6": "Opus 5.6",
+    "claude opus 5.6": "Opus 5.6",
+    "claude-sonnet-5-6": "Sonnet 5.6",
+    "claude-sonnet-5.6": "Sonnet 5.6",
+    "claude sonnet 5.6": "Sonnet 5.6",
+    "gpt-6.3-astra": "GPT-6.3 Astra",
+    "gpt-6.3 astra": "GPT-6.3 Astra",
+    "gemini-4-neon": "Gemini 4 Neon",
+    "gemini 4 neon": "Gemini 4 Neon",
+    "gemini-helium": "Gemini Helium",
+    "gemini helium": "Gemini Helium",
+    "fable-5.2": "Fable 5.2",
+    "claude fable 5.2": "Fable 5.2",
+    "gpt-6.2-sol": "GPT-6.2 Sol"
+  }
+}

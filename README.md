@@ -1,18 +1,8 @@
-# AI Benchmarks Aggregator (Free GitHub Pages + Actions)
+# Frontier AI Benchmarks Matrix
 
-A zero-cost, automated AI benchmark aggregator that collects scores from neutral public sources daily via GitHub Actions and publishes a searchable dashboard on GitHub Pages.
+Clean comparison matrix with **top frontier models as columns**, **benchmarks as rows**, and **per-row winners highlighted** (just like model release cards).
 
-## Setup
-
-1. Extract this ZIP and push it to a **public** GitHub repository.
-2. In your repo, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
-3. Go to **Actions → Update Benchmarks & Deploy → Run workflow** to generate the initial `data/benchmarks.json` and deploy the site.
-4. *(Optional)* Add an `AA_API_KEY` secret in **Settings → Secrets and variables → Actions** to also pull Artificial Analysis indices.
-
-## Structure
-
-- `.github/workflows/update.yml` — Daily cron + manual dispatch workflow
-- `scripts/fetch.py` — Multi-source collector with deduplication and per-source fault tolerance
-- `data/aliases.json` — Model name normalization map
-- `data/benchmarks.json` — Generated snapshot (created on first run)
-- `index.html` — Static filterable, sortable dashboard with CSV export
+## How to customize
+- **Models (columns):** Edit `data/models.json` -> `featured_models` (and `aliases` for name matching).
+- **Benchmarks / CursorBench / custom scores:** Edit `data/manual_overrides.json`. Any scores you add there appear immediately and are preserved on daily updates.
+- **Live feeds:** GitHub Actions runs `scripts/fetch.py` daily at `06:00 UTC` to pull live **SWE-bench** scores (and **Artificial Analysis** indices if you add a free `AA_API_KEY` secret in repo Settings).

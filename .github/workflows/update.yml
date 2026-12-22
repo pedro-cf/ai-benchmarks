@@ -26,6 +26,8 @@ jobs:
         run: pip install requests
 
       - name: Fetch latest benchmarks
+        env:
+          AA_API_KEY: ${{ secrets.AA_API_KEY }}
         run: python scripts/fetch.py
 
       - name: Commit updated data if changed
