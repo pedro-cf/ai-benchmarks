@@ -188,8 +188,10 @@
     .series, .dot { transition: opacity .15s; }
     .plot .dim { opacity: .15; }
     .dot { stroke: var(--surface); stroke-width: 1.5; }
+    .cross { stroke: var(--line-strong); stroke-width: 1; }
     .tip {
       position: absolute;
+      top: 4px;
       z-index: 5;
       padding: 8px 10px;
       background: var(--head);
@@ -201,7 +203,8 @@
       pointer-events: none;
     }
     .tip div { display: flex; align-items: center; gap: 7px; }
-    .tip strong { font-weight: 500; }
+    .tip i { width: 12px; height: 2px; border-radius: 1px; }
+    .tip b { min-width: 42px; text-align: right; font-variant-numeric: tabular-nums; }
     .tip span { color: var(--muted); }
 
     .card { min-height: 0; overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
@@ -585,46 +588,49 @@
       LINES.forEach(({ i, color, steps }) => steps.filter(s => s.time >= t0).forEach(s =>
         svgEl("circle", { class: "dot", "data-i": i, cx: x(s.time), cy: y(s.v), r: 3.5, style: `fill: ${color}` }, svg)));
 
-      // The tooltip names one release: between releases a line is only a visual guide, not a score.
-      const releases = LINES.flatMap(l => l.steps.filter(s => s.time >= t0).map(s => ({ ...s, i: l.i, color: l.color, px: x(s.time), py: y(s.v) })))
-        .sort((a, b) => a.time - b.time);
-      if (!releases.length) return;
-      const mark = svgEl("circle", { class: "dot", r: 6, visibility: "hidden" }, svg);
+      const cross = svgEl("line", { class: "cross", y1: box.top, y2: box.bottom, visibility: "hidden" }, svg);
+      const marks = svgEl("g", {}, svg);
       const tip = document.createElement("div");
       tip.className = "tip";
       tip.hidden = true;
       plot.append(tip);
-      let current = null;
-      function show(r) {
-        if (r === current) return;
-        current = r;
-        focusSeries(r.i);
-        mark.setAttribute("cx", r.px);
-        mark.setAttribute("cy", r.py);
-        mark.setAttribute("style", `fill: ${r.color}`);
-        mark.setAttribute("visibility", "visible");
-        const row = document.createElement("div"), value = document.createElement("b");
-        const name = document.createElement("strong"), day = document.createElement("span");
-        value.textContent = fmt(r.v, "%");
-        name.textContent = r.name;
-        day.textContent = new Date(r.time).toISOString().slice(0, 10);
-        row.append(value, name);
-        tip.replaceChildren(row, day);
+      let current = t1;
+      // Every family's best released model on that day, best first.
+      function show(time) {
+        current = Math.max(t0, Math.min(t1, time));
+        const px = x(current);
+        cross.setAttribute("x1", px);
+        cross.setAttribute("x2", px);
+        cross.setAttribute("visibility", "visible");
+        const ranked = LINES.map(l => ({ ...l, best: l.steps.filter(s => s.time <= current).at(-1) }))
+          .filter(l => l.best).sort((a, b) => b.best.v - a.best.v);
+        // Enlarge the dots the listed scores come from.
+        marks.replaceChildren();
+        ranked.filter(l => l.best.time >= t0).forEach(l =>
+          svgEl("circle", { class: "dot", cx: x(l.best.time), cy: y(l.best.v), r: 5.5, style: `fill: ${l.color}` }, marks));
+        const day = document.createElement("span");
+        day.textContent = new Date(current).toISOString().slice(0, 10);
+        tip.replaceChildren(day, ...ranked.map(l => {
+          const row = document.createElement("div"), key = document.createElement("i");
+          const value = document.createElement("b"), name = document.createElement("span");
+          key.style.background = l.color;
+          value.textContent = fmt(l.best.v, "%");
+          name.textContent = l.best.name;
+          row.append(key, value, name);
+          return row;
+        }));
         tip.hidden = false;
-        const w = tip.offsetWidth, h = tip.offsetHeight;
-        tip.style.left = `${Math.max(0, Math.min(W - w, r.px - w / 2))}px`;
-        tip.style.top = `${r.py - h - 12 >= 0 ? r.py - h - 12 : r.py + 12}px`;
+        const w = tip.offsetWidth;
+        tip.style.left = `${px + 12 + w <= W ? px + 12 : Math.max(0, px - 12 - w)}px`;
       }
       function hide() {
-        current = null;
-        focusSeries(-1);
-        mark.setAttribute("visibility", "hidden");
+        cross.setAttribute("visibility", "hidden");
+        marks.replaceChildren();
         tip.hidden = true;
       }
       function track(e) {
-        const at = svg.getBoundingClientRect(), mx = e.clientX - at.left, my = e.clientY - at.top;
-        const distance = r => Math.hypot(r.px - mx, r.py - my);
-        show(releases.reduce((a, b) => distance(b) < distance(a) ? b : a));
+        const at = e.clientX - svg.getBoundingClientRect().left;
+        show(t0 + Math.round((at - box.left) / (box.right - box.left) * (t1 - t0) / DAY) * DAY);
       }
       svg.addEventListener("pointermove", track);
       svg.addEventListener("pointerdown", track);
@@ -634,8 +640,10 @@
         const dir = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
         if (!dir) return;
         e.preventDefault();
-        const at = current ? releases.indexOf(current) + dir : releases.length - 1;
-        show(releases[Math.max(0, Math.min(releases.length - 1, at))]);
+        if (tip.hidden) return show(t1);
+        // Jump between releases.
+        const stops = [...new Set([t0, t1, ...LINES.flatMap(l => l.steps.map(s => s.time)).filter(t => t > t0)])].sort((a, b) => a - b);
+        show(dir > 0 ? stops.find(t => t > current) ?? t1 : stops.filter(t => t < current).at(-1) ?? t0);
       });
     }
 
