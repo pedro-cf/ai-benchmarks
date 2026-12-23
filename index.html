@@ -21,6 +21,7 @@
       color-scheme: light dark;
       --bg: #f7f6f3;
       --surface: #ffffff;
+      --chart-grid: rgba(0, 0, 0, .09);
       --head: #f1efea;
       --hover: #faf9f6;
       --line: #dcd8d0;
@@ -36,6 +37,8 @@
       --heart: #bf3989;
       --switch: #8f8a80;
       --switch-on: #1f8a4f;
+      /* Line colors, in an order that stays distinguishable with color blindness. */
+      --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2; --s8: #ec4647;
       --bench: 324px;
       --col: 104px;
     }
@@ -43,6 +46,7 @@
       :root {
         --bg: #0f1114;
         --surface: #16191d;
+      --chart-grid: rgba(255, 255, 255, .08);
         --head: #1e2227;
         --hover: #1a1e23;
         --line: #363d46;
@@ -56,15 +60,17 @@
         --overall-best: #1f7a48;
         --accent: #5fd693;
         --heart: #db61a2;
+        --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --s8: #eb6263;
         --switch: #59626e;
         --switch-on: #2c9c5f;
       }
     }
+    /* Type scale: 20 title, 16 Overall, 13 text and table, 12 secondary, 11 tags and axis. */
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
     body {
       margin: 0;
-      font: 14px/20px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      font: 13px/19px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
     }
@@ -78,16 +84,16 @@
       flex-direction: column;
       height: 100vh;
       height: 100dvh;
-      min-height: 560px;
+      min-height: 960px;
       max-width: 1520px;
       margin: 0 auto;
-      padding: 24px;
+      padding: 14px 24px 24px;
     }
     header, .toolbar { display: flex; flex-wrap: wrap; align-items: center; flex: none; }
-    header { justify-content: space-between; gap: 12px 24px; margin-bottom: 18px; }
-    h1 { margin: 0; font-size: 24px; line-height: 30px; font-weight: 700; letter-spacing: -0.02em; }
-    .meta, .count { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
-    .meta { margin-top: 3px; }
+    header { gap: 4px 20px; margin-bottom: 12px; }
+    h1 { margin: 0; font-size: 20px; line-height: 26px; font-weight: 700; letter-spacing: -0.02em; }
+    .meta, .count { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .meta { margin-left: auto; }
     .title { display: flex; align-items: center; gap: 8px; }
     .info { position: relative; display: flex; }
     #infoBtn { display: flex; padding: 5px; background: none; border: 0; border-radius: 50%; color: var(--muted); cursor: pointer; }
@@ -109,9 +115,10 @@
       font-size: 13px;
       line-height: 19px;
     }
-    .panel h2 { margin: 0 0 6px; font-size: 15px; }
+    .panel h2 { margin: 0 0 6px; font-size: 14px; }
     .panel h3 { margin: 14px 0 4px; font-size: 13px; }
     .panel p, .panel ul { margin: 0; color: var(--muted); }
+    .panel p + p { margin-top: 6px; }
     .panel ul { padding-left: 16px; }
     .panel li + li { margin-top: 3px; }
     .panel a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
@@ -166,6 +173,37 @@
     .actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
     .count { margin-left: 6px; font-weight: 400; }
 
+    .chart { flex: none; margin-bottom: 12px; padding: 8px 16px 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+    .chart-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 24px; }
+    .chart h2 { margin: 0; color: var(--muted); font-size: 12px; font-weight: 500; }
+    .ranges { display: flex; gap: 2px; margin-left: auto; }
+    .ranges button { padding: 2px 8px; background: none; border: 0; border-radius: 5px; color: var(--muted); font-size: 12px; cursor: pointer; }
+    .ranges button:hover { color: var(--text); }
+    .ranges button[aria-pressed="true"] { background: var(--tag); color: var(--text); }
+    .plot { position: relative; height: 240px; }
+    .plot svg { display: block; width: 100%; height: 100%; border-radius: 4px; touch-action: pan-y; }
+    .plot text { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+    .plot .grid { stroke: var(--chart-grid); stroke-width: 1; stroke-dasharray: 1 4; shape-rendering: crispEdges; }
+    .series { fill: none; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .series, .dot { transition: opacity .15s; }
+    .plot .dim { opacity: .15; }
+    .dot { stroke: var(--surface); stroke-width: 1.5; }
+    .tip {
+      position: absolute;
+      z-index: 5;
+      padding: 8px 10px;
+      background: var(--head);
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 18px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .tip div { display: flex; align-items: center; gap: 7px; }
+    .tip strong { font-weight: 500; }
+    .tip span { color: var(--muted); }
+
     .card { min-height: 0; overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
     table {
       width: 100%;
@@ -191,12 +229,13 @@
     thead { position: sticky; top: 0; z-index: 2; }
     thead th, thead td, thead .bench { background: var(--head); }
     thead tr:first-child th { height: 44px; font-size: 13px; line-height: 17px; font-weight: 600; text-wrap: balance; }
-    .overall > * { padding-top: 13px; padding-bottom: 13px; }
+    thead th[data-series] { box-shadow: inset 0 3px var(--series); }
+    .overall > * { padding-top: 10px; padding-bottom: 10px; }
     thead .overall > * { background: var(--overall); border-bottom: 2px solid var(--line-strong); }
-    .overall td { font-size: 20px; line-height: 26px; font-weight: 700; letter-spacing: -0.02em; }
-    .overall .name { font-size: 16px; font-weight: 700; }
+    .overall td { font-size: 16px; line-height: 22px; font-weight: 700; letter-spacing: -0.01em; }
+    .overall .name { font-size: 14px; font-weight: 700; }
     thead .overall .best { background: var(--overall-best); color: #fff; }
-    .sub { display: block; color: var(--muted); font-size: 12px; line-height: 17px; font-weight: 400; }
+    .sub { display: block; color: var(--muted); font-size: 11px; line-height: 15px; font-weight: 400; }
     .name { display: block; font-weight: 600; }
     .name a:hover, thead a:hover { text-decoration: underline; text-underline-offset: 3px; }
     .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
@@ -225,13 +264,22 @@
     }
     @media (max-width: 900px) {
       :root { --bench: 220px; --col: 92px; }
-      .wrap { padding: 16px; }
+      .wrap { padding: 12px 16px 16px; }
+      .author { margin-left: auto; }
+      .meta { order: 1; width: 100%; margin-left: 0; }
       input.control { flex: 1 1 200px; }
     }
     @media (max-width: 640px) {
       :root { --bench: 148px; --col: 84px; }
-      .wrap { padding: 16px 12px 12px; }
-      header { margin-bottom: 14px; }
+      .wrap { padding: 10px 12px 12px; min-height: 1000px; }
+      .chart { padding: 8px 12px 4px; }
+      .plot { height: 200px; }
+      h1 { font-size: 18px; }
+      .title { gap: 2px; }
+      .author { gap: 10px; }
+      .author .by span { display: none; }
+      .author .control { height: 30px; padding: 0 9px; }
+      header { gap: 4px 8px; margin-bottom: 10px; }
       input.control { flex-basis: 140px; min-width: 0; }
       .actions { order: 1; }
       select.control, .toggle, .clear { order: 2; }
@@ -239,9 +287,6 @@
       .panel { position: fixed; top: 54px; left: 12px; right: 12px; width: auto; max-height: calc(100dvh - 66px); }
       thead th:not(.bench) { padding: 8px 4px; }
       .bench { padding-left: 10px; }
-      .name { font-size: 13px; line-height: 18px; }
-      .sub { font-size: 11px; line-height: 15px; }
-      .overall td { font-size: 18px; }
     }
     /* iOS zooms the page when a focused field has text under 16px. */
     @supports (-webkit-touch-callout: none) {
@@ -250,11 +295,12 @@
     @media print {
       @page { size: landscape; margin: 8mm; }
       :root {
-        --bg: #fff; --surface: #fff; --head: #f3f3f3; --line: #ccc; --line-strong: #888; --overall: #e2e2e2; --text: #000; --muted: #555;
+        --bg: #fff; --surface: #fff;
+      --chart-grid: rgba(0, 0, 0, .09); --head: #f3f3f3; --line: #ccc; --line-strong: #888; --overall: #e2e2e2; --text: #000; --muted: #555;
         --tag: #eee; --best: #d5efdc; --best-text: #0c5229; --bench: 210px;
       }
       * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-      .toolbar, .author, .info { display: none; }
+      .toolbar, .author, .info, .chart { display: none; }
       .wrap { display: block; height: auto; min-height: 0; max-width: none; padding: 0; }
       .card { overflow: visible; border-radius: 0; }
       table { min-width: 0; font-size: 11px; }
@@ -268,42 +314,43 @@
 <body>
   <div class="wrap">
     <header>
-      <div>
-        <div class="title">
-          <h1>Model Benchmarks</h1>
-          <div class="info" id="info">
-            <button type="button" id="infoBtn" aria-label="How this page works" aria-expanded="false" aria-controls="infoPanel">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4.5M12 8h.01"/></svg>
-            </button>
-            <div class="panel" id="infoPanel" hidden>
-              <h2>How this page works</h2>
-              <p>Published test results for leading AI models, side by side. Each row is a benchmark: a standard test that many models take. This page runs no tests of its own.</p>
-              <h3>Reading the table</h3>
-              <ul>
-                <li><b class="key">Green</b> marks the best score in a row. Higher is better.</li>
-                <li>Compare across a row, not down a column. Most scores are percentages, but some are index points or Elo ratings.</li>
-                <li>A blank cell means no published score was found. Scores are never estimated.</li>
-              </ul>
-              <h3>What “Overall” means</h3>
-              <p>How often a model beats the others. Each pair of models is compared on the benchmarks they both have scores for, then the results against every other model are averaged. 75% means it wins about three out of four comparisons. A tie counts as half a win, and filters don’t change it.</p>
-              <h3>Where scores come from</h3>
-              <p><a href="https://artificialanalysis.ai/" target="_blank" rel="noopener noreferrer">Artificial Analysis</a> and <a href="https://epoch.ai/benchmarks" target="_blank" rel="noopener noreferrer">Epoch AI</a>, plus benchmark leaderboards and reports from the companies that make the models. Click a benchmark to open its source, or a model to open its announcement.</p>
-              <h3>Good to know</h3>
-              <ul>
-                <li>Small gaps mean little: test settings can differ between sources, and company-reported scores may not be independently checked.</li>
-                <li>Not every model has taken every test, so Overall is less certain for models with many blanks.</li>
-                <li>Rows are ordered by importance, which is a judgment call.</li>
-                <li>Scores are refreshed daily. If a source is unavailable, its last published scores stay.</li>
-              </ul>
-            </div>
+      <div class="title">
+        <h1>Model Benchmarks</h1>
+        <div class="info" id="info">
+          <button type="button" id="infoBtn" aria-label="How this page works" aria-expanded="false" aria-controls="infoPanel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4.5M12 8h.01"/></svg>
+          </button>
+          <div class="panel" id="infoPanel" hidden>
+            <h2>How this page works</h2>
+            <p>Published test results for leading AI models, side by side. Each row is a benchmark: a standard test that many models take. This page runs no tests of its own.</p>
+            <h3>Reading the table</h3>
+            <ul>
+              <li><b class="key">Green</b> marks the best score in a row. Higher is better.</li>
+              <li>Compare across a row, not down a column. Most scores are percentages, but some are index points or Elo ratings.</li>
+              <li>A blank cell means no published score was found. Scores are never estimated.</li>
+            </ul>
+            <h3>What “Overall” means</h3>
+            <p>How often a model beats the others. Each pair of models is compared on the benchmarks they both have scores for, then the results against every other model are averaged. 75% means it wins about three out of four comparisons. A tie counts as half a win, and filters don’t change it.</p>
+            <h3>The chart</h3>
+            <p>Each line follows the model family of the column with the same color, and ends at its Overall score. Each dot is a release that raised the family’s best. Older models are scored the same way, against the other models in this table, so 20% means it would win about one in five comparisons with today’s models. Older models with few published scores are left out.</p>
+            <h3>Where scores come from</h3>
+            <p><a href="https://artificialanalysis.ai/" target="_blank" rel="noopener noreferrer">Artificial Analysis</a> and <a href="https://epoch.ai/benchmarks" target="_blank" rel="noopener noreferrer">Epoch AI</a>, plus <a href="https://arena.ai/leaderboard" target="_blank" rel="noopener noreferrer">Arena</a> (rankings from people’s votes), <a href="https://www.tbench.ai/" target="_blank" rel="noopener noreferrer">Terminal-Bench</a> and reports from the companies that make the models. Click a benchmark to open its source, or a model to open its announcement.</p>
+            <h3>Good to know</h3>
+            <ul>
+              <li>Small gaps mean little: test settings can differ between sources, and company-reported scores may not be independently checked.</li>
+              <li>Not every model has taken every test, so Overall is less certain for models with many blanks.</li>
+              <li>Rows are ordered by importance, which is a judgment call.</li>
+              <li>A few scores can’t be fetched automatically, so they were entered by hand.</li>
+              <li>Scores are refreshed daily. If a source is unavailable, its last published scores stay.</li>
+            </ul>
           </div>
         </div>
-        <div class="meta" id="meta">Loading…</div>
       </div>
+      <div class="meta"><span id="meta">Loading…</span></div>
       <div class="author">
-        <a class="by" href="https://github.com/pedro-cf/ai-benchmarks" target="_blank" rel="noopener noreferrer">
+        <a class="by" aria-label="by pedro-cf, on GitHub" href="https://github.com/pedro-cf/ai-benchmarks" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
-          by pedro-cf
+          <span>by pedro-cf</span>
         </a>
         <a class="control sponsor" href="https://www.buymeacoffee.com/pedro_cf" target="_blank" rel="noopener noreferrer" title="Support this project on Buy Me a Coffee">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
@@ -311,6 +358,14 @@
         </a>
       </div>
     </header>
+
+    <section class="chart" id="chart" aria-labelledby="chartTitle" hidden>
+      <div class="chart-head">
+        <h2 id="chartTitle">Overall</h2>
+        <div class="ranges" id="ranges"></div>
+      </div>
+      <div class="plot" id="plot"></div>
+    </section>
 
     <div class="toolbar">
       <input class="control" type="search" id="search" aria-label="Search benchmarks" placeholder="Search benchmarks" />
@@ -424,8 +479,178 @@
         </tr>`;
     }
 
+    // Colors follow the column, so filtering or ranking never repaints a model.
+    function seriesColor(i) {
+      return i < 8 ? `var(--s${i + 1})` : "var(--muted)";
+    }
+
+    // ---- Overall over time ----
+    let LINES = [];  // Per model: { i, color, steps: [{ time, v, name }] }, oldest first
+    let END = 0;
+    const START = Date.parse("2026-01-01");
+    let rangeDays = Infinity;
+    const DAY = 864e5;
+
+    function svgEl(tag, attrs, parent, text) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      if (text !== undefined) el.textContent = text;
+      parent.append(el);
+      return el;
+    }
+
+    function loadChart(data) {
+      const progress = data.progress || {};
+      END = Date.parse(data.updated_at.slice(0, 10));
+      LINES = MODELS.map((m, i) => ({ i, color: seriesColor(i), steps: (progress[m] || []).map(([day, v, name]) => ({ time: Date.parse(day), v, name })) }))
+        .filter(l => l.steps.length);
+      $("chart").hidden = !LINES.length;
+      if (!LINES.length) return;
+      const options = [[91, "3M"], [182, "6M"], [365, "1Y"]].filter(([days]) => (END - START) / DAY > days);
+      $("ranges").replaceChildren(...[...options, [Infinity, "All"]].map(([days, label]) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = label;
+        b.setAttribute("aria-pressed", days === rangeDays);
+        b.addEventListener("click", () => {
+          rangeDays = days;
+          [...$("ranges").children].forEach(c => c.setAttribute("aria-pressed", c === b));
+          drawChart();
+        });
+        return b;
+      }));
+      new ResizeObserver(drawChart).observe($("plot"));
+    }
+
+    // A smooth path through every point that never rises above or dips below its neighbors (monotone cubic).
+    function curve(p) {
+      const n = p.length;
+      const slope = p.slice(1).map((b, i) => (b[1] - p[i][1]) / (b[0] - p[i][0]));
+      const tangent = p.map((_, i) => {
+        if (i === 0) return slope[0] ?? 0;
+        if (i === n - 1) return 0;  // Level off into the flat end.
+        const a = slope[i - 1], b = slope[i];
+        return a * b <= 0 ? 0 : 2 * a * b / (a + b);
+      });
+      let d = `M${p[0].map(v => v.toFixed(1)).join(" ")}`;
+      for (let i = 1; i < n; i++) {
+        const [x0, y0] = p[i - 1], [x1, y1] = p[i], h = (x1 - x0) / 3;
+        d += `C${[x0 + h, y0 + h * tangent[i - 1], x1 - h, y1 - h * tangent[i], x1, y1].map(v => v.toFixed(1)).join(" ")}`;
+      }
+      return d;
+    }
+
+    function drawChart() {
+      const plot = $("plot"), W = plot.clientWidth, H = plot.clientHeight;
+      if (!W || !H) return;
+      const t1 = END, t0 = Math.max(START, END - rangeDays * DAY);
+      const box = { left: 36, right: W - 8, top: 7, bottom: H - 26 };
+      const x = t => box.left + (t - t0) / (t1 - t0) * (box.right - box.left);
+      const y = v => box.bottom - v / 100 * (box.bottom - box.top);
+
+      plot.replaceChildren();
+      const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, tabindex: 0, role: "img",
+        "aria-label": "Line chart of each model family's best Overall score over time. Use the arrow keys to read it." }, plot);
+      for (const v of [0, 25, 50, 75, 100]) {
+        svgEl("line", { class: "grid", x1: box.left, x2: box.right, y1: y(v), y2: y(v) }, svg);
+        svgEl("text", { x: box.left - 8, y: y(v) + 4, "text-anchor": "end" }, svg, v + "%");
+      }
+
+      // Month starts, as many as fit.
+      const months = [];
+      for (let d = new Date(t0); ;) {
+        d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + (d.getUTCDate() > 1 || months.length ? 1 : 0), 1));
+        if (+d > t1) break;
+        months.push(d);
+      }
+      const fit = Math.max(1, Math.floor((box.right - box.left) / 64));
+      // Steps that divide a year always include January, which carries the year.
+      const every = [1, 2, 3, 4, 6].find(n => months.length / n <= fit) ?? 12 * Math.ceil(months.length / 12 / fit);
+      months.filter(d => (d.getUTCFullYear() * 12 + d.getUTCMonth()) % every === 0).forEach(d => {
+        const year = d.getUTCMonth() === 0;
+        const label = d.toLocaleDateString("en", { timeZone: "UTC", ...(year ? { year: "numeric" } : { month: "short" }) });
+        const px = x(+d);
+        svgEl("line", { class: "grid", x1: px, x2: px, y1: box.top, y2: box.bottom }, svg);
+        svgEl("text", { x: px, y: H - 5, "text-anchor": px < box.left + 12 ? "start" : px > box.right - 12 ? "end" : "middle" }, svg, label);
+      });
+
+      // Lines that began earlier enter from the left edge.
+      const clip = svgEl("clipPath", { id: "plotClip" }, svg);
+      svgEl("rect", { x: box.left, y: 0, width: W - box.left, height: H }, clip);
+      const lines = svgEl("g", { "clip-path": "url(#plotClip)" }, svg);
+      LINES.forEach(({ i, color, steps }) => {
+        const d = curve(steps.map(s => [x(s.time), y(s.v)]));
+        svgEl("path", { class: "series", "data-i": i, d: `${d}H${box.right}`, style: `stroke: ${color}` }, lines);
+      });
+      LINES.forEach(({ i, color, steps }) => steps.filter(s => s.time >= t0).forEach(s =>
+        svgEl("circle", { class: "dot", "data-i": i, cx: x(s.time), cy: y(s.v), r: 3.5, style: `fill: ${color}` }, svg)));
+
+      // The tooltip names one release: between releases a line is only a visual guide, not a score.
+      const releases = LINES.flatMap(l => l.steps.filter(s => s.time >= t0).map(s => ({ ...s, i: l.i, color: l.color, px: x(s.time), py: y(s.v) })))
+        .sort((a, b) => a.time - b.time);
+      if (!releases.length) return;
+      const mark = svgEl("circle", { class: "dot", r: 6, visibility: "hidden" }, svg);
+      const tip = document.createElement("div");
+      tip.className = "tip";
+      tip.hidden = true;
+      plot.append(tip);
+      let current = null;
+      function show(r) {
+        if (r === current) return;
+        current = r;
+        focusSeries(r.i);
+        mark.setAttribute("cx", r.px);
+        mark.setAttribute("cy", r.py);
+        mark.setAttribute("style", `fill: ${r.color}`);
+        mark.setAttribute("visibility", "visible");
+        const row = document.createElement("div"), value = document.createElement("b");
+        const name = document.createElement("strong"), day = document.createElement("span");
+        value.textContent = fmt(r.v, "%");
+        name.textContent = r.name;
+        day.textContent = new Date(r.time).toISOString().slice(0, 10);
+        row.append(value, name);
+        tip.replaceChildren(row, day);
+        tip.hidden = false;
+        const w = tip.offsetWidth, h = tip.offsetHeight;
+        tip.style.left = `${Math.max(0, Math.min(W - w, r.px - w / 2))}px`;
+        tip.style.top = `${r.py - h - 12 >= 0 ? r.py - h - 12 : r.py + 12}px`;
+      }
+      function hide() {
+        current = null;
+        focusSeries(-1);
+        mark.setAttribute("visibility", "hidden");
+        tip.hidden = true;
+      }
+      function track(e) {
+        const at = svg.getBoundingClientRect(), mx = e.clientX - at.left, my = e.clientY - at.top;
+        const distance = r => Math.hypot(r.px - mx, r.py - my);
+        show(releases.reduce((a, b) => distance(b) < distance(a) ? b : a));
+      }
+      svg.addEventListener("pointermove", track);
+      svg.addEventListener("pointerdown", track);
+      svg.addEventListener("pointerleave", hide);
+      svg.addEventListener("blur", hide);
+      svg.addEventListener("keydown", e => {
+        const dir = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+        if (!dir) return;
+        e.preventDefault();
+        const at = current ? releases.indexOf(current) + dir : releases.length - 1;
+        show(releases[Math.max(0, Math.min(releases.length - 1, at))]);
+      });
+    }
+
+    // Pointing at a model's column brings its line forward.
+    function focusSeries(index) {
+      $("plot").querySelectorAll("[data-i]").forEach(el => el.classList.toggle("dim", index >= 0 && +el.dataset.i !== index));
+    }
+    document.querySelector("table").addEventListener("pointerover", e => {
+      const cell = e.target.closest("th, td");
+      focusSeries(cell && cell.colSpan === 1 ? cell.cellIndex - 1 : -1);
+    });
+    document.querySelector("table").addEventListener("pointerleave", () => focusSeries(-1));
+
     function renderHead() {
-      const names = `<tr><th class="bench" scope="col">Benchmarks<span class="count" id="count" aria-live="polite"></span></th>${MODELS.map(m => `<th scope="col">${linked(m, MODEL_LINKS[m])}</th>`).join("")}</tr>`;
+      const names = `<tr><th class="bench" scope="col">Benchmarks<span class="count" id="count" aria-live="polite"></span></th>${MODELS.map((m, i) => `<th scope="col" data-series style="--series: ${seriesColor(i)}">${linked(m, MODEL_LINKS[m])}</th>`).join("")}</tr>`;
       if (!OVERALL) return names;
       const best = bestScore(OVERALL);
       const cells = MODELS.map(m => {
@@ -515,6 +740,12 @@
 
         readUrl();
         render();
+        // The table must not depend on the chart.
+        try {
+          loadChart(data);
+        } catch (err) {
+          console.warn("No chart:", err);
+        }
       } catch (err) {
         els.meta.textContent = `Failed to load benchmarks.json (${err.message})`;
       }

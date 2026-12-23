@@ -10,8 +10,11 @@ Compares flagship AI models across public benchmarks. The best score in each row
 
 - [Artificial Analysis](https://artificialanalysis.ai/)
 - [Epoch AI](https://epoch.ai/benchmarks)
+- [Arena](https://arena.ai/leaderboard)
+- [Terminal-Bench](https://www.tbench.ai/)
+- [Anthropic's Claude Opus 5.6 announcement](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)
 - [SWE-bench](https://www.swebench.com/), once it lists the featured models
-- Curated scores in `data/manual_overrides.json`
+- A few scores that cannot be fetched, in `data/manual_overrides.json`
 
 GitHub Actions refreshes the data and redeploys the page daily. If a source is down, its last published scores are kept.
 
@@ -33,7 +36,7 @@ Then open http://localhost:8000. To fetch Artificial Analysis data, set `AA_API_
 - `index.html`: the page
 - `preview.png`: fallback for the preview image, which is retaken on every update
 
-`data/benchmarks.json` is generated, so don't edit it by hand.
+`data/benchmarks.json` is generated, so don't edit it by hand. `data/history.json` stores each day's Overall scores and only ever grows, so don't delete it.
 
 ## Support
 

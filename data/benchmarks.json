@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-23T11:51:38Z",
+  "updated_at": "2026-12-23T12:21:56Z",
   "models": [
     "Opus 5.6",
     "Fable 5.2",
     "GPT-6.3 Astra",
     "Gemini 4 Neon",
-    "Muse Wonder Full",
+    "Muse Wonder",
     "Kimi K3.1 Pro",
     "DeepSeek V4.1 Flash",
     "Grok 4.7"
@@ -15,32 +15,32 @@
     "Fable 5.2": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
     "GPT-6.3 Astra": "https://openai.com/index/introducing-gpt-6-3-astra/",
     "Gemini 4 Neon": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
-    "Muse Wonder Full": "https://about.fb.com/news/2026/10/introducing-muse-wonder-models/",
+    "Muse Wonder": "https://about.fb.com/news/2026/10/introducing-muse-wonder-models/",
     "Kimi K3.1 Pro": "https://www.kimi.com/blog/kimi-k3-1-pro",
     "DeepSeek V4.1 Flash": "https://api-docs.deepseek.com/news/news260910",
     "Grok 4.7": "https://x.ai/news/grok-4-7"
   },
   "coverage": {
-    "filled": 215,
-    "total": 312,
+    "filled": 226,
+    "total": 328,
     "pct": 68.9,
-    "live": 107,
-    "snapshot": 108
+    "live": 154,
+    "snapshot": 72
   },
   "sources": [
     {
       "source": "Artificial Analysis Snapshot",
       "ok": true,
       "rows": 7,
-      "cells": 56,
+      "cells": 49,
       "tier": "snapshot",
       "note": ""
     },
     {
-      "source": "Verified / System Card Overrides",
+      "source": "Curated scores",
       "ok": true,
-      "rows": 17,
-      "cells": 57,
+      "rows": 9,
+      "cells": 23,
       "tier": "snapshot",
       "note": ""
     },
@@ -49,8 +49,9 @@
       "ok": false,
       "cells": 0,
       "tier": "live",
-      "error": "quota exhausted, retry after 22850s",
-      "carried_forward": 56
+      "error": "quota exhausted, retry after 21032s",
+      "failing_since": "2026-12-23",
+      "carried_forward": 49
     },
     {
       "source": "Epoch AI Benchmark Data",
@@ -58,6 +59,27 @@
       "cells": 107,
       "tier": "live",
       "note": "16 benchmarks from benchmark_data.zip"
+    },
+    {
+      "source": "Terminal-Bench",
+      "ok": true,
+      "cells": 8,
+      "tier": "live",
+      "note": "76 leaderboard entries"
+    },
+    {
+      "source": "Anthropic announcement",
+      "ok": true,
+      "cells": 26,
+      "tier": "live",
+      "note": "7 benchmarks"
+    },
+    {
+      "source": "Arena",
+      "ok": true,
+      "cells": 13,
+      "tier": "live",
+      "note": ""
     },
     {
       "source": "SWE-bench",
@@ -68,14 +90,227 @@
     }
   ],
   "overall": {
-    "Opus 5.6": 92.8,
-    "Fable 5.2": 76.2,
-    "GPT-6.3 Astra": 73.7,
+    "Opus 5.6": 93.0,
+    "Fable 5.2": 73.4,
+    "GPT-6.3 Astra": 75.3,
     "Gemini 4 Neon": 66.6,
-    "Muse Wonder Full": 37.3,
-    "Kimi K3.1 Pro": 27.9,
-    "DeepSeek V4.1 Flash": 14.1,
-    "Grok 4.7": 11.4
+    "Muse Wonder": 33.6,
+    "Kimi K3.1 Pro": 29.5,
+    "DeepSeek V4.1 Flash": 18.6,
+    "Grok 4.7": 10.1
+  },
+  "progress": {
+    "Opus 5.6": [
+      [
+        "2025-08-05",
+        1.8,
+        "Claude Opus 4.1"
+      ],
+      [
+        "2025-11-24",
+        3.4,
+        "Claude Opus 4.5"
+      ],
+      [
+        "2026-02-05",
+        8.3,
+        "Claude Opus 4.6"
+      ],
+      [
+        "2026-04-16",
+        9.4,
+        "Claude Opus 4.7"
+      ],
+      [
+        "2026-05-28",
+        22.6,
+        "Claude Opus 4.8"
+      ],
+      [
+        "2026-07-24",
+        45.6,
+        "Claude Opus 5"
+      ],
+      [
+        "2026-09-22",
+        59.6,
+        "Claude Opus 5.5"
+      ],
+      [
+        "2026-12-21",
+        93.0,
+        "Claude Opus 5.6"
+      ]
+    ],
+    "Fable 5.2": [
+      [
+        "2026-06-09",
+        38.5,
+        "Claude Fable 5"
+      ],
+      [
+        "2026-09-01",
+        53.9,
+        "Claude Fable 5.1"
+      ],
+      [
+        "2026-11-09",
+        73.4,
+        "Claude Fable 5.2"
+      ]
+    ],
+    "GPT-6.3 Astra": [
+      [
+        "2024-07-18",
+        0.0,
+        "GPT-4o mini"
+      ],
+      [
+        "2025-08-07",
+        4.5,
+        "GPT-5"
+      ],
+      [
+        "2025-11-13",
+        5.0,
+        "GPT-5.1"
+      ],
+      [
+        "2025-12-11",
+        8.5,
+        "GPT-5.2"
+      ],
+      [
+        "2026-03-05",
+        18.5,
+        "GPT-5.4"
+      ],
+      [
+        "2026-04-23",
+        41.3,
+        "GPT-5.5"
+      ],
+      [
+        "2026-09-03",
+        59.6,
+        "GPT-6 Astra"
+      ],
+      [
+        "2026-11-17",
+        71.0,
+        "GPT-6.2 Astra"
+      ],
+      [
+        "2026-12-11",
+        75.3,
+        "GPT-6.3 Astra"
+      ]
+    ],
+    "Gemini 4 Neon": [
+      [
+        "2025-12-17",
+        7.5,
+        "Gemini 3 Flash"
+      ],
+      [
+        "2026-02-19",
+        17.1,
+        "Gemini 3.1 Pro"
+      ],
+      [
+        "2026-08-13",
+        22.4,
+        "Gemini 3.7 Flash"
+      ],
+      [
+        "2026-10-13",
+        57.9,
+        "Gemini 4 Argon"
+      ],
+      [
+        "2026-11-10",
+        66.4,
+        "Gemini 4 Carbon"
+      ],
+      [
+        "2026-11-18",
+        66.6,
+        "Gemini 4 Neon"
+      ]
+    ],
+    "Muse Wonder": [
+      [
+        "2026-09-02",
+        18.1,
+        "Muse Spark 1.3"
+      ],
+      [
+        "2026-10-12",
+        33.6,
+        "Muse Wonder"
+      ]
+    ],
+    "Kimi K3.1 Pro": [
+      [
+        "2026-04-20",
+        5.2,
+        "Kimi K2.6"
+      ],
+      [
+        "2026-07-16",
+        9.7,
+        "Kimi K3"
+      ],
+      [
+        "2026-10-23",
+        29.5,
+        "Kimi K3.1 Pro"
+      ]
+    ],
+    "DeepSeek V4.1 Flash": [
+      [
+        "2026-04-24",
+        1.4,
+        "DeepSeek-V4-Pro"
+      ],
+      [
+        "2026-07-31",
+        5.6,
+        "DeepSeek V4 Flash 0731"
+      ],
+      [
+        "2026-08-13",
+        7.9,
+        "DeepSeek V4 Pro 0813"
+      ],
+      [
+        "2026-09-09",
+        18.6,
+        "DeepSeek V4.1 Flash"
+      ]
+    ],
+    "Grok 4.7": [
+      [
+        "2026-02-17",
+        0.0,
+        "Grok 4.20"
+      ],
+      [
+        "2026-07-08",
+        2.2,
+        "Grok 4.5"
+      ],
+      [
+        "2026-08-12",
+        4.4,
+        "Grok 4.6"
+      ],
+      [
+        "2026-09-21",
+        10.1,
+        "Grok 4.7"
+      ]
+    ]
   },
   "rows": [
     {
@@ -95,7 +330,6 @@
         "Fable 5.2": 62,
         "GPT-6.3 Astra": 61,
         "Gemini 4 Neon": 59,
-        "Muse Wonder Full": 46,
         "Kimi K3.1 Pro": 43,
         "DeepSeek V4.1 Flash": 38,
         "Grok 4.7": 34
@@ -105,7 +339,6 @@
         "Fable 5.2": "snapshot",
         "GPT-6.3 Astra": "snapshot",
         "Gemini 4 Neon": "snapshot",
-        "Muse Wonder Full": "snapshot",
         "Kimi K3.1 Pro": "snapshot",
         "DeepSeek V4.1 Flash": "snapshot",
         "Grok 4.7": "snapshot"
@@ -115,10 +348,43 @@
         "Fable 5.2": "Last known AA API (claude-fable-5-2)",
         "GPT-6.3 Astra": "Last known AA API (gpt-6-3-astra)",
         "Gemini 4 Neon": "Last known AA API (gemini-4-neon)",
-        "Muse Wonder Full": "Last known AA API (muse-wonder-full)",
         "Kimi K3.1 Pro": "Last known AA API (kimi-k3-1-pro)",
         "DeepSeek V4.1 Flash": "Last known AA API (deepseek-v4-1-flash)",
         "Grok 4.7": "Last known AA API (grok-4-7)"
+      }
+    },
+    {
+      "benchmark": "Arena Text",
+      "tags": [
+        "Chat"
+      ],
+      "source": "Arena",
+      "url": "https://arena.ai/leaderboard/text",
+      "unit": "Elo",
+      "higher_is_better": true,
+      "scores": {
+        "Fable 5.2": 1480,
+        "GPT-6.3 Astra": 1547,
+        "Gemini 4 Neon": 1524,
+        "Muse Wonder": 1505,
+        "Kimi K3.1 Pro": 1461,
+        "Grok 4.7": 1398
+      },
+      "provenance": {
+        "Fable 5.2": "live",
+        "GPT-6.3 Astra": "live",
+        "Gemini 4 Neon": "live",
+        "Muse Wonder": "live",
+        "Kimi K3.1 Pro": "live",
+        "Grok 4.7": "live"
+      },
+      "cell_notes": {
+        "Fable 5.2": "Live Arena (Claude Fable 5.2 (Max))",
+        "GPT-6.3 Astra": "Live Arena (GPT-6.3 Astra (Max))",
+        "Gemini 4 Neon": "Live Arena (Gemini 4 Neon (xHigh))",
+        "Muse Wonder": "Live Arena (Muse Wonder (Max))",
+        "Kimi K3.1 Pro": "Live Arena (Kimi K3.1 Pro (Max))",
+        "Grok 4.7": "Live Arena (Grok 4.7 (xHigh))"
       }
     },
     {
@@ -128,26 +394,38 @@
         "Computer use"
       ],
       "source": "Terminal-Bench",
-      "url": "https://www.tbench.ai/",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
-        "Opus 5.6": 73.0,
-        "Fable 5.2": 68.0,
-        "GPT-6.3 Astra": 67.3,
-        "Gemini 4 Neon": 65.2
+        "Opus 5.6": 70.3,
+        "Fable 5.2": 65.8,
+        "GPT-6.3 Astra": 68.2,
+        "Gemini 4 Neon": 61.2,
+        "Muse Wonder": 47.0,
+        "Kimi K3.1 Pro": 59.7,
+        "DeepSeek V4.1 Flash": 57.0,
+        "Grok 4.7": 38.8
       },
       "provenance": {
-        "Opus 5.6": "snapshot",
-        "Fable 5.2": "snapshot",
-        "GPT-6.3 Astra": "snapshot",
-        "Gemini 4 Neon": "snapshot"
+        "Opus 5.6": "live",
+        "Fable 5.2": "live",
+        "GPT-6.3 Astra": "live",
+        "Gemini 4 Neon": "live",
+        "Muse Wonder": "live",
+        "Kimi K3.1 Pro": "live",
+        "DeepSeek V4.1 Flash": "live",
+        "Grok 4.7": "live"
       },
       "cell_notes": {
-        "Opus 5.6": "Curated system-card snapshot: Terminal-Bench",
-        "Fable 5.2": "Curated system-card snapshot: Terminal-Bench",
-        "GPT-6.3 Astra": "Curated system-card snapshot: Terminal-Bench",
-        "Gemini 4 Neon": "Curated system-card snapshot: Terminal-Bench"
+        "Opus 5.6": "Live Terminal-Bench (Opus 5.6)",
+        "Fable 5.2": "Live Terminal-Bench (Fable 5.2)",
+        "GPT-6.3 Astra": "Live Terminal-Bench (GPT-6.3 Astra)",
+        "Gemini 4 Neon": "Live Terminal-Bench (Gemini 4 Neon)",
+        "Muse Wonder": "Live Terminal-Bench (Muse Wonder)",
+        "Kimi K3.1 Pro": "Live Terminal-Bench (Kimi K3.1 Pro)",
+        "DeepSeek V4.1 Flash": "Live Terminal-Bench (DeepSeek V4.1 Flash 1214)",
+        "Grok 4.7": "Live Terminal-Bench (Grok 4.7)"
       }
     },
     {
@@ -162,19 +440,19 @@
       "scores": {
         "Fable 5.2": 69.9,
         "Gemini 4 Neon": 62.4,
-        "Muse Wonder Full": 40.2,
+        "Muse Wonder": 40.2,
         "Grok 4.7": 29.5
       },
       "provenance": {
         "Fable 5.2": "live",
         "Gemini 4 Neon": "live",
-        "Muse Wonder Full": "live",
+        "Muse Wonder": "live",
         "Grok 4.7": "live"
       },
       "cell_notes": {
         "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
         "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_unknown)",
-        "Muse Wonder Full": "Live Epoch AI (muse-wonder-1.0_max)",
+        "Muse Wonder": "Live Epoch AI (muse-wonder-1.0_max)",
         "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
       }
     },
@@ -183,7 +461,7 @@
       "tags": [
         "Coding"
       ],
-      "source": "System Card",
+      "source": "Anthropic announcement",
       "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
       "unit": "%",
       "higher_is_better": true,
@@ -194,16 +472,16 @@
         "Gemini 4 Neon": 46.2
       },
       "provenance": {
-        "Opus 5.6": "snapshot",
-        "Fable 5.2": "snapshot",
-        "GPT-6.3 Astra": "snapshot",
-        "Gemini 4 Neon": "snapshot"
+        "Opus 5.6": "live",
+        "Fable 5.2": "live",
+        "GPT-6.3 Astra": "live",
+        "Gemini 4 Neon": "live"
       },
       "cell_notes": {
-        "Opus 5.6": "Curated system-card snapshot: System Card",
-        "Fable 5.2": "Curated system-card snapshot: System Card",
-        "GPT-6.3 Astra": "Curated system-card snapshot: System Card",
-        "Gemini 4 Neon": "Curated system-card snapshot: System Card"
+        "Opus 5.6": "Live Anthropic (Opus 5.6)",
+        "Fable 5.2": "Live Anthropic (Fable 5.2)",
+        "GPT-6.3 Astra": "Live Anthropic (GPT-6.3 Astra)",
+        "Gemini 4 Neon": "Live Anthropic (Gemini 4 Neon)"
       }
     },
     {
@@ -211,7 +489,7 @@
       "tags": [
         "Coding"
       ],
-      "source": "Epoch AI + Cursor / System Card",
+      "source": "Epoch AI + Curated",
       "url": "https://epoch.ai/benchmarks/cursorbench",
       "unit": "%",
       "higher_is_better": true,
@@ -236,8 +514,45 @@
         "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
         "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
         "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_xhigh)",
-        "DeepSeek V4.1 Flash": "Curated system-card snapshot: Cursor / System Card",
+        "DeepSeek V4.1 Flash": "Curated: Curated",
         "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
+      }
+    },
+    {
+      "benchmark": "Arena WebDev",
+      "tags": [
+        "Coding"
+      ],
+      "source": "Arena",
+      "url": "https://arena.ai/leaderboard/code/webdev",
+      "unit": "Elo",
+      "higher_is_better": true,
+      "scores": {
+        "Fable 5.2": 1817,
+        "GPT-6.3 Astra": 1939,
+        "Gemini 4 Neon": 1761,
+        "Muse Wonder": 1643,
+        "Kimi K3.1 Pro": 1681,
+        "DeepSeek V4.1 Flash": 1705,
+        "Grok 4.7": 1639
+      },
+      "provenance": {
+        "Fable 5.2": "live",
+        "GPT-6.3 Astra": "live",
+        "Gemini 4 Neon": "live",
+        "Muse Wonder": "live",
+        "Kimi K3.1 Pro": "live",
+        "DeepSeek V4.1 Flash": "live",
+        "Grok 4.7": "live"
+      },
+      "cell_notes": {
+        "Fable 5.2": "Live Arena (Claude Fable 5.2 (xHigh))",
+        "GPT-6.3 Astra": "Live Arena (GPT-6.3 Astra (Max))",
+        "Gemini 4 Neon": "Live Arena (Gemini 4 Neon (xHigh))",
+        "Muse Wonder": "Live Arena (Muse Wonder (Max))",
+        "Kimi K3.1 Pro": "Live Arena (Kimi K3.1 Pro (Max))",
+        "DeepSeek V4.1 Flash": "Live Arena (DeepSeek-V4.1-Flash (Max))",
+        "Grok 4.7": "Live Arena (Grok 4.7 (xHigh))"
       }
     },
     {
@@ -245,7 +560,7 @@
       "tags": [
         "General knowledge"
       ],
-      "source": "HLE / System Card (partial)",
+      "source": "Claude Opus 5.6 system card",
       "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=218",
       "unit": "%",
       "higher_is_better": true,
@@ -262,10 +577,10 @@
         "Gemini 4 Neon": "snapshot"
       },
       "cell_notes": {
-        "Opus 5.6": "Curated system-card snapshot: HLE / System Card (partial)",
-        "Fable 5.2": "Curated system-card snapshot: HLE / System Card (partial)",
-        "GPT-6.3 Astra": "Curated system-card snapshot: HLE / System Card (partial)",
-        "Gemini 4 Neon": "Curated system-card snapshot: HLE / System Card (partial)"
+        "Opus 5.6": "Curated: Claude Opus 5.6 system card",
+        "Fable 5.2": "Curated: Claude Opus 5.6 system card",
+        "GPT-6.3 Astra": "Curated: Claude Opus 5.6 system card",
+        "Gemini 4 Neon": "Curated: Claude Opus 5.6 system card"
       }
     },
     {
@@ -273,7 +588,7 @@
       "tags": [
         "General knowledge"
       ],
-      "source": "HLE / System Card (partial)",
+      "source": "Claude Opus 5.6 system card",
       "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=218",
       "unit": "%",
       "higher_is_better": true,
@@ -286,8 +601,8 @@
         "Fable 5.2": "snapshot"
       },
       "cell_notes": {
-        "Opus 5.6": "Curated system-card snapshot: HLE / System Card (partial)",
-        "Fable 5.2": "Curated system-card snapshot: HLE / System Card (partial)"
+        "Opus 5.6": "Curated: Claude Opus 5.6 system card",
+        "Fable 5.2": "Curated: Claude Opus 5.6 system card"
       }
     },
     {
@@ -337,7 +652,7 @@
         "Fable 5.2": 100.0,
         "GPT-6.3 Astra": 100.0,
         "Gemini 4 Neon": 97.6,
-        "Muse Wonder Full": 70.7,
+        "Muse Wonder": 70.7,
         "Kimi K3.1 Pro": 65.9,
         "DeepSeek V4.1 Flash": 43.9,
         "Grok 4.7": 17.1
@@ -346,7 +661,7 @@
         "Fable 5.2": "live",
         "GPT-6.3 Astra": "live",
         "Gemini 4 Neon": "live",
-        "Muse Wonder Full": "live",
+        "Muse Wonder": "live",
         "Kimi K3.1 Pro": "live",
         "DeepSeek V4.1 Flash": "live",
         "Grok 4.7": "live"
@@ -355,7 +670,7 @@
         "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
         "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
         "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_xhigh)",
-        "Muse Wonder Full": "Live Epoch AI (muse-wonder-1.0_max)",
+        "Muse Wonder": "Live Epoch AI (muse-wonder-1.0_max)",
         "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro-together_max)",
         "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash-1017_max)",
         "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
@@ -374,7 +689,7 @@
         "Fable 5.2": 95.1,
         "GPT-6.3 Astra": 94.4,
         "Gemini 4 Neon": 91.2,
-        "Muse Wonder Full": 82.1,
+        "Muse Wonder": 82.1,
         "Kimi K3.1 Pro": 78.2,
         "DeepSeek V4.1 Flash": 71.2,
         "Grok 4.7": 53.0
@@ -383,7 +698,7 @@
         "Fable 5.2": "live",
         "GPT-6.3 Astra": "live",
         "Gemini 4 Neon": "live",
-        "Muse Wonder Full": "live",
+        "Muse Wonder": "live",
         "Kimi K3.1 Pro": "live",
         "DeepSeek V4.1 Flash": "live",
         "Grok 4.7": "live"
@@ -392,7 +707,7 @@
         "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
         "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
         "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_xhigh)",
-        "Muse Wonder Full": "Live Epoch AI (muse-wonder-1.0_max)",
+        "Muse Wonder": "Live Epoch AI (muse-wonder-1.0_max)",
         "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro-together_max)",
         "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash-1017_max)",
         "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
@@ -413,7 +728,6 @@
         "Fable 5.2": 68,
         "GPT-6.3 Astra": 65,
         "Gemini 4 Neon": 63,
-        "Muse Wonder Full": 51,
         "Kimi K3.1 Pro": 47,
         "DeepSeek V4.1 Flash": 41,
         "Grok 4.7": 39
@@ -423,7 +737,6 @@
         "Fable 5.2": "snapshot",
         "GPT-6.3 Astra": "snapshot",
         "Gemini 4 Neon": "snapshot",
-        "Muse Wonder Full": "snapshot",
         "Kimi K3.1 Pro": "snapshot",
         "DeepSeek V4.1 Flash": "snapshot",
         "Grok 4.7": "snapshot"
@@ -433,7 +746,6 @@
         "Fable 5.2": "Last known AA API (claude-fable-5-2)",
         "GPT-6.3 Astra": "Last known AA API (gpt-6-3-astra)",
         "Gemini 4 Neon": "Last known AA API (gemini-4-neon)",
-        "Muse Wonder Full": "Last known AA API (muse-wonder-full)",
         "Kimi K3.1 Pro": "Last known AA API (kimi-k3-1-pro)",
         "DeepSeek V4.1 Flash": "Last known AA API (deepseek-v4-1-flash)",
         "Grok 4.7": "Last known AA API (grok-4-7)"
@@ -487,7 +799,7 @@
         "Fable 5.2": 86.3,
         "GPT-6.3 Astra": 84.0,
         "Gemini 4 Neon": 78.0,
-        "Muse Wonder Full": 71.1,
+        "Muse Wonder": 71.1,
         "Kimi K3.1 Pro": 70.6,
         "DeepSeek V4.1 Flash": 52.3,
         "Grok 4.7": 62.3
@@ -497,7 +809,7 @@
         "Fable 5.2": "live",
         "GPT-6.3 Astra": "live",
         "Gemini 4 Neon": "live",
-        "Muse Wonder Full": "live",
+        "Muse Wonder": "live",
         "Kimi K3.1 Pro": "live",
         "DeepSeek V4.1 Flash": "live",
         "Grok 4.7": "live"
@@ -507,7 +819,7 @@
         "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
         "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
         "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_medium)",
-        "Muse Wonder Full": "Live Epoch AI (muse-wonder-1.0_max)",
+        "Muse Wonder": "Live Epoch AI (muse-wonder-1.0_max)",
         "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro_unknown)",
         "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash-1017_high)",
         "Grok 4.7": "Live Epoch AI (grok-4.7_low)"
@@ -518,8 +830,8 @@
       "tags": [
         "Business"
       ],
-      "source": "Artificial Analysis (partial)",
-      "url": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "source": "Claude Opus 5.6 system card",
+      "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=218",
       "unit": "Elo",
       "higher_is_better": true,
       "scores": {
@@ -531,8 +843,8 @@
         "Fable 5.2": "snapshot"
       },
       "cell_notes": {
-        "Opus 5.6": "Curated system-card snapshot: Artificial Analysis (partial)",
-        "Fable 5.2": "Curated system-card snapshot: Artificial Analysis (partial)"
+        "Opus 5.6": "Curated: Claude Opus 5.6 system card",
+        "Fable 5.2": "Curated: Claude Opus 5.6 system card"
       }
     },
     {
@@ -550,7 +862,7 @@
         "Fable 5.2": 80.1,
         "GPT-6.3 Astra": 79.9,
         "Gemini 4 Neon": 82.9,
-        "Muse Wonder Full": 66.1,
+        "Muse Wonder": 66.1,
         "Kimi K3.1 Pro": 65.5,
         "DeepSeek V4.1 Flash": 69.8,
         "Grok 4.7": 70.0
@@ -559,7 +871,7 @@
         "Fable 5.2": "live",
         "GPT-6.3 Astra": "live",
         "Gemini 4 Neon": "live",
-        "Muse Wonder Full": "live",
+        "Muse Wonder": "live",
         "Kimi K3.1 Pro": "live",
         "DeepSeek V4.1 Flash": "live",
         "Grok 4.7": "live"
@@ -568,7 +880,7 @@
         "Fable 5.2": "Live Epoch AI (claude-fable-5-2_unknown)",
         "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_unknown)",
         "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_xhigh)",
-        "Muse Wonder Full": "Live Epoch AI (muse-wonder-1.0_max)",
+        "Muse Wonder": "Live Epoch AI (muse-wonder-1.0_max)",
         "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro_unknown)",
         "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash-1017_max)",
         "Grok 4.7": "Live Epoch AI (grok-4.7_unknown)"
@@ -579,7 +891,7 @@
       "tags": [
         "Computer use"
       ],
-      "source": "OSWorld (partial)",
+      "source": "Claude Opus 5.6 system card",
       "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=218",
       "unit": "%",
       "higher_is_better": true,
@@ -596,10 +908,10 @@
         "Gemini 4 Neon": "snapshot"
       },
       "cell_notes": {
-        "Opus 5.6": "Curated system-card snapshot: OSWorld (partial)",
-        "Fable 5.2": "Curated system-card snapshot: OSWorld (partial)",
-        "GPT-6.3 Astra": "Curated system-card snapshot: OSWorld (partial)",
-        "Gemini 4 Neon": "Curated system-card snapshot: OSWorld (partial)"
+        "Opus 5.6": "Curated: Claude Opus 5.6 system card",
+        "Fable 5.2": "Curated: Claude Opus 5.6 system card",
+        "GPT-6.3 Astra": "Curated: Claude Opus 5.6 system card",
+        "Gemini 4 Neon": "Curated: Claude Opus 5.6 system card"
       }
     },
     {
@@ -644,8 +956,8 @@
       "tags": [
         "Business"
       ],
-      "source": "Artificial Analysis (partial)",
-      "url": "https://artificialanalysis.ai/evaluations/aa-briefcase",
+      "source": "Claude Opus 5.6 system card",
+      "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=218",
       "unit": "Elo",
       "higher_is_better": true,
       "scores": {
@@ -661,10 +973,10 @@
         "Gemini 4 Neon": "snapshot"
       },
       "cell_notes": {
-        "Opus 5.6": "Curated system-card snapshot: Artificial Analysis (partial)",
-        "Fable 5.2": "Curated system-card snapshot: Artificial Analysis (partial)",
-        "GPT-6.3 Astra": "Curated system-card snapshot: Artificial Analysis (partial)",
-        "Gemini 4 Neon": "Curated system-card snapshot: Artificial Analysis (partial)"
+        "Opus 5.6": "Curated: Claude Opus 5.6 system card",
+        "Fable 5.2": "Curated: Claude Opus 5.6 system card",
+        "GPT-6.3 Astra": "Curated: Claude Opus 5.6 system card",
+        "Gemini 4 Neon": "Curated: Claude Opus 5.6 system card"
       }
     },
     {
@@ -672,7 +984,7 @@
       "tags": [
         "Business"
       ],
-      "source": "AutomationBench (partial)",
+      "source": "Anthropic announcement",
       "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
       "unit": "%",
       "higher_is_better": true,
@@ -683,16 +995,16 @@
         "Gemini 4 Neon": 71.0
       },
       "provenance": {
-        "Opus 5.6": "snapshot",
-        "Fable 5.2": "snapshot",
-        "GPT-6.3 Astra": "snapshot",
-        "Gemini 4 Neon": "snapshot"
+        "Opus 5.6": "live",
+        "Fable 5.2": "live",
+        "GPT-6.3 Astra": "live",
+        "Gemini 4 Neon": "live"
       },
       "cell_notes": {
-        "Opus 5.6": "Curated system-card snapshot: AutomationBench (partial)",
-        "Fable 5.2": "Curated system-card snapshot: AutomationBench (partial)",
-        "GPT-6.3 Astra": "Curated system-card snapshot: AutomationBench (partial)",
-        "Gemini 4 Neon": "Curated system-card snapshot: AutomationBench (partial)"
+        "Opus 5.6": "Live Anthropic (Opus 5.6)",
+        "Fable 5.2": "Live Anthropic (Fable 5.2)",
+        "GPT-6.3 Astra": "Live Anthropic (GPT-6.3 Astra)",
+        "Gemini 4 Neon": "Live Anthropic (Gemini 4 Neon)"
       }
     },
     {
@@ -708,7 +1020,7 @@
         "Fable 5.2": 51.8,
         "GPT-6.3 Astra": 55.3,
         "Gemini 4 Neon": 53.4,
-        "Muse Wonder Full": 54.8,
+        "Muse Wonder": 54.8,
         "Kimi K3.1 Pro": 46.6,
         "Grok 4.7": 48.8
       },
@@ -716,7 +1028,7 @@
         "Fable 5.2": "live",
         "GPT-6.3 Astra": "live",
         "Gemini 4 Neon": "live",
-        "Muse Wonder Full": "live",
+        "Muse Wonder": "live",
         "Kimi K3.1 Pro": "live",
         "Grok 4.7": "live"
       },
@@ -724,7 +1036,7 @@
         "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
         "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
         "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_high)",
-        "Muse Wonder Full": "Live Epoch AI (muse-wonder-1.0_max)",
+        "Muse Wonder": "Live Epoch AI (muse-wonder-1.0_max)",
         "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro_max)",
         "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
       }
@@ -743,7 +1055,6 @@
         "Fable 5.2": 69,
         "GPT-6.3 Astra": 65,
         "Gemini 4 Neon": 64,
-        "Muse Wonder Full": 57,
         "Kimi K3.1 Pro": 53,
         "DeepSeek V4.1 Flash": 45,
         "Grok 4.7": 49
@@ -753,7 +1064,6 @@
         "Fable 5.2": "snapshot",
         "GPT-6.3 Astra": "snapshot",
         "Gemini 4 Neon": "snapshot",
-        "Muse Wonder Full": "snapshot",
         "Kimi K3.1 Pro": "snapshot",
         "DeepSeek V4.1 Flash": "snapshot",
         "Grok 4.7": "snapshot"
@@ -763,7 +1073,6 @@
         "Fable 5.2": "Last known AA API (claude-fable-5-2)",
         "GPT-6.3 Astra": "Last known AA API (gpt-6-3-astra)",
         "Gemini 4 Neon": "Last known AA API (gemini-4-neon)",
-        "Muse Wonder Full": "Last known AA API (muse-wonder-full)",
         "Kimi K3.1 Pro": "Last known AA API (kimi-k3-1-pro)",
         "DeepSeek V4.1 Flash": "Last known AA API (deepseek-v4-1-flash)",
         "Grok 4.7": "Last known AA API (grok-4-7)"
@@ -783,7 +1092,6 @@
         "Fable 5.2": 65,
         "GPT-6.3 Astra": 63,
         "Gemini 4 Neon": 66,
-        "Muse Wonder Full": 57,
         "Kimi K3.1 Pro": 54,
         "DeepSeek V4.1 Flash": 47,
         "Grok 4.7": 53
@@ -793,7 +1101,6 @@
         "Fable 5.2": "snapshot",
         "GPT-6.3 Astra": "snapshot",
         "Gemini 4 Neon": "snapshot",
-        "Muse Wonder Full": "snapshot",
         "Kimi K3.1 Pro": "snapshot",
         "DeepSeek V4.1 Flash": "snapshot",
         "Grok 4.7": "snapshot"
@@ -803,7 +1110,6 @@
         "Fable 5.2": "Last known AA API (claude-fable-5-2)",
         "GPT-6.3 Astra": "Last known AA API (gpt-6-3-astra)",
         "Gemini 4 Neon": "Last known AA API (gemini-4-neon)",
-        "Muse Wonder Full": "Last known AA API (muse-wonder-full)",
         "Kimi K3.1 Pro": "Last known AA API (kimi-k3-1-pro)",
         "DeepSeek V4.1 Flash": "Last known AA API (deepseek-v4-1-flash)",
         "Grok 4.7": "Last known AA API (grok-4-7)"
@@ -823,7 +1129,6 @@
         "Fable 5.2": 71,
         "GPT-6.3 Astra": 65,
         "Gemini 4 Neon": 68,
-        "Muse Wonder Full": 56,
         "Kimi K3.1 Pro": 58,
         "DeepSeek V4.1 Flash": 55,
         "Grok 4.7": 58
@@ -833,7 +1138,6 @@
         "Fable 5.2": "snapshot",
         "GPT-6.3 Astra": "snapshot",
         "Gemini 4 Neon": "snapshot",
-        "Muse Wonder Full": "snapshot",
         "Kimi K3.1 Pro": "snapshot",
         "DeepSeek V4.1 Flash": "snapshot",
         "Grok 4.7": "snapshot"
@@ -843,7 +1147,6 @@
         "Fable 5.2": "Last known AA API (claude-fable-5-2)",
         "GPT-6.3 Astra": "Last known AA API (gpt-6-3-astra)",
         "Gemini 4 Neon": "Last known AA API (gemini-4-neon)",
-        "Muse Wonder Full": "Last known AA API (muse-wonder-full)",
         "Kimi K3.1 Pro": "Last known AA API (kimi-k3-1-pro)",
         "DeepSeek V4.1 Flash": "Last known AA API (deepseek-v4-1-flash)",
         "Grok 4.7": "Last known AA API (grok-4-7)"
@@ -863,7 +1166,6 @@
         "Fable 5.2": 65,
         "GPT-6.3 Astra": 60,
         "Gemini 4 Neon": 66,
-        "Muse Wonder Full": 52,
         "Kimi K3.1 Pro": 50,
         "DeepSeek V4.1 Flash": 41,
         "Grok 4.7": 50
@@ -873,7 +1175,6 @@
         "Fable 5.2": "snapshot",
         "GPT-6.3 Astra": "snapshot",
         "Gemini 4 Neon": "snapshot",
-        "Muse Wonder Full": "snapshot",
         "Kimi K3.1 Pro": "snapshot",
         "DeepSeek V4.1 Flash": "snapshot",
         "Grok 4.7": "snapshot"
@@ -883,7 +1184,6 @@
         "Fable 5.2": "Last known AA API (claude-fable-5-2)",
         "GPT-6.3 Astra": "Last known AA API (gpt-6-3-astra)",
         "Gemini 4 Neon": "Last known AA API (gemini-4-neon)",
-        "Muse Wonder Full": "Last known AA API (muse-wonder-full)",
         "Kimi K3.1 Pro": "Last known AA API (kimi-k3-1-pro)",
         "DeepSeek V4.1 Flash": "Last known AA API (deepseek-v4-1-flash)",
         "Grok 4.7": "Last known AA API (grok-4-7)"
@@ -894,7 +1194,7 @@
       "tags": [
         "Legal"
       ],
-      "source": "Harvey LAB (partial)",
+      "source": "Anthropic announcement",
       "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
       "unit": "Elo",
       "higher_is_better": true,
@@ -905,16 +1205,16 @@
         "Gemini 4 Neon": 1719
       },
       "provenance": {
-        "Opus 5.6": "snapshot",
-        "Fable 5.2": "snapshot",
-        "GPT-6.3 Astra": "snapshot",
-        "Gemini 4 Neon": "snapshot"
+        "Opus 5.6": "live",
+        "Fable 5.2": "live",
+        "GPT-6.3 Astra": "live",
+        "Gemini 4 Neon": "live"
       },
       "cell_notes": {
-        "Opus 5.6": "Curated system-card snapshot: Harvey LAB (partial)",
-        "Fable 5.2": "Curated system-card snapshot: Harvey LAB (partial)",
-        "GPT-6.3 Astra": "Curated system-card snapshot: Harvey LAB (partial)",
-        "Gemini 4 Neon": "Curated system-card snapshot: Harvey LAB (partial)"
+        "Opus 5.6": "Live Anthropic (Opus 5.6)",
+        "Fable 5.2": "Live Anthropic (Fable 5.2)",
+        "GPT-6.3 Astra": "Live Anthropic (GPT-6.3 Astra)",
+        "Gemini 4 Neon": "Live Anthropic (Gemini 4 Neon)"
       }
     },
     {
@@ -931,7 +1231,6 @@
         "Fable 5.2": 66,
         "GPT-6.3 Astra": 58,
         "Gemini 4 Neon": 62,
-        "Muse Wonder Full": 50,
         "Kimi K3.1 Pro": 49,
         "DeepSeek V4.1 Flash": 43,
         "Grok 4.7": 46
@@ -941,7 +1240,6 @@
         "Fable 5.2": "snapshot",
         "GPT-6.3 Astra": "snapshot",
         "Gemini 4 Neon": "snapshot",
-        "Muse Wonder Full": "snapshot",
         "Kimi K3.1 Pro": "snapshot",
         "DeepSeek V4.1 Flash": "snapshot",
         "Grok 4.7": "snapshot"
@@ -951,7 +1249,6 @@
         "Fable 5.2": "Last known AA API (claude-fable-5-2)",
         "GPT-6.3 Astra": "Last known AA API (gpt-6-3-astra)",
         "Gemini 4 Neon": "Last known AA API (gemini-4-neon)",
-        "Muse Wonder Full": "Last known AA API (muse-wonder-full)",
         "Kimi K3.1 Pro": "Last known AA API (kimi-k3-1-pro)",
         "DeepSeek V4.1 Flash": "Last known AA API (deepseek-v4-1-flash)",
         "Grok 4.7": "Last known AA API (grok-4-7)"
@@ -962,24 +1259,27 @@
       "tags": [
         "Healthcare"
       ],
-      "source": "Artificial Analysis (partial)",
-      "url": "https://artificialanalysis.ai/evaluations/healthbench",
+      "source": "Anthropic announcement",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
         "Opus 5.6": 76.7,
+        "Fable 5.2": 71.1,
         "GPT-6.3 Astra": 72.0,
         "Gemini 4 Neon": 75.1
       },
       "provenance": {
-        "Opus 5.6": "snapshot",
-        "GPT-6.3 Astra": "snapshot",
-        "Gemini 4 Neon": "snapshot"
+        "Opus 5.6": "live",
+        "Fable 5.2": "live",
+        "GPT-6.3 Astra": "live",
+        "Gemini 4 Neon": "live"
       },
       "cell_notes": {
-        "Opus 5.6": "Curated system-card snapshot: Artificial Analysis (partial)",
-        "GPT-6.3 Astra": "Curated system-card snapshot: Artificial Analysis (partial)",
-        "Gemini 4 Neon": "Curated system-card snapshot: Artificial Analysis (partial)"
+        "Opus 5.6": "Live Anthropic (Opus 5.6)",
+        "Fable 5.2": "Live Anthropic (Fable 5.2)",
+        "GPT-6.3 Astra": "Live Anthropic (GPT-6.3 Astra)",
+        "Gemini 4 Neon": "Live Anthropic (Gemini 4 Neon)"
       }
     },
     {
@@ -988,7 +1288,7 @@
         "Science",
         "Computer use"
       ],
-      "source": "Terminal-Bench",
+      "source": "Anthropic announcement",
       "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
       "unit": "%",
       "higher_is_better": true,
@@ -999,16 +1299,16 @@
         "Gemini 4 Neon": 70.5
       },
       "provenance": {
-        "Opus 5.6": "snapshot",
-        "Fable 5.2": "snapshot",
-        "GPT-6.3 Astra": "snapshot",
-        "Gemini 4 Neon": "snapshot"
+        "Opus 5.6": "live",
+        "Fable 5.2": "live",
+        "GPT-6.3 Astra": "live",
+        "Gemini 4 Neon": "live"
       },
       "cell_notes": {
-        "Opus 5.6": "Curated system-card snapshot: Terminal-Bench",
-        "Fable 5.2": "Curated system-card snapshot: Terminal-Bench",
-        "GPT-6.3 Astra": "Curated system-card snapshot: Terminal-Bench",
-        "Gemini 4 Neon": "Curated system-card snapshot: Terminal-Bench"
+        "Opus 5.6": "Live Anthropic (Opus 5.6)",
+        "Fable 5.2": "Live Anthropic (Fable 5.2)",
+        "GPT-6.3 Astra": "Live Anthropic (GPT-6.3 Astra)",
+        "Gemini 4 Neon": "Live Anthropic (Gemini 4 Neon)"
       }
     },
     {
@@ -1023,7 +1323,7 @@
       "scores": {
         "Fable 5.2": 98.9,
         "Gemini 4 Neon": 61.1,
-        "Muse Wonder Full": 45.6,
+        "Muse Wonder": 45.6,
         "Kimi K3.1 Pro": 43.3,
         "DeepSeek V4.1 Flash": 64.4,
         "Grok 4.7": 54.4
@@ -1031,7 +1331,7 @@
       "provenance": {
         "Fable 5.2": "live",
         "Gemini 4 Neon": "live",
-        "Muse Wonder Full": "live",
+        "Muse Wonder": "live",
         "Kimi K3.1 Pro": "live",
         "DeepSeek V4.1 Flash": "live",
         "Grok 4.7": "live"
@@ -1039,7 +1339,7 @@
       "cell_notes": {
         "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
         "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_xhigh)",
-        "Muse Wonder Full": "Live Epoch AI (muse-wonder-1.0_max)",
+        "Muse Wonder": "Live Epoch AI (muse-wonder-1.0_max)",
         "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro-together_max)",
         "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash_max)",
         "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
@@ -1084,7 +1384,7 @@
       "tags": [
         "Math"
       ],
-      "source": "System Card",
+      "source": "Claude Opus 5.6 system card",
       "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=218",
       "unit": "%",
       "higher_is_better": true,
@@ -1097,8 +1397,8 @@
         "Fable 5.2": "snapshot"
       },
       "cell_notes": {
-        "Opus 5.6": "Curated system-card snapshot: System Card",
-        "Fable 5.2": "Curated system-card snapshot: System Card"
+        "Opus 5.6": "Curated: Claude Opus 5.6 system card",
+        "Fable 5.2": "Curated: Claude Opus 5.6 system card"
       }
     },
     {
@@ -1106,7 +1406,7 @@
       "tags": [
         "Math"
       ],
-      "source": "System Card",
+      "source": "Claude Opus 5.6 system card",
       "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=218",
       "unit": "%",
       "higher_is_better": true,
@@ -1119,8 +1419,8 @@
         "Fable 5.2": "snapshot"
       },
       "cell_notes": {
-        "Opus 5.6": "Curated system-card snapshot: System Card",
-        "Fable 5.2": "Curated system-card snapshot: System Card"
+        "Opus 5.6": "Curated: Claude Opus 5.6 system card",
+        "Fable 5.2": "Curated: Claude Opus 5.6 system card"
       }
     },
     {
@@ -1137,7 +1437,7 @@
         "Fable 5.2": 99.7,
         "GPT-6.3 Astra": 100.0,
         "Gemini 4 Neon": 100.0,
-        "Muse Wonder Full": 99.4,
+        "Muse Wonder": 99.4,
         "Kimi K3.1 Pro": 100.0,
         "DeepSeek V4.1 Flash": 99.4,
         "Grok 4.7": 98.1
@@ -1147,7 +1447,7 @@
         "Fable 5.2": "live",
         "GPT-6.3 Astra": "live",
         "Gemini 4 Neon": "live",
-        "Muse Wonder Full": "live",
+        "Muse Wonder": "live",
         "Kimi K3.1 Pro": "live",
         "DeepSeek V4.1 Flash": "live",
         "Grok 4.7": "live"
@@ -1157,7 +1457,7 @@
         "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
         "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
         "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_xhigh)",
-        "Muse Wonder Full": "Live Epoch AI (muse-wonder-1.0_max)",
+        "Muse Wonder": "Live Epoch AI (muse-wonder-1.0_max)",
         "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro-together_max)",
         "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash-1017_max)",
         "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
@@ -1168,7 +1468,7 @@
       "tags": [
         "Science"
       ],
-      "source": "System Card",
+      "source": "Claude Opus 5.6 system card",
       "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=218",
       "unit": "%",
       "higher_is_better": true,
@@ -1181,8 +1481,8 @@
         "Fable 5.2": "snapshot"
       },
       "cell_notes": {
-        "Opus 5.6": "Curated system-card snapshot: System Card",
-        "Fable 5.2": "Curated system-card snapshot: System Card"
+        "Opus 5.6": "Curated: Claude Opus 5.6 system card",
+        "Fable 5.2": "Curated: Claude Opus 5.6 system card"
       }
     },
     {
@@ -1190,7 +1490,7 @@
       "tags": [
         "Vision"
       ],
-      "source": "System Card (partial)",
+      "source": "Anthropic announcement",
       "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
       "unit": "%",
       "higher_is_better": true,
@@ -1199,12 +1499,12 @@
         "Fable 5.2": 83.5
       },
       "provenance": {
-        "Opus 5.6": "snapshot",
-        "Fable 5.2": "snapshot"
+        "Opus 5.6": "live",
+        "Fable 5.2": "live"
       },
       "cell_notes": {
-        "Opus 5.6": "Curated system-card snapshot: System Card (partial)",
-        "Fable 5.2": "Curated system-card snapshot: System Card (partial)"
+        "Opus 5.6": "Live Anthropic (Opus 5.6)",
+        "Fable 5.2": "Live Anthropic (Fable 5.2)"
       }
     },
     {
@@ -1212,7 +1512,7 @@
       "tags": [
         "Robotics"
       ],
-      "source": "RoboDojo (partial)",
+      "source": "Anthropic announcement",
       "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
       "unit": "%",
       "higher_is_better": true,
@@ -1223,16 +1523,16 @@
         "Gemini 4 Neon": 44.2
       },
       "provenance": {
-        "Opus 5.6": "snapshot",
-        "Fable 5.2": "snapshot",
-        "GPT-6.3 Astra": "snapshot",
-        "Gemini 4 Neon": "snapshot"
+        "Opus 5.6": "live",
+        "Fable 5.2": "live",
+        "GPT-6.3 Astra": "live",
+        "Gemini 4 Neon": "live"
       },
       "cell_notes": {
-        "Opus 5.6": "Curated system-card snapshot: RoboDojo (partial)",
-        "Fable 5.2": "Curated system-card snapshot: RoboDojo (partial)",
-        "GPT-6.3 Astra": "Curated system-card snapshot: RoboDojo (partial)",
-        "Gemini 4 Neon": "Curated system-card snapshot: RoboDojo (partial)"
+        "Opus 5.6": "Live Anthropic (Opus 5.6)",
+        "Fable 5.2": "Live Anthropic (Fable 5.2)",
+        "GPT-6.3 Astra": "Live Anthropic (GPT-6.3 Astra)",
+        "Gemini 4 Neon": "Live Anthropic (Gemini 4 Neon)"
       }
     },
     {
@@ -1249,7 +1549,7 @@
         "Fable 5.2": 79.0,
         "GPT-6.3 Astra": 85.0,
         "Gemini 4 Neon": 83.0,
-        "Muse Wonder Full": 52.0,
+        "Muse Wonder": 52.0,
         "Kimi K3.1 Pro": 45.0,
         "DeepSeek V4.1 Flash": 48.0,
         "Grok 4.7": 41.0
@@ -1259,7 +1559,7 @@
         "Fable 5.2": "live",
         "GPT-6.3 Astra": "live",
         "Gemini 4 Neon": "live",
-        "Muse Wonder Full": "live",
+        "Muse Wonder": "live",
         "Kimi K3.1 Pro": "live",
         "DeepSeek V4.1 Flash": "live",
         "Grok 4.7": "live"
@@ -1269,7 +1569,7 @@
         "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
         "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
         "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_xhigh)",
-        "Muse Wonder Full": "Live Epoch AI (muse-wonder-1.0_max)",
+        "Muse Wonder": "Live Epoch AI (muse-wonder-1.0_max)",
         "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro-together_max)",
         "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash_max)",
         "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
@@ -1289,7 +1589,7 @@
         "Fable 5.2": 90.0,
         "GPT-6.3 Astra": 97.0,
         "Gemini 4 Neon": 85.0,
-        "Muse Wonder Full": 51.0,
+        "Muse Wonder": 51.0,
         "Kimi K3.1 Pro": 42.0,
         "DeepSeek V4.1 Flash": 49.0,
         "Grok 4.7": 29.0
@@ -1299,7 +1599,7 @@
         "Fable 5.2": "live",
         "GPT-6.3 Astra": "live",
         "Gemini 4 Neon": "live",
-        "Muse Wonder Full": "live",
+        "Muse Wonder": "live",
         "Kimi K3.1 Pro": "live",
         "DeepSeek V4.1 Flash": "live",
         "Grok 4.7": "live"
@@ -1309,7 +1609,7 @@
         "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
         "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
         "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_xhigh)",
-        "Muse Wonder Full": "Live Epoch AI (muse-wonder-1.0_max)",
+        "Muse Wonder": "Live Epoch AI (muse-wonder-1.0_max)",
         "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro-together_max)",
         "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash-1017_max)",
         "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
@@ -1329,7 +1629,7 @@
         "Fable 5.2": 90.0,
         "GPT-6.3 Astra": 89.2,
         "Gemini 4 Neon": 89.2,
-        "Muse Wonder Full": 54.2,
+        "Muse Wonder": 54.2,
         "Kimi K3.1 Pro": 55.8,
         "DeepSeek V4.1 Flash": 36.7,
         "Grok 4.7": 20.8
@@ -1339,7 +1639,7 @@
         "Fable 5.2": "live",
         "GPT-6.3 Astra": "live",
         "Gemini 4 Neon": "live",
-        "Muse Wonder Full": "live",
+        "Muse Wonder": "live",
         "Kimi K3.1 Pro": "live",
         "DeepSeek V4.1 Flash": "live",
         "Grok 4.7": "live"
@@ -1349,7 +1649,7 @@
         "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
         "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
         "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_xhigh)",
-        "Muse Wonder Full": "Live Epoch AI (muse-wonder-1.0_max)",
+        "Muse Wonder": "Live Epoch AI (muse-wonder-1.0_max)",
         "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro-together_max)",
         "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash-1017_max)",
         "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"

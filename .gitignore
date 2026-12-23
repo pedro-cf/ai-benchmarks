@@ -1,3 +1,4 @@
 .env
 new_versions.json
+alerts.json
 __pycache__/

@@ -7,7 +7,7 @@ on:
   workflow_dispatch:       # Manual trigger button in Actions tab
   push:                    # Deploy changes to the page, fetcher or curated data
     branches: [main]
-    paths: ['index.html', 'preview.png', 'scripts/**', 'data/**', '!data/benchmarks.json', '.github/workflows/update.yml']
+    paths: ['index.html', 'preview.png', 'scripts/**', 'data/**', '!data/benchmarks.json', '!data/history.json', '.github/workflows/update.yml']
 
 permissions:
   contents: write
@@ -47,8 +47,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [[ -n $(git status --porcelain data/benchmarks.json) ]]; then
-            git add data/benchmarks.json
+          if [[ -n $(git status --porcelain data/benchmarks.json data/history.json) ]]; then
+            git add data/benchmarks.json data/history.json
             git commit -m "chore: update benchmarks $(date -u +%Y-%m-%d)"
             git pull --rebase
             git push

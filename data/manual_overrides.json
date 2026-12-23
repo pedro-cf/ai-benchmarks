@@ -1,58 +1,19 @@
 {
+  "note": "Scores that cannot be fetched. Each was checked against page 218 of the Claude Opus 5.6 system card, except CursorBench (DeepSeek), whose original source was not found.",
+  "checked_on": "2026-12-23",
   "benchmarks": [
     {
       "benchmark": "CursorBench 4.1",
-      "source": "Cursor / System Card",
+      "source": "Curated",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
-        "Opus 5.6": 63.9,
-        "Fable 5.2": 61.3,
-        "GPT-6.3 Astra": 67.7,
-        "Gemini 4 Neon": 65.4,
-        "DeepSeek V4.1 Flash": 47.7,
-        "Grok 4.7": 48.6
-      }
-    },
-    {
-      "benchmark": "FrontierCode 2.0",
-      "source": "System Card",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 57.6,
-        "Fable 5.2": 50.2,
-        "GPT-6.3 Astra": 44.1,
-        "Gemini 4 Neon": 46.2
-      }
-    },
-    {
-      "benchmark": "Terminal-Bench 4.1",
-      "source": "Terminal-Bench",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 73.0,
-        "Fable 5.2": 68.0,
-        "GPT-6.3 Astra": 67.3,
-        "Gemini 4 Neon": 65.2
-      }
-    },
-    {
-      "benchmark": "Terminal-Bench-Science 0.1",
-      "source": "Terminal-Bench",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 79.3,
-        "Fable 5.2": 74.6,
-        "GPT-6.3 Astra": 78.9,
-        "Gemini 4 Neon": 70.5
+        "DeepSeek V4.1 Flash": 47.7
       }
     },
     {
       "benchmark": "ArXivMath (No tools)",
-      "source": "System Card",
+      "source": "Claude Opus 5.6 system card",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
@@ -62,7 +23,7 @@
     },
     {
       "benchmark": "ArXivMath (With tools)",
-      "source": "System Card",
+      "source": "Claude Opus 5.6 system card",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
@@ -72,7 +33,7 @@
     },
     {
       "benchmark": "STEM Professor Bench",
-      "source": "System Card",
+      "source": "Claude Opus 5.6 system card",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
@@ -82,7 +43,7 @@
     },
     {
       "benchmark": "Humanity's Last Exam Diamond (No tools)",
-      "source": "HLE / System Card (partial)",
+      "source": "Claude Opus 5.6 system card",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
@@ -94,7 +55,7 @@
     },
     {
       "benchmark": "Humanity's Last Exam Diamond (With tools)",
-      "source": "HLE / System Card (partial)",
+      "source": "Claude Opus 5.6 system card",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
@@ -103,18 +64,8 @@
       }
     },
     {
-      "benchmark": "BenchCAD 2.1 (with tools)",
-      "source": "System Card (partial)",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 91.4,
-        "Fable 5.2": 83.5
-      }
-    },
-    {
       "benchmark": "OSWorld 2.1 (offline, partial)",
-      "source": "OSWorld (partial)",
+      "source": "Claude Opus 5.6 system card",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
@@ -125,32 +76,8 @@
       }
     },
     {
-      "benchmark": "RoboDojo Sim",
-      "source": "RoboDojo (partial)",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 82.2,
-        "Fable 5.2": 64.9,
-        "GPT-6.3 Astra": 75.5,
-        "Gemini 4 Neon": 44.2
-      }
-    },
-    {
-      "benchmark": "Harvey LAB 2.0",
-      "source": "Harvey LAB (partial)",
-      "unit": "Elo",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 2219,
-        "Fable 5.2": 2132,
-        "GPT-6.3 Astra": 1996,
-        "Gemini 4 Neon": 1719
-      }
-    },
-    {
       "benchmark": "GDPval-AA v2.1",
-      "source": "Artificial Analysis (partial)",
+      "source": "Claude Opus 5.6 system card",
       "unit": "Elo",
       "higher_is_better": true,
       "scores": {
@@ -160,7 +87,7 @@
     },
     {
       "benchmark": "AA-Briefcase v1.1",
-      "source": "Artificial Analysis (partial)",
+      "source": "Claude Opus 5.6 system card",
       "unit": "Elo",
       "higher_is_better": true,
       "scores": {
@@ -168,29 +95,6 @@
         "Fable 5.2": 1776,
         "GPT-6.3 Astra": 1751,
         "Gemini 4 Neon": 1692
-      }
-    },
-    {
-      "benchmark": "AutomationBench 1.5",
-      "source": "AutomationBench (partial)",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 63,
-        "Fable 5.2": 45,
-        "GPT-6.3 Astra": 45,
-        "Gemini 4 Neon": 71
-      }
-    },
-    {
-      "benchmark": "HealthBench Professional",
-      "source": "Artificial Analysis (partial)",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 76.7,
-        "GPT-6.3 Astra": 72.0,
-        "Gemini 4 Neon": 75.1
       }
     }
   ]

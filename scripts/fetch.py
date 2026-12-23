@@ -1,4 +1,6 @@
+import contextlib
 import csv
+import html
 import io
 import json
 import math
@@ -12,7 +14,7 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-from version_check import find_newer
+from version_check import find_newer, parse_name
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
@@ -21,6 +23,8 @@ AA_SNAPSHOT_PATH = DATA_DIR / "aa_snapshot.json"
 OVERRIDES_PATH = DATA_DIR / "manual_overrides.json"
 INFO_PATH = DATA_DIR / "benchmark_info.json"
 NEW_VERSIONS_PATH = ROOT / "new_versions.json"  # Read by version_check.py; not committed.
+HISTORY_PATH = DATA_DIR / "history.json"  # Overall per day. Only ever grows.
+ALERTS_PATH = ROOT / "alerts.json"  # Read by version_check.py; not committed.
 OUT_PATH = DATA_DIR / "benchmarks.json"
 
 TIMEOUT = 25
@@ -29,6 +33,9 @@ HEADERS = {"User-Agent": "ai-benchmarks/7.0 (github-actions)"}
 
 EPOCH_ZIP_URL = "https://epoch.ai/data/benchmark_data.zip"
 SWEBENCH_URL = "https://raw.githubusercontent.com/SWE-bench/swe-bench.github.io/master/data/leaderboards.json"
+TERMINAL_BENCH_URL = "https://www.tbench.ai/leaderboard/terminal-bench/4.1"
+ANNOUNCEMENT_URL = "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+ARENA_URL = "https://datasets-server.huggingface.co/filter"  # Arena's own dataset, updated by Arena.
 AA_ENDPOINTS = [
     "https://artificialanalysis.ai/api/v2/language/models/free",
     "https://artificialanalysis.ai/api/v2/language/models",
@@ -71,6 +78,24 @@ EPOCH_BENCHMARKS = [
     ("furniture_assembly.csv", "Furniture Assembly", "Best score (across scorers)", 100.0, "%", 1),
 ]
 
+# Rows of the comparison tables in ANNOUNCEMENT_URL: (text in the row label, benchmark label, unit)
+ANNOUNCEMENT_BENCHMARKS = [
+    ("FrontierCode 2.0 Main", "FrontierCode 2.0", "%"),
+    ("Terminal-Bench-Science 0.1", "Terminal-Bench-Science 0.1", "%"),
+    ("Harvey LAB 2.0 (Elo)", "Harvey LAB 2.0", "Elo"),
+    ("AutomationBench 1.5", "AutomationBench 1.5", "%"),
+    ("HealthBench Professional (AA, raw)", "HealthBench Professional", "%"),
+    ("BenchCAD 2.1 (with tools)", "BenchCAD 2.1 (with tools)", "%"),
+    ("RoboDojo Sim", "RoboDojo Sim", "%"),
+]
+# (dataset config, benchmark label)
+ARENA_BENCHMARKS = [("text", "Arena Text"), ("webdev", "Arena WebDev")]
+
+ALERT_AFTER_DAYS = 3        # Report a live source that has failed for this long.
+MIN_KEPT_SHARE = 0.8        # Refuse to publish when more scores than this disappear at once.
+MIN_PAST_SCORES = 8  # The chart skips older models with fewer scores: too few for a fair win rate.
+JUMP_LIMITS = {"%": 15, "score": 10, "Elo": 150}  # Report a score that moves more than this in one update.
+
 _SUFFIX_RE = re.compile(
     r"(?:[_-](?:max|xhigh|high|medium|low|minimal|none|unknown|together|fallback|non-reasoning))+$"
 )
@@ -99,6 +124,21 @@ def make_session():
     return session
 
 
+class CachedSession:
+    """Remembers successful downloads, so the chart can reuse what the table's sources fetched."""
+    def __init__(self, session):
+        self.session, self.responses = session, {}
+
+    def get(self, url, **kwargs):
+        key = (url, json.dumps(kwargs.get("params"), sort_keys=True))
+        if key not in self.responses:
+            r = self.session.get(url, **kwargs)
+            if not r.ok:
+                return r
+            self.responses[key] = r
+        return self.responses[key]
+
+
 def load_dotenv(path=None):
     """Load simple KEY=VALUE pairs from .env without overriding existing environment variables."""
     env_path = path or (ROOT / ".env")
@@ -115,6 +155,12 @@ def load_dotenv(path=None):
             os.environ[k] = v
 
 
+def same_model(alias, model):
+    """True when an alias has the model's words and version, ignoring maker, effort and date."""
+    (a_words, a_version), (m_words, m_version) = (parse_name(n.replace("claude", "")) for n in (alias, model))
+    return sorted(a_words) == sorted(m_words) and (a_version == m_version or not m_version)
+
+
 def load_config():
     with open(MODELS_PATH, "r", encoding="utf-8") as f:
         cfg = json.load(f)
@@ -127,13 +173,21 @@ def load_config():
     if not featured:
         raise ValueError(f"{MODELS_PATH.name}: featured_models is empty")
     links = cfg.get("links", {})
-    unknown = (set(aliases.values()) | set(tier_priority) | set(links)) - set(featured)
+    families = cfg.get("families", {})
+    unknown = (set(aliases.values()) | set(tier_priority) | set(links) | set(families)) - set(featured)
     if unknown:
         raise ValueError(f"{MODELS_PATH.name}: names not in featured_models: {sorted(unknown)}")
+    # An alias must name the same model: "Muse Wonder" and "Muse Wonder Full" are different ones.
+    wrong = [f"{a!r} -> {m!r}" for a, m in aliases.items() if not same_model(a, m)]
+    wrong += [f"{s!r} -> {m!r}" for m, slugs in tier_priority.items() for s in slugs if not same_model(s, m)]
+    if wrong:
+        raise ValueError(f"{MODELS_PATH.name}: alias names a different model: {', '.join(wrong)}")
     for name in featured:
         if name not in links:
             print(f"[WARN] {name!r} has no link in {MODELS_PATH.name}: its name is not clickable")
-    return featured, aliases, tier_priority, links
+        if name not in families:
+            print(f"[WARN] {name!r} has no family in {MODELS_PATH.name}: it has no line in the chart")
+    return featured, aliases, tier_priority, links, families
 
 
 def normalize_model(raw_name, featured, aliases):
@@ -181,6 +235,9 @@ def ensure_row(matrix, bench):
 def upsert_cell(matrix, bench, model, score, status, note=""):
     if not isinstance(score, (int, float)) or isinstance(score, bool) or not math.isfinite(score):
         return False
+    if bench.get("unit", "%") == "%" and not 0 <= score <= 100:
+        print(f"[WARN] {bench['benchmark']}: ignored {score}% for {model}, which is not a possible percentage")
+        return False
     row = ensure_row(matrix, bench)
     existing_status = row["provenance"].get(model)
     if existing_status is not None and PROVENANCE_RANK.get(status, 0) < PROVENANCE_RANK.get(existing_status, 0):
@@ -217,16 +274,17 @@ def load_json_benchmarks(path, status, note_prefix, matrix, featured):
     return rows_seen, cells
 
 
-def load_previous_rows():
-    """Rows from the last generated output, used when a live source is unavailable."""
+def load_previous():
+    """The last generated output: its scores cover for a source that is unavailable."""
     try:
-        rows = json.loads(OUT_PATH.read_text(encoding="utf-8")).get("rows", [])
-        return [r for r in rows if isinstance(r, dict) and r.get("benchmark")]
+        data = json.loads(OUT_PATH.read_text(encoding="utf-8"))
+        rows = [r for r in data.get("rows", []) if isinstance(r, dict) and r.get("benchmark")]
+        return rows, {s["source"]: s for s in data.get("sources", [])}, data.get("progress") or {}
     except FileNotFoundError:
-        return []
-    except (OSError, ValueError, AttributeError) as e:
+        return [], {}, {}
+    except (OSError, ValueError, AttributeError, KeyError, TypeError) as e:
         print(f"[WARN] Could not read previous {OUT_PATH.name}: {e}")
-        return []
+        return [], {}, {}
 
 
 def carry_forward(previous_rows, matrix, featured, tag, labels=None):
@@ -491,6 +549,101 @@ def fetch_swebench(session, featured, aliases, matrix):
     return updated, note, []
 
 
+def write_best(matrix, featured, aliases, meta, tag, entries):
+    """Write each featured model's best score from (raw name, score) entries, as most sources list several runs."""
+    best = {}
+    for raw, value in entries:
+        model = normalize_model(raw, featured, aliases)
+        if model and (model not in best or value > best[model][0]):
+            best[model] = (value, raw)
+    return sum(upsert_cell(matrix, meta, m, v, "live", f"Live {tag} ({raw})") for m, (v, raw) in best.items())
+
+
+def fetch_terminal_bench(session, featured, aliases, matrix):
+    r = session.get(TERMINAL_BENCH_URL, timeout=TIMEOUT)
+    r.raise_for_status()
+    entries = [
+        (name, float(score)) for name, score in re.findall(
+            r'"model_display":\{[^{}]*"label":"([^"]+)"\}[^{}]*\},"metrics":\{"accuracy":([\d.]+)',
+            r.text.replace('\\"', '"'))
+    ]
+    meta = {"benchmark": "Terminal-Bench 4.1", "source": "Terminal-Bench", "unit": "%", "higher_is_better": True}
+    count = write_best(matrix, featured, aliases, meta, "Terminal-Bench", entries)
+    if not count:
+        raise RuntimeError(f"no featured models among {len(entries)} leaderboard entries")
+    return count, f"{len(entries)} leaderboard entries", []
+
+
+def fetch_announcement(session, featured, aliases, matrix):
+    r = session.get(ANNOUNCEMENT_URL, timeout=TIMEOUT)
+    r.raise_for_status()
+    r.encoding = "utf-8"
+
+    def cells(row):
+        texts = re.findall(r"<t[hd]\b[^>]*>(.*?)</t[hd]>", row, re.S)
+        return [" ".join(html.unescape(re.sub(r"<[^>]+>", " ", t)).split()) for t in texts]
+
+    found = {}
+    for table in re.findall(r"<table.*?</table>", r.text, re.S):
+        rows = [cells(tr) for tr in re.findall(r"<tr.*?</tr>", table, re.S)]
+        models = [normalize_model(c, featured, aliases) for c in rows[0]] if rows else []
+        for row in rows[1:]:
+            if len(row) != len(models):
+                continue  # Section labels span the whole row.
+            for text, label, unit in ANNOUNCEMENT_BENCHMARKS:
+                if text not in row[0]:
+                    continue
+                for model, value in zip(models[1:], row[1:]):
+                    # Only an effort note may follow the number: others name a different model.
+                    m = re.fullmatch(r"([\d.]+)%?(?: \w+ effort)?", value)
+                    if model and m:
+                        found.setdefault((label, unit), {})[model] = float(m[1])
+    count = 0
+    for (label, unit), scores in found.items():
+        meta = {"benchmark": label, "source": "Anthropic announcement", "unit": unit, "higher_is_better": True}
+        for model, value in scores.items():
+            count += upsert_cell(matrix, meta, model, value, "live", f"Live Anthropic ({model})")
+    if not count:
+        raise RuntimeError("no known benchmarks in the comparison tables")
+    missing = [label for _, label, unit in ANNOUNCEMENT_BENCHMARKS if (label, unit) not in found]
+    for label in missing:
+        print(f"[WARN] Anthropic announcement: no row for {label}")
+    return count, f"{len(found)} benchmarks", missing
+
+
+def fetch_arena(session, featured, aliases, matrix):
+    count, missing, errors = 0, [], []
+    for config, label in ARENA_BENCHMARKS:
+        entries = []
+        try:
+            for offset in range(0, 1000, 100):
+                r = session.get(ARENA_URL, timeout=TIMEOUT, params={
+                    "dataset": "lmarena-ai/leaderboard-dataset", "config": config, "split": "latest",
+                    "where": "\"category\"='overall'", "offset": offset, "length": 100,
+                })
+                r.raise_for_status()
+                body = r.json()
+                for item in body["rows"]:
+                    # "DeepSeek-V4.1-Flash-20261214 (Max)": the date only marks a snapshot.
+                    name = re.sub(r"-20\d{6}\b", "", item["row"]["model_name"])
+                    entries.append((name, float(item["row"]["rating"])))
+                if offset + 100 >= body["num_rows_total"]:
+                    break
+        except Exception as e:
+            errors.append(f"{label}: {e}")
+            missing.append(label)
+            continue
+        meta = {"benchmark": label, "source": "Arena", "unit": "Elo", "higher_is_better": True}
+        found = write_best(matrix, featured, aliases, meta, "Arena", entries)
+        count += found
+        if not found:
+            missing.append(label)
+            print(f"[WARN] Arena: no featured models in {label}")
+    if not count:
+        raise RuntimeError("; ".join(errors) or "no featured models found")
+    return count, "; ".join(errors), missing
+
+
 def load_benchmark_info():
     """Tags and links per benchmark, keyed by lowercased name. File order is the dashboard's row order."""
     info = {}
@@ -504,33 +657,80 @@ def load_benchmark_info():
     return info
 
 
-def overall_scores(rows, featured):
-    """Average head-to-head win rate (0-100) of each model against every other model.
+def win_rate(rows, scores, opponents):
+    """Average head-to-head win rate (0-100) of one model's scores, {lowercased benchmark: score}, against others.
 
     Each pair is compared only on benchmarks where both have a score (a tie is half a win), and
     every opponent counts equally. Units need no conversion, and missing scores are never filled in.
     """
-    overall = {}
-    for model in featured:
-        rates = []
-        for other in featured:
-            if other == model:
+    rates = []
+    for other in opponents:
+        wins = []
+        for row in rows:
+            a, b = scores.get(row["benchmark"].lower()), row["scores"].get(other)
+            if a is None or b is None:
                 continue
-            wins = []
-            for row in rows:
-                a, b = row["scores"].get(model), row["scores"].get(other)
-                if a is None or b is None:
-                    continue
-                if a == b:
-                    wins.append(0.5)
-                else:
-                    wins.append(1.0 if (a > b) == row["higher_is_better"] else 0.0)
-            if wins:
-                rates.append(sum(wins) / len(wins))
-        # Without an overlap with every other model the averages would not be comparable.
-        if rates and len(rates) == len(featured) - 1:
-            overall[model] = round(100.0 * sum(rates) / len(rates), 1)
-    return overall
+            wins.append(0.5 if a == b else 1.0 if (a > b) == row["higher_is_better"] else 0.0)
+        if not wins:
+            return None  # Without an overlap with every opponent the averages would not be comparable.
+        rates.append(sum(wins) / len(wins))
+    return round(100.0 * sum(rates) / len(rates), 1) if rates else None
+
+
+def scores_of(rows, model):
+    return {r["benchmark"].lower(): r["scores"][model] for r in rows if model in r["scores"]}
+
+
+def overall_scores(rows, featured):
+    overall = {m: win_rate(rows, scores_of(rows, m), [o for o in featured if o != m]) for m in featured}
+    return {m: v for m, v in overall.items() if v is not None}
+
+
+def family_progress(session, featured, aliases, families, rows):
+    """The chart: {featured model: [[release date, win rate, name], ...]}, ending with the featured model itself.
+
+    Earlier models of the same family get the Overall calculation against the same opponents as the
+    featured model, from the same sources. Only releases that raised the family's best are kept.
+    """
+    z = zipfile.ZipFile(io.BytesIO(session.get(EPOCH_ZIP_URL, timeout=45).content))
+    listed = csv.DictReader(io.StringIO(z.read("epoch_capabilities_index/eci_scores.csv").decode("utf-8")))
+    released, past = {}, {}
+    for row in sorted(listed, key=lambda r: r["date"]):
+        name, day = row["Display name"] or row["Model"], row["date"]
+        model = normalize_model(name, featured, aliases)
+        if model:
+            released.setdefault(model, (day, name))
+        elif day and row["Accessibility group"] != "Other":  # "Other": not open to the public.
+            slug = name.lower().replace("-", " ") + " "
+            family = next((m for m, prefix in families.items() if slug.startswith(prefix + " ")), None)
+            if family:
+                past[name] = (day, family)
+
+    # Sources spell names differently: "Opus 5" for "Claude Opus 5", "gemini-3.1-pro-preview" for "Gemini 3.1 Pro".
+    matrix, names = {}, {}
+    for name in past:
+        for base in {name.lower(), name.lower().removeprefix("claude ")}:
+            for spelling in (base, base.replace(" ", "-")):
+                names.update({spelling: name, spelling + " preview": name, spelling + "-preview": name})
+    with contextlib.redirect_stdout(io.StringIO()):  # The table's run already reported on these sources.
+        fetch_epoch_ai(session, list(past), names, matrix, [])
+        fetch_terminal_bench(session, list(past), names, matrix)
+        fetch_arena(session, list(past), names, matrix)
+    past_rows = list(matrix.values())
+
+    progress = {}
+    for model, (released_on, own_name) in released.items():
+        steps = []
+        for name, (day, family) in past.items():
+            if family != model or day >= released_on:
+                continue
+            scores = scores_of(past_rows, name)
+            shared = [b for b in scores if any(r["benchmark"].lower() == b for r in rows)]
+            value = win_rate(rows, scores, [o for o in featured if o != model])
+            if len(shared) >= MIN_PAST_SCORES and value is not None and (not steps or value > steps[-1][1]):
+                steps.append([day, value, name])
+        progress[model] = steps + [[released_on, None, own_name]]
+    return progress
 
 
 def finalize_rows(featured, matrix, info):
@@ -567,6 +767,47 @@ def finalize_rows(featured, matrix, info):
     return rows_out, totals
 
 
+def check_against_previous(previous_rows, rows_out, featured):
+    """Stop when many scores vanish at once, and return alerts for scores that moved a lot."""
+    new = {r["benchmark"].lower(): r for r in rows_out}
+    before = kept = 0
+    alerts = []
+    for prev in previous_rows:
+        row = new.get(prev["benchmark"].lower(), {"scores": {}})
+        limit = JUMP_LIMITS.get(prev.get("unit"))
+        for model, old in (prev.get("scores") or {}).items():
+            if model not in featured:
+                continue
+            before += 1
+            value = row["scores"].get(model)
+            if value is None:
+                continue
+            kept += 1
+            if limit and row["unit"] == prev["unit"] and abs(value - old) > limit:
+                alerts.append({
+                    "title": f"Check score: {model} on {row['benchmark']} went from {old} to {value}",
+                    "body": f"This is a large change for one update. It may be real, or the source may have changed.\n"
+                            f"Source: {row['source']}. The new score is already published.\n",
+                })
+    if before and kept / before < MIN_KEPT_SHARE:
+        raise SystemExit(f"Only {kept} of {before} published scores are left; keeping the existing output")
+    return alerts
+
+
+def update_history(overall, day):
+    """Record the day's Overall scores. A later run on the same day replaces them; other days are never touched."""
+    history = {}
+    if HISTORY_PATH.exists():
+        # An unreadable file must stop the run: starting over would erase the past.
+        history = json.loads(HISTORY_PATH.read_text(encoding="utf-8"))
+    history[day] = overall
+    lines = [f"  {json.dumps(d)}: {json.dumps(history[d], ensure_ascii=False)}" for d in sorted(history)]
+    tmp = HISTORY_PATH.with_suffix(".tmp")
+    tmp.write_text("{\n" + ",\n".join(lines) + "\n}\n", encoding="utf-8", newline="\n")
+    os.replace(tmp, HISTORY_PATH)
+    print(f"[OK] History: {len(history)} days")
+
+
 def write_json_atomic(path, payload):
     """Write via a temp file so an interrupted run cannot leave truncated JSON behind."""
     tmp = path.with_suffix(".json.tmp")
@@ -576,10 +817,12 @@ def write_json_atomic(path, payload):
 
 def main():
     load_dotenv()
-    featured, aliases, tier_priority, links = load_config()
+    featured, aliases, tier_priority, links, families = load_config()
     info = load_benchmark_info()
-    previous_rows = load_previous_rows()
-    session = make_session()
+    previous_rows, previous_sources, previous_progress = load_previous()
+    now = datetime.now(timezone.utc)
+    alerts = []
+    session = CachedSession(make_session())
     matrix = {}
     sources_status = []
     seen = []  # Every model name the live sources list, for the new-version check.
@@ -587,7 +830,7 @@ def main():
     # Tier 1: verified snapshots, superseded cell by cell by live data.
     for name, path, prefix in (
         ("Artificial Analysis Snapshot", AA_SNAPSHOT_PATH, "Verified AA snapshot"),
-        ("Verified / System Card Overrides", OVERRIDES_PATH, "Curated system-card snapshot"),
+        ("Curated scores", OVERRIDES_PATH, "Curated"),
     ):
         n_rows, n_cells = load_json_benchmarks(path, "snapshot", prefix, matrix, featured)
         sources_status.append({
@@ -599,6 +842,9 @@ def main():
         ("Artificial Analysis API", "AA API",
          lambda: fetch_artificial_analysis(session, featured, aliases, tier_priority, matrix, seen)),
         ("Epoch AI Benchmark Data", "Epoch AI", lambda: fetch_epoch_ai(session, featured, aliases, matrix, seen)),
+        ("Terminal-Bench", "Terminal-Bench", lambda: fetch_terminal_bench(session, featured, aliases, matrix)),
+        ("Anthropic announcement", "Anthropic", lambda: fetch_announcement(session, featured, aliases, matrix)),
+        ("Arena", "Arena", lambda: fetch_arena(session, featured, aliases, matrix)),
         ("SWE-bench", "SWE-bench", lambda: fetch_swebench(session, featured, aliases, matrix)),
     )
     for name, tag, fetch in live_sources:
@@ -608,7 +854,14 @@ def main():
             print(f"[OK] {name}: {status['cells']} live cells" + (f" ({status['note']})" if status["note"] else ""))
         except Exception as e:
             unavailable = None  # Every benchmark from this source.
-            status.update(ok=False, error=str(e))
+            since = previous_sources.get(name, {}).get("failing_since") or now.strftime("%Y-%m-%d")
+            status.update(ok=False, error=str(e), failing_since=since)
+            if (now.date() - datetime.strptime(since, "%Y-%m-%d").date()).days >= ALERT_AFTER_DAYS:
+                alerts.append({
+                    "title": f"{name} has been failing since {since}",
+                    "body": "Its last published scores are still shown, but they are no longer updated.\n"
+                            "The error is in the log of the latest workflow run.\n",
+                })
             print(f"[WARN] {name}: {e}")
         if unavailable is None or unavailable:
             carried = carry_forward(previous_rows, matrix, featured, tag, unavailable)
@@ -619,6 +872,10 @@ def main():
     rows_out, totals = finalize_rows(featured, matrix, info)
     if not rows_out:
         raise SystemExit("No benchmark scores collected; keeping the existing output")
+    alerts += check_against_previous(previous_rows, rows_out, featured)
+    write_json_atomic(ALERTS_PATH, alerts)
+    for a in alerts:
+        print(f"[WARN] {a['title']}")
     newer = find_newer(featured, tier_priority, seen)
     write_json_atomic(NEW_VERSIONS_PATH, newer)
     for n in newer:
@@ -628,13 +885,26 @@ def main():
     total_filled = sum(totals.values())
     pct = round((total_filled / total_possible) * 100.0, 1)
 
+    overall = overall_scores(rows_out, featured)
+    if overall:
+        update_history(overall, now.strftime("%Y-%m-%d"))
+    try:
+        progress = family_progress(session, featured, aliases, families, rows_out)
+        print(f"[OK] Chart: {sum(map(len, progress.values()))} releases")
+    except Exception as e:  # The chart must not cost the table its update.
+        progress = previous_progress
+        print(f"[WARN] Chart: {e!r}; keeping the previous one")
+    # A line always ends on the featured model's current Overall.
+    progress = {m: progress[m][:-1] + [[progress[m][-1][0], overall[m], progress[m][-1][2]]]
+                for m in featured if progress.get(m) and m in overall}
     write_json_atomic(OUT_PATH, {
-        "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "updated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "models": featured,
         "model_links": links,
         "coverage": {"filled": total_filled, "total": total_possible, "pct": pct, **totals},
         "sources": sources_status,
-        "overall": overall_scores(rows_out, featured),
+        "overall": overall,
+        "progress": progress,
         "rows": rows_out,
     })
     print(

@@ -1,14 +1,16 @@
-"""Find newer versions of the featured models, and report them as GitHub issues.
+"""Find newer versions of the featured models, and report them and data problems as GitHub issues.
 
 fetch.py calls find_newer() with every model name its sources list. Run as a script (in CI, with
-GH_TOKEN set), this opens one issue per new version. Featured models are never switched automatically.
+GH_TOKEN set), this opens one issue per new version and per alert from fetch.py. Featured models are never switched automatically.
 """
 import json
 import re
 import subprocess
 from pathlib import Path
 
-NEW_VERSIONS_PATH = Path(__file__).resolve().parent.parent / "new_versions.json"
+ROOT = Path(__file__).resolve().parent.parent
+NEW_VERSIONS_PATH = ROOT / "new_versions.json"
+ALERTS_PATH = ROOT / "alerts.json"
 
 # Words that describe a run or release stage rather than a different model.
 NOISE = {
@@ -99,13 +101,14 @@ def gh(*args, stdin=None):
 
 def main():
     newer = json.loads(NEW_VERSIONS_PATH.read_text(encoding="utf-8"))
-    print(f"{len(newer)} newer versions found")
-    if not newer:
+    alerts = json.loads(ALERTS_PATH.read_text(encoding="utf-8"))
+    print(f"{len(newer)} newer versions and {len(alerts)} alerts found")
+    reports = [issue_text(new) for new in newer] + [(a["title"], a["body"]) for a in alerts]
+    if not reports:
         return
     issues = json.loads(gh("issue", "list", "--state", "all", "--limit", "1000", "--json", "title,state,number,body"))
     existing = {i["title"]: i for i in issues}
-    for new in newer:
-        title, body = issue_text(new)
+    for title, body in reports:
         issue = existing.get(title)
         if issue is None:
             print("Opened", gh("issue", "create", "--title", title, "--body-file", "-", stdin=body).strip())
