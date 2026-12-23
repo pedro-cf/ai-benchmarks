@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T11:18:47Z",
+  "updated_at": "2026-12-23T11:48:30Z",
   "models": [
     "Opus 5.6",
     "Fable 5.2",
@@ -10,6 +10,16 @@
     "DeepSeek V4.1 Flash",
     "Grok 4.7"
   ],
+  "model_links": {
+    "Opus 5.6": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    "Fable 5.2": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+    "GPT-6.3 Astra": "https://openai.com/index/introducing-gpt-6-3-astra/",
+    "Gemini 4 Neon": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+    "Muse Wonder Full": "https://about.fb.com/news/2026/10/introducing-muse-wonder-models/",
+    "Kimi K3.1 Pro": "https://www.kimi.com/blog/kimi-k3-1-pro",
+    "DeepSeek V4.1 Flash": "https://api-docs.deepseek.com/news/news260910",
+    "Grok 4.7": "https://x.ai/news/grok-4-7"
+  },
   "coverage": {
     "filled": 215,
     "total": 312,
@@ -39,7 +49,7 @@
       "ok": false,
       "cells": 0,
       "tier": "live",
-      "error": "quota exhausted, retry after 24821s",
+      "error": "quota exhausted, retry after 23039s",
       "carried_forward": 56
     },
     {
@@ -72,7 +82,9 @@
       "benchmark": "AA Intelligence Index",
       "tags": [
         "General knowledge",
-        "Reasoning"
+        "Coding",
+        "Science",
+        "Business"
       ],
       "source": "Artificial Analysis API",
       "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
@@ -110,51 +122,10 @@
       }
     },
     {
-      "benchmark": "AA Engineering Index",
-      "tags": [
-        "Coding",
-        "Agents"
-      ],
-      "source": "Artificial Analysis API",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "unit": "score",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 69,
-        "Fable 5.2": 68,
-        "GPT-6.3 Astra": 65,
-        "Gemini 4 Neon": 63,
-        "Muse Wonder Full": 51,
-        "Kimi K3.1 Pro": 47,
-        "DeepSeek V4.1 Flash": 41,
-        "Grok 4.7": 39
-      },
-      "provenance": {
-        "Opus 5.6": "snapshot",
-        "Fable 5.2": "snapshot",
-        "GPT-6.3 Astra": "snapshot",
-        "Gemini 4 Neon": "snapshot",
-        "Muse Wonder Full": "snapshot",
-        "Kimi K3.1 Pro": "snapshot",
-        "DeepSeek V4.1 Flash": "snapshot",
-        "Grok 4.7": "snapshot"
-      },
-      "cell_notes": {
-        "Opus 5.6": "Last known AA API (claude-opus-5-6)",
-        "Fable 5.2": "Last known AA API (claude-fable-5-2)",
-        "GPT-6.3 Astra": "Last known AA API (gpt-6-3-astra)",
-        "Gemini 4 Neon": "Last known AA API (gemini-4-neon)",
-        "Muse Wonder Full": "Last known AA API (muse-wonder-full)",
-        "Kimi K3.1 Pro": "Last known AA API (kimi-k3-1-pro)",
-        "DeepSeek V4.1 Flash": "Last known AA API (deepseek-v4-1-flash)",
-        "Grok 4.7": "Last known AA API (grok-4-7)"
-      }
-    },
-    {
       "benchmark": "Terminal-Bench 4.1",
       "tags": [
         "Coding",
-        "Agents"
+        "Computer use"
       ],
       "source": "Terminal-Bench",
       "url": "https://www.tbench.ai/",
@@ -182,8 +153,7 @@
     {
       "benchmark": "FrontierSWE",
       "tags": [
-        "Coding",
-        "Agents"
+        "Coding"
       ],
       "source": "Epoch AI",
       "url": "https://epoch.ai/benchmarks/frontierswe",
@@ -211,8 +181,7 @@
     {
       "benchmark": "FrontierCode 2.0",
       "tags": [
-        "Coding",
-        "Agents"
+        "Coding"
       ],
       "source": "System Card",
       "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
@@ -240,8 +209,7 @@
     {
       "benchmark": "CursorBench 4.1",
       "tags": [
-        "Coding",
-        "Agents"
+        "Coding"
       ],
       "source": "Epoch AI + Cursor / System Card",
       "url": "https://epoch.ai/benchmarks/cursorbench",
@@ -275,7 +243,6 @@
     {
       "benchmark": "Humanity's Last Exam Diamond (No tools)",
       "tags": [
-        "Reasoning",
         "General knowledge"
       ],
       "source": "HLE / System Card (partial)",
@@ -304,9 +271,7 @@
     {
       "benchmark": "Humanity's Last Exam Diamond (With tools)",
       "tags": [
-        "Reasoning",
-        "General knowledge",
-        "Agents"
+        "General knowledge"
       ],
       "source": "HLE / System Card (partial)",
       "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=218",
@@ -328,7 +293,7 @@
     {
       "benchmark": "ARC-AGI-2",
       "tags": [
-        "Reasoning"
+        "Puzzles"
       ],
       "source": "Epoch AI",
       "url": "https://epoch.ai/benchmarks/arc-agi-2",
@@ -434,10 +399,50 @@
       }
     },
     {
+      "benchmark": "AA Engineering Index",
+      "tags": [
+        "Engineering",
+        "Science"
+      ],
+      "source": "Artificial Analysis API",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "unit": "score",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 69,
+        "Fable 5.2": 68,
+        "GPT-6.3 Astra": 65,
+        "Gemini 4 Neon": 63,
+        "Muse Wonder Full": 51,
+        "Kimi K3.1 Pro": 47,
+        "DeepSeek V4.1 Flash": 41,
+        "Grok 4.7": 39
+      },
+      "provenance": {
+        "Opus 5.6": "snapshot",
+        "Fable 5.2": "snapshot",
+        "GPT-6.3 Astra": "snapshot",
+        "Gemini 4 Neon": "snapshot",
+        "Muse Wonder Full": "snapshot",
+        "Kimi K3.1 Pro": "snapshot",
+        "DeepSeek V4.1 Flash": "snapshot",
+        "Grok 4.7": "snapshot"
+      },
+      "cell_notes": {
+        "Opus 5.6": "Last known AA API (claude-opus-5-6)",
+        "Fable 5.2": "Last known AA API (claude-fable-5-2)",
+        "GPT-6.3 Astra": "Last known AA API (gpt-6-3-astra)",
+        "Gemini 4 Neon": "Last known AA API (gemini-4-neon)",
+        "Muse Wonder Full": "Last known AA API (muse-wonder-full)",
+        "Kimi K3.1 Pro": "Last known AA API (kimi-k3-1-pro)",
+        "DeepSeek V4.1 Flash": "Last known AA API (deepseek-v4-1-flash)",
+        "Grok 4.7": "Last known AA API (grok-4-7)"
+      }
+    },
+    {
       "benchmark": "GPQA Diamond",
       "tags": [
-        "Science",
-        "Reasoning"
+        "Science"
       ],
       "source": "Epoch AI",
       "url": "https://epoch.ai/benchmarks/gpqa-diamond",
@@ -471,8 +476,7 @@
     {
       "benchmark": "CritPt v2",
       "tags": [
-        "Science",
-        "Reasoning"
+        "Science"
       ],
       "source": "Epoch AI",
       "url": "https://epoch.ai/benchmarks/critpt-v2",
@@ -512,8 +516,7 @@
     {
       "benchmark": "GDPval-AA v2.1",
       "tags": [
-        "Knowledge work",
-        "Agents"
+        "Business"
       ],
       "source": "Artificial Analysis (partial)",
       "url": "https://artificialanalysis.ai/evaluations/gdpval-aa",
@@ -535,8 +538,9 @@
     {
       "benchmark": "APEX-Agents",
       "tags": [
-        "Agents",
-        "Knowledge work"
+        "Business",
+        "Finance & economics",
+        "Legal"
       ],
       "source": "Epoch AI",
       "url": "https://epoch.ai/benchmarks/apex-agents",
@@ -573,7 +577,7 @@
     {
       "benchmark": "OSWorld 2.1 (offline, partial)",
       "tags": [
-        "Agents"
+        "Computer use"
       ],
       "source": "OSWorld (partial)",
       "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=218",
@@ -638,9 +642,7 @@
     {
       "benchmark": "AA-Briefcase v1.1",
       "tags": [
-        "Knowledge work",
-        "Legal",
-        "Agents"
+        "Business"
       ],
       "source": "Artificial Analysis (partial)",
       "url": "https://artificialanalysis.ai/evaluations/aa-briefcase",
@@ -668,8 +670,7 @@
     {
       "benchmark": "AutomationBench 1.5",
       "tags": [
-        "Agents",
-        "Knowledge work"
+        "Business"
       ],
       "source": "AutomationBench (partial)",
       "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
@@ -697,7 +698,7 @@
     {
       "benchmark": "GDP.pdf",
       "tags": [
-        "Knowledge work"
+        "Vision"
       ],
       "source": "Epoch AI",
       "url": "https://epoch.ai/benchmarks/gdp-pdf",
@@ -731,7 +732,7 @@
     {
       "benchmark": "AA Economics Index",
       "tags": [
-        "Knowledge work"
+        "Finance & economics"
       ],
       "source": "Artificial Analysis API",
       "url": "https://artificialanalysis.ai/leaderboards/models",
@@ -771,7 +772,7 @@
     {
       "benchmark": "AA Finance & Accounting",
       "tags": [
-        "Knowledge work"
+        "Finance & economics"
       ],
       "source": "Artificial Analysis API",
       "url": "https://artificialanalysis.ai/leaderboards/models",
@@ -811,7 +812,7 @@
     {
       "benchmark": "AA Strategy & Ops",
       "tags": [
-        "Knowledge work"
+        "Business"
       ],
       "source": "Artificial Analysis API",
       "url": "https://artificialanalysis.ai/leaderboards/models",
@@ -851,8 +852,7 @@
     {
       "benchmark": "AA Legal Index",
       "tags": [
-        "Legal",
-        "Knowledge work"
+        "Legal"
       ],
       "source": "Artificial Analysis API",
       "url": "https://artificialanalysis.ai/leaderboards/models",
@@ -892,8 +892,7 @@
     {
       "benchmark": "Harvey LAB 2.0",
       "tags": [
-        "Legal",
-        "Agents"
+        "Legal"
       ],
       "source": "Harvey LAB (partial)",
       "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
@@ -987,7 +986,7 @@
       "benchmark": "Terminal-Bench-Science 0.1",
       "tags": [
         "Science",
-        "Agents"
+        "Computer use"
       ],
       "source": "Terminal-Bench",
       "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
@@ -1015,8 +1014,7 @@
     {
       "benchmark": "MirrorCode",
       "tags": [
-        "Coding",
-        "Agents"
+        "Coding"
       ],
       "source": "Epoch AI",
       "url": "https://epoch.ai/benchmarks/mirrorcode",
@@ -1050,8 +1048,7 @@
     {
       "benchmark": "ALE-Bench",
       "tags": [
-        "Coding",
-        "Reasoning"
+        "Coding"
       ],
       "source": "Epoch AI",
       "url": "https://epoch.ai/benchmarks/ale-bench",
@@ -1169,8 +1166,7 @@
     {
       "benchmark": "STEM Professor Bench",
       "tags": [
-        "Science",
-        "Reasoning"
+        "Science"
       ],
       "source": "System Card",
       "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=218",
@@ -1192,7 +1188,7 @@
     {
       "benchmark": "BenchCAD 2.1 (with tools)",
       "tags": [
-        "Vision & robotics"
+        "Vision"
       ],
       "source": "System Card (partial)",
       "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
@@ -1214,7 +1210,7 @@
     {
       "benchmark": "RoboDojo Sim",
       "tags": [
-        "Vision & robotics"
+        "Robotics"
       ],
       "source": "RoboDojo (partial)",
       "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
@@ -1242,7 +1238,7 @@
     {
       "benchmark": "Chess Puzzles",
       "tags": [
-        "Reasoning"
+        "Puzzles"
       ],
       "source": "Epoch AI",
       "url": "https://epoch.ai/benchmarks/chess-puzzles",
@@ -1282,7 +1278,7 @@
     {
       "benchmark": "Mystery Game Puzzles",
       "tags": [
-        "Reasoning"
+        "Puzzles"
       ],
       "source": "Epoch AI",
       "url": "https://epoch.ai/benchmarks/mystery-game-puzzles",
@@ -1322,8 +1318,7 @@
     {
       "benchmark": "Furniture Assembly",
       "tags": [
-        "Vision & robotics",
-        "Reasoning"
+        "Vision"
       ],
       "source": "Epoch AI",
       "url": "https://epoch.ai/benchmarks/furniture-assembly",

@@ -8,7 +8,7 @@ Static GitHub Pages dashboard (`index.html`) comparing featured AI models across
 
 - **Never read, print, log, or commit `.env` or `AA_API_KEY`.** `fetch.py` loads `.env` itself; CI uses `secrets.AA_API_KEY`.
 - **Never fabricate or estimate scores.** Leave unmeasured cells blank. Live data takes precedence over snapshots.
-- **Do not show live/snapshot indicators or a footer in the dashboard.**
+- **Do not show live/snapshot indicators or a footer in the dashboard.** The author and Sponsor links sit in the page header. The (i) panel there tells visitors how scores, Overall and updates work: keep it true when that behavior changes.
 - **Keep `fetch.py` to stdlib + `requests`**, which is all CI installs.
 - **Leave `data/aliases.json` alone** unless asked. It is unused; active aliases are in `data/models.json`.
 
@@ -20,6 +20,8 @@ python scripts/fetch.py       # regenerate data/benchmarks.json (hits the networ
 python -m http.server 8000    # serve the dashboard; index.html fetches JSON, so file:// won't work
 ```
 
+`preview.png` is a dark-theme screenshot of the page (1280x672 at 1.875x scale, 2400x1260 pixels), used in the README and link previews. CI retakes it for every deploy with `scripts/preview.sh`, without committing it; the committed copy is only the fallback.
+
 There is no build step, linter, or test suite. To check a pipeline change, run the fetcher and review its `[OK]`/`[WARN]` lines and the `data/benchmarks.json` diff.
 
 ## How the pipeline fits together
@@ -27,7 +29,7 @@ There is no build step, linter, or test suite. To check a pipeline change, run t
 `main()` in `scripts/fetch.py` builds one in-memory `matrix`, keyed by lowercased benchmark name, in this order: AA snapshot, manual overrides, AA API, Epoch AI, SWE-bench, `finalize_rows`. All cell writes go through `upsert_cell`.
 
 - **Rows merge by benchmark name.** A label in `AA_INDICES` or `EPOCH_BENCHMARKS` must match the `benchmark` string in the snapshot/override JSON (ignoring case), or you get two rows instead of an upgraded one.
-- **`data/benchmark_info.json` holds each benchmark's tags and link, and its order is the row order** (most important first). The link is the only place the dashboard shows a source, so point it at the page with the scores. An unlisted benchmark gets a `[WARN]` and is shown last. Unit and `source` come from whichever source writes the row first; Epoch AI adjusts `source` separately.
+- **`data/benchmark_info.json` holds each benchmark's tags and link, and its order is the row order** (most important first). Tags name the subject tested (Coding, Legal, Math), never how a model is run: no "Agents", "Reasoning" or "Knowledge work". The link is the only place the dashboard shows a source, so point it at the page with the scores. An unlisted benchmark gets a `[WARN]` and is shown last. Unit and `source` come from whichever source writes the row first; Epoch AI adjusts `source` separately.
 - **A write replaces a cell of equal or lower provenance rank**, so between sources of the same tier the later one wins.
 - **There are no estimates.** A cell without a published score is omitted from `scores` and rendered blank.
 - **Provenance is internal.** `provenance` and `cell_notes` stay in the JSON but are not shown in the dashboard or CSV.
@@ -44,6 +46,6 @@ There is no build step, linter, or test suite. To check a pipeline change, run t
 
 ## Common changes
 
-- **Featured models:** edit `featured_models`, `tier_priority`, and `aliases` together in `data/models.json`. Alias values and the model keys in the snapshot/override JSON must match the `featured_models` name exactly; unmatched models there are skipped with a `[WARN]`, and a bad alias or tier name aborts the run. `index.html` reads its columns from the JSON.
+- **Featured models:** edit `featured_models`, `links` (the official page each model name opens), `tier_priority`, and `aliases` together in `data/models.json`. Alias values and the model keys in the snapshot/override JSON must match the `featured_models` name exactly; unmatched models there are skipped with a `[WARN]`, and a bad alias or tier name aborts the run. `index.html` reads its columns from the JSON.
 - **Epoch AI benchmarks:** add a tuple to `EPOCH_BENCHMARKS` and an entry to `data/benchmark_info.json`. `score_col` must match the CSV header, and `scale` converts fractions to percentages.
 - **Curated scores:** edit `data/manual_overrides.json`, never `data/benchmarks.json`, which is overwritten on every run.

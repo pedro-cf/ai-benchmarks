@@ -126,10 +126,14 @@ def load_config():
     }
     if not featured:
         raise ValueError(f"{MODELS_PATH.name}: featured_models is empty")
-    unknown = (set(aliases.values()) | set(tier_priority)) - set(featured)
+    links = cfg.get("links", {})
+    unknown = (set(aliases.values()) | set(tier_priority) | set(links)) - set(featured)
     if unknown:
         raise ValueError(f"{MODELS_PATH.name}: names not in featured_models: {sorted(unknown)}")
-    return featured, aliases, tier_priority
+    for name in featured:
+        if name not in links:
+            print(f"[WARN] {name!r} has no link in {MODELS_PATH.name}: its name is not clickable")
+    return featured, aliases, tier_priority, links
 
 
 def normalize_model(raw_name, featured, aliases):
@@ -572,7 +576,7 @@ def write_json_atomic(path, payload):
 
 def main():
     load_dotenv()
-    featured, aliases, tier_priority = load_config()
+    featured, aliases, tier_priority, links = load_config()
     info = load_benchmark_info()
     previous_rows = load_previous_rows()
     session = make_session()
@@ -627,6 +631,7 @@ def main():
     write_json_atomic(OUT_PATH, {
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "models": featured,
+        "model_links": links,
         "coverage": {"filled": total_filled, "total": total_possible, "pct": pct, **totals},
         "sources": sources_status,
         "overall": overall_scores(rows_out, featured),

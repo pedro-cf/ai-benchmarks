@@ -1,6 +1,8 @@
 # Model Benchmarks
 
-**[View the dashboard](https://pedro-cf.github.io/ai-benchmarks/)**
+**View the dashboard:** [pedro-cf.github.io/ai-benchmarks](https://pedro-cf.github.io/ai-benchmarks/)
+
+[![Table comparing AI models across benchmarks](https://pedro-cf.github.io/ai-benchmarks/preview.png)](https://pedro-cf.github.io/ai-benchmarks/)
 
 Compares flagship AI models across public benchmarks. The best score in each row is highlighted, and blank cells mean no score has been published.
 
@@ -25,8 +27,20 @@ Then open http://localhost:8000. To fetch Artificial Analysis data, set `AA_API_
 
 ## Customize
 
-- `data/models.json`: featured models and their aliases
+- `data/models.json`: featured models, their links and aliases
+- `data/benchmark_info.json`: row order, tags and links
 - `data/manual_overrides.json`: curated scores
 - `index.html`: the page
+- `preview.png`: fallback for the preview image, which is retaken on every update
 
 `data/benchmarks.json` is generated, so don't edit it by hand.
+
+## Support
+
+Made by [pedro-cf](https://github.com/pedro-cf). If you find this project useful, consider buying me a coffee!
+
+[![Buy me a coffee](https://img.shields.io/badge/-Buy%20me%20a%20coffee-orange?logo=buy-me-a-coffee&logoColor=white&style=for-the-badge)](https://www.buymeacoffee.com/pedro_cf)
+
+## License
+
+The code is released under the [MIT License](LICENSE). Benchmark data belongs to its respective sources.

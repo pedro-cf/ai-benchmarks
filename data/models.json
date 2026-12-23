@@ -9,6 +9,16 @@
     "DeepSeek V4.1 Flash",
     "Grok 4.7"
   ],
+  "links": {
+    "Opus 5.6": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    "Fable 5.2": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+    "GPT-6.3 Astra": "https://openai.com/index/introducing-gpt-6-3-astra/",
+    "Gemini 4 Neon": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+    "Muse Wonder Full": "https://about.fb.com/news/2026/10/introducing-muse-wonder-models/",
+    "Kimi K3.1 Pro": "https://www.kimi.com/blog/kimi-k3-1-pro",
+    "DeepSeek V4.1 Flash": "https://api-docs.deepseek.com/news/news260910",
+    "Grok 4.7": "https://x.ai/news/grok-4-7"
+  },
   "tier_priority": {
     "Opus 5.6": [
       "claude-opus-5-6",

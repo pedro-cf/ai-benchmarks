@@ -7,7 +7,7 @@ on:
   workflow_dispatch:       # Manual trigger button in Actions tab
   push:                    # Deploy changes to the page, fetcher or curated data
     branches: [main]
-    paths: ['index.html', 'scripts/**', 'data/**', '!data/benchmarks.json', '.github/workflows/update.yml']
+    paths: ['index.html', 'preview.png', 'scripts/**', 'data/**', '!data/benchmarks.json', '.github/workflows/update.yml']
 
 permissions:
   contents: write
@@ -57,8 +57,20 @@ jobs:
       - name: Collect site files
         run: |
           mkdir -p _site/data
-          cp index.html _site/
+          cp index.html preview.png _site/
           cp data/benchmarks.json _site/data/
+
+      - name: Refresh the preview image   # On failure, the committed preview.png is deployed
+        continue-on-error: true
+        timeout-minutes: 4
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -yqq fonts-inter
+          python -m http.server 8000 --bind 127.0.0.1 --directory _site &
+          server=$!
+          trap 'kill "$server"' EXIT
+          sleep 2
+          bash scripts/preview.sh http://127.0.0.1:8000/ _site/preview.png
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

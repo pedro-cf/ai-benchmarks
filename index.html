@@ -4,208 +4,336 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Model Benchmarks</title>
+  <meta name="description" content="Published benchmark scores for leading AI models, side by side." />
+  <link rel="canonical" href="https://pedro-cf.github.io/ai-benchmarks/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pedro-cf.github.io/ai-benchmarks/" />
+  <meta property="og:title" content="Model Benchmarks" />
+  <meta property="og:description" content="Published benchmark scores for leading AI models, side by side." />
+  <meta property="og:image" content="https://pedro-cf.github.io/ai-benchmarks/preview.png" />
+  <meta property="og:image:width" content="2400" />
+  <meta property="og:image:height" content="1260" />
+  <meta property="og:image:alt" content="Table comparing AI models across benchmarks" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg fill='%232f9e63'%3E%3Crect x='1' y='9' width='4' height='6' rx='1'/%3E%3Crect x='6' y='5' width='4' height='10' rx='1'/%3E%3Crect x='11' y='1' width='4' height='14' rx='1'/%3E%3C/g%3E%3C/svg%3E" />
   <style>
     :root {
       color-scheme: light dark;
-      --bg: #f8f7f4;
+      --bg: #f7f6f3;
       --surface: #ffffff;
-      --border: #e2e0da;
-      --text: #1c1b18;
-      --muted: #66635c;
-      --win-bg: #dbe6d1;
-      --win-text: #1d3512;
-      --header-bg: #f1efe9;
-      --accent: #2c5282;
-      --tag-bg: #eeebe4;
+      --head: #f1efea;
+      --hover: #faf9f6;
+      --line: #dcd8d0;
+      --line-strong: #c9c5bb;
+      --text: #1b1a17;
+      --muted: #67635b;
+      --tag: #efece6;
+      --best: #d5efdc;
+      --best-text: #0c5229;
+      --overall: #e4dfd4;
+      --overall-best: #1f7a48;
+      --accent: #1f6f43;
+      --heart: #bf3989;
+      --switch: #8f8a80;
+      --switch-on: #1f8a4f;
+      --bench: 324px;
+      --col: 104px;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #111315;
-        --surface: #181b1f;
-        --border: #2a2f36;
-        --text: #eef0f2;
-        --muted: #98a0a8;
-        --win-bg: #263d28;
-        --win-text: #c7f0c9;
-        --header-bg: #1f242a;
-        --accent: #7ab0ff;
-        --tag-bg: #272d35;
+        --bg: #0f1114;
+        --surface: #16191d;
+        --head: #1e2227;
+        --hover: #1a1e23;
+        --line: #363d46;
+        --line-strong: #4b535e;
+        --text: #eceef1;
+        --muted: #99a1ab;
+        --tag: #252a31;
+        --best: #113324;
+        --best-text: #8ff0b5;
+        --overall: #2c333d;
+        --overall-best: #1f7a48;
+        --accent: #5fd693;
+        --heart: #db61a2;
+        --switch: #59626e;
+        --switch-on: #2c9c5f;
       }
     }
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      font: 14px/20px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.4;
     }
-    .wrap { max-width: 1440px; margin: 0 auto; padding: 24px 16px 16px; }
-    header {
+    button, input, select { font: inherit; color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+    /* The page fills the window and the table takes whatever height is left. */
+    .wrap {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-      margin-bottom: 12px;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 560px;
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 24px;
     }
-    h1 { margin: 0; font-size: 1.65rem; letter-spacing: -0.02em; }
-    .meta { color: var(--muted); font-size: 0.86rem; font-variant-numeric: tabular-nums; }
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    input, select, button {
+    header, .toolbar { display: flex; flex-wrap: wrap; align-items: center; flex: none; }
+    header { justify-content: space-between; gap: 12px 24px; margin-bottom: 18px; }
+    h1 { margin: 0; font-size: 24px; line-height: 30px; font-weight: 700; letter-spacing: -0.02em; }
+    .meta, .count { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+    .meta { margin-top: 3px; }
+    .title { display: flex; align-items: center; gap: 8px; }
+    .info { position: relative; display: flex; }
+    #infoBtn { display: flex; padding: 5px; background: none; border: 0; border-radius: 50%; color: var(--muted); cursor: pointer; }
+    #infoBtn:hover, #infoBtn[aria-expanded="true"] { color: var(--text); }
+    #infoBtn svg { width: 18px; height: 18px; }
+    .panel {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: -12px;
+      z-index: 10;
+      width: 480px;
+      max-height: calc(100vh - 84px);
+      overflow: auto;
+      padding: 18px 20px;
       background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 11px;
-      font-size: 0.86rem;
-    }
-    input[type="search"] { min-width: 290px; }
-    button { cursor: pointer; font-weight: 600; }
-    button:hover { border-color: var(--accent); }
-    .toolbar a {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 11px;
-      font-size: 0.86rem;
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .toolbar a:hover { border-color: var(--accent); }
-    .chk {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.86rem;
-      cursor: pointer;
-      user-select: none;
-    }
-    .table-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line-strong);
       border-radius: 10px;
-      overflow: hidden;
+      box-shadow: 0 12px 32px rgb(0 0 0 / .28);
+      font-size: 13px;
+      line-height: 19px;
     }
-    .scroll { overflow: auto; max-height: calc(100vh - 140px); }
+    .panel h2 { margin: 0 0 6px; font-size: 15px; }
+    .panel h3 { margin: 14px 0 4px; font-size: 13px; }
+    .panel p, .panel ul { margin: 0; color: var(--muted); }
+    .panel ul { padding-left: 16px; }
+    .panel li + li { margin-top: 3px; }
+    .panel a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+    .key { padding: 0 5px; border-radius: 3px; background: var(--best); color: var(--best-text); }
+    .author { display: flex; align-items: center; gap: 16px; font-size: 13px; }
+    .author a { display: inline-flex; align-items: center; gap: 7px; }
+    .author svg { width: 16px; height: 16px; flex: none; }
+    .author .by { color: var(--muted); }
+    .author .by:hover { color: var(--text); }
+    .sponsor svg { color: var(--heart); }
+
+    .toolbar { gap: 8px; margin-bottom: 12px; }
+    .control {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 34px;
+      padding: 0 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    a.control, button.control, select.control { cursor: pointer; }
+    .control:hover { border-color: var(--line-strong); }
+    input.control { width: 280px; }
+    input::placeholder { color: var(--muted); opacity: 1; }
+    select.control {
+      appearance: none;
+      padding-right: 32px;
+      background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23888f99' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 4.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E") no-repeat right 11px center;
+    }
+    .toggle { display: inline-flex; align-items: center; gap: 9px; height: 34px; padding: 0 8px; font-size: 13px; white-space: nowrap; cursor: pointer; user-select: none; }
+    .toggle input {
+      appearance: none;
+      flex: none;
+      width: 30px;
+      height: 18px;
+      margin: 0;
+      padding: 2px;
+      border-radius: 9px;
+      background: var(--switch);
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .toggle input::before { content: ""; display: block; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform .15s; }
+    .toggle input:checked { background: var(--switch-on); }
+    .toggle input:checked::before { transform: translateX(12px); }
+    .clear { padding: 0 8px; height: 34px; background: none; border: 0; color: var(--muted); font-size: 13px; cursor: pointer; }
+    .clear:hover { color: var(--text); }
+    .actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+    .count { margin-left: 6px; font-weight: 400; }
+
+    .card { min-height: 0; overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
     table {
       width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
+      min-width: calc(var(--bench) + var(--models, 8) * var(--col));
+      table-layout: fixed;
+      /* Separate borders stay attached to the pinned header and first column. */
+      border-collapse: separate;
+      border-spacing: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td { padding: 8px; border: solid var(--line); border-width: 0 1px 1px 0; text-align: center; font-weight: 400; }
+    th:last-child, td:last-child { border-right: 0; }
+    tbody tr:last-child > * { border-bottom: 0; }
+    .bench {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      width: var(--bench);
+      padding-left: 16px;
+      background: var(--surface);
+      text-align: left;
     }
     thead { position: sticky; top: 0; z-index: 2; }
-    thead th, thead td {
-      background: var(--header-bg);
-      padding: 12px 11px;
-      text-align: left;
-      font-weight: 700;
-      border-bottom: 1px solid var(--border);
-      border-right: 1px solid var(--border);
-      white-space: nowrap;
-    }
-    thead th:last-child, thead td:last-child { border-right: none; }
-    thead .bench-col {
-      min-width: 255px;
-      position: sticky;
-      left: 0;
-      z-index: 3;
-    }
-    .overall th, .overall td { font-size: 0.95rem; font-variant-numeric: tabular-nums; border-bottom-width: 2px; }
-    .overall .sub { font-weight: 400; white-space: normal; }
-    tbody td {
-      padding: 10px 11px;
-      border-bottom: 1px solid var(--border);
-      border-right: 1px solid var(--border);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-      position: relative;
-    }
-    tbody td:last-child { border-right: none; }
-    tbody tr:last-child td { border-bottom: none; }
-    tbody td.bench-cell {
-      position: sticky;
-      left: 0;
-      background: var(--surface);
-      z-index: 1;
-      white-space: normal;
-      min-width: 255px;
-    }
-    .bname { font-weight: 700; font-size: 0.88rem; display: block; }
-    .sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; display: block; }
-    .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+    thead th, thead td, thead .bench { background: var(--head); }
+    thead tr:first-child th { height: 44px; font-size: 13px; line-height: 17px; font-weight: 600; text-wrap: balance; }
+    .overall > * { padding-top: 13px; padding-bottom: 13px; }
+    thead .overall > * { background: var(--overall); border-bottom: 2px solid var(--line-strong); }
+    .overall td { font-size: 20px; line-height: 26px; font-weight: 700; letter-spacing: -0.02em; }
+    .overall .name { font-size: 16px; font-weight: 700; }
+    thead .overall .best { background: var(--overall-best); color: #fff; }
+    .sub { display: block; color: var(--muted); font-size: 12px; line-height: 17px; font-weight: 400; }
+    .name { display: block; font-weight: 600; }
+    .name a:hover, thead a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
     .tag {
-      background: var(--tag-bg);
+      padding: 0 6px;
+      background: var(--tag);
+      border: 0;
+      border-radius: 4px;
       color: var(--muted);
-      border: 1px solid transparent;
-      border-radius: 5px;
-      padding: 1px 7px;
-      font-size: 0.72rem;
-      font-weight: 500;
+      font-size: 11px;
+      line-height: 17px;
+      cursor: pointer;
     }
-    .tag[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
-    .bname a { color: inherit; text-decoration: none; }
-    .bname a:hover { text-decoration: underline; color: var(--accent); }
-    tbody td.winner, thead td.winner {
-      background: var(--win-bg);
-      color: var(--win-text);
-      font-weight: 800;
+    .tag:hover { color: var(--text); }
+    .tag[aria-pressed="true"] { background: var(--line-strong); color: var(--text); }
+    tbody tr:hover > * { background: var(--hover); }
+    td.best, tbody tr:hover > .best, thead td.best { background: var(--best); color: var(--best-text); font-weight: 700; }
+    td.empty { padding: 48px 16px; color: var(--muted); }
+
+    @media (hover: hover) and (pointer: fine) {
+      .card::-webkit-scrollbar { width: 12px; height: 12px; }
+      .card::-webkit-scrollbar-track, .card::-webkit-scrollbar-corner { background: var(--head); }
+      .card::-webkit-scrollbar-track:vertical { border-left: 1px solid var(--line); }
+      .card::-webkit-scrollbar-track:horizontal { border-top: 1px solid var(--line); }
+      .card::-webkit-scrollbar-thumb { background: var(--line-strong) padding-box; border: 3px solid transparent; border-radius: 8px; }
     }
-    .count { color: var(--muted); font-size: 0.86rem; margin-left: auto; font-variant-numeric: tabular-nums; }
-    td.empty { padding: 32px 11px; text-align: center; color: var(--muted); }
+    @media (max-width: 900px) {
+      :root { --bench: 220px; --col: 92px; }
+      .wrap { padding: 16px; }
+      input.control { flex: 1 1 200px; }
+    }
     @media (max-width: 640px) {
-      thead .bench-col, tbody td.bench-cell { min-width: 150px; max-width: 150px; }
-      input[type="search"] { width: 100%; }
+      :root { --bench: 148px; --col: 84px; }
+      .wrap { padding: 16px 12px 12px; }
+      header { margin-bottom: 14px; }
+      input.control { flex-basis: 140px; min-width: 0; }
+      .actions { order: 1; }
+      select.control, .toggle, .clear { order: 2; }
+      select.control { flex: 1 1 150px; min-width: 150px; }
+      .panel { position: fixed; top: 54px; left: 12px; right: 12px; width: auto; max-height: calc(100dvh - 66px); }
+      thead th:not(.bench) { padding: 8px 4px; }
+      .bench { padding-left: 10px; }
+      .name { font-size: 13px; line-height: 18px; }
+      .sub { font-size: 11px; line-height: 15px; }
+      .overall td { font-size: 18px; }
+    }
+    /* iOS zooms the page when a focused field has text under 16px. */
+    @supports (-webkit-touch-callout: none) {
+      input.control, select.control { font-size: 16px; }
     }
     @media print {
       @page { size: landscape; margin: 8mm; }
-      body { background: #fff; color: #000; }
-      .toolbar { display: none !important; }
-      .wrap { max-width: none; padding: 0; }
-      .table-card { border: 1px solid #ccc; border-radius: 0; }
-      .scroll { overflow: visible; max-height: none; }
-      table { font-size: 8px; width: 100%; }
-      thead, thead th, tbody td { position: static !important; }
-      thead th, thead td, tbody td { padding: 4px 5px; }
-      thead .bench-col, tbody td.bench-cell { min-width: 140px; }
+      :root {
+        --bg: #fff; --surface: #fff; --head: #f3f3f3; --line: #ccc; --line-strong: #888; --overall: #e2e2e2; --text: #000; --muted: #555;
+        --tag: #eee; --best: #d5efdc; --best-text: #0c5229; --bench: 210px;
+      }
+      * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .toolbar, .author, .info { display: none; }
+      .wrap { display: block; height: auto; min-height: 0; max-width: none; padding: 0; }
+      .card { overflow: visible; border-radius: 0; }
+      table { min-width: 0; font-size: 11px; }
+      thead, .bench { position: static; }
+      th, td, .overall > * { padding: 4px 6px; }
+      .overall > .bench { padding-left: 16px; }
+      tr { break-inside: avoid; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <h1>Model Benchmarks</h1>
-      <div class="meta" id="meta">Loading…</div>
+      <div>
+        <div class="title">
+          <h1>Model Benchmarks</h1>
+          <div class="info" id="info">
+            <button type="button" id="infoBtn" aria-label="How this page works" aria-expanded="false" aria-controls="infoPanel">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4.5M12 8h.01"/></svg>
+            </button>
+            <div class="panel" id="infoPanel" hidden>
+              <h2>How this page works</h2>
+              <p>Published test results for leading AI models, side by side. Each row is a benchmark: a standard test that many models take. This page runs no tests of its own.</p>
+              <h3>Reading the table</h3>
+              <ul>
+                <li><b class="key">Green</b> marks the best score in a row. Higher is better.</li>
+                <li>Compare across a row, not down a column. Most scores are percentages, but some are index points or Elo ratings.</li>
+                <li>A blank cell means no published score was found. Scores are never estimated.</li>
+              </ul>
+              <h3>What “Overall” means</h3>
+              <p>How often a model beats the others. Each pair of models is compared on the benchmarks they both have scores for, then the results against every other model are averaged. 75% means it wins about three out of four comparisons. A tie counts as half a win, and filters don’t change it.</p>
+              <h3>Where scores come from</h3>
+              <p><a href="https://artificialanalysis.ai/" target="_blank" rel="noopener noreferrer">Artificial Analysis</a> and <a href="https://epoch.ai/benchmarks" target="_blank" rel="noopener noreferrer">Epoch AI</a>, plus benchmark leaderboards and reports from the companies that make the models. Click a benchmark to open its source, or a model to open its announcement.</p>
+              <h3>Good to know</h3>
+              <ul>
+                <li>Small gaps mean little: test settings can differ between sources, and company-reported scores may not be independently checked.</li>
+                <li>Not every model has taken every test, so Overall is less certain for models with many blanks.</li>
+                <li>Rows are ordered by importance, which is a judgment call.</li>
+                <li>Scores are refreshed daily. If a source is unavailable, its last published scores stay.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="meta" id="meta">Loading…</div>
+      </div>
+      <div class="author">
+        <a class="by" href="https://github.com/pedro-cf/ai-benchmarks" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+          by pedro-cf
+        </a>
+        <a class="control sponsor" href="https://www.buymeacoffee.com/pedro_cf" target="_blank" rel="noopener noreferrer" title="Support this project on Buy Me a Coffee">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          Sponsor
+        </a>
+      </div>
     </header>
 
     <div class="toolbar">
-      <input type="search" id="search" aria-label="Filter benchmarks" placeholder="Filter benchmark, tag, or source…" />
-      <select id="tagFilter" aria-label="Tag"><option value="">All tags</option></select>
-      <label class="chk" title="Show only benchmarks with a score for every model"><input type="checkbox" id="completeOnly"> <span id="completeLabel">Complete only</span></label>
-      <button id="resetBtn" type="button">Reset</button>
-      <button id="exportBtn" type="button">CSV</button>
-      <a id="jsonLink" href="./data/benchmarks.json" target="_blank" rel="noopener noreferrer">JSON</a>
-      <span class="count" id="count" aria-live="polite"></span>
+      <input class="control" type="search" id="search" aria-label="Search benchmarks" placeholder="Search benchmarks" />
+      <select class="control" id="tagFilter" aria-label="Tag"><option value="">All tags</option></select>
+      <label class="toggle" title="Show only benchmarks with a score for every model"><input type="checkbox" role="switch" id="completeOnly">Hide incomplete</label>
+      <button id="resetBtn" class="clear" type="button" hidden>Clear filters</button>
+      <div class="actions">
+        <button id="exportBtn" class="control" type="button">CSV</button>
+        <a class="control" href="./data/benchmarks.json" target="_blank" rel="noopener noreferrer">JSON</a>
+      </div>
     </div>
 
-    <div class="table-card">
-      <div class="scroll">
-        <table>
-          <thead id="thead"></thead>
-          <tbody id="tbody"></tbody>
-        </table>
-      </div>
+    <div class="card">
+      <table>
+        <thead id="thead"></thead>
+        <tbody id="tbody"></tbody>
+      </table>
     </div>
   </div>
 
   <script>
     let MODELS = [];
+    let MODEL_LINKS = {};
     let ROWS = [];
     let OVERALL = null;
 
@@ -217,10 +345,8 @@
       search: $("search"),
       tagFilter: $("tagFilter"),
       completeOnly: $("completeOnly"),
-      completeLabel: $("completeLabel"),
       resetBtn: $("resetBtn"),
       exportBtn: $("exportBtn"),
-      count: $("count"),
     };
 
     function esc(s) {
@@ -271,47 +397,72 @@
       return row.higher_is_better === false ? Math.min(...vals) : Math.max(...vals);
     }
 
+    function linked(text, url) {
+      return /^https?:\/\//i.test(url || "")
+        ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`
+        : esc(text);
+    }
+
     function renderRow(r) {
       const best = bestScore(r);
-      const name = /^https?:\/\//i.test(r.url || "")
-        ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.benchmark)}</a>`
-        : esc(r.benchmark);
+      const name = linked(r.benchmark, r.url);
       const cells = MODELS.map(m => {
         const v = score(r, m);
         if (v === null) return "<td></td>";
-        return `<td${v === best ? ' class="winner"' : ""}>${esc(fmt(v, r.unit))}</td>`;
+        return `<td${v === best ? ' class="best"' : ""}>${esc(fmt(v, r.unit))}</td>`;
       }).join("");
       const tags = tagsOf(r).map(t =>
         `<button type="button" class="tag" data-tag="${esc(t)}" aria-pressed="${t === els.tagFilter.value}">${esc(t)}</button>`
       ).join("");
       return `
         <tr>
-          <td class="bench-cell">
-            <span class="bname">${name}</span>
+          <th class="bench" scope="row">
+            <span class="name">${name}</span>
             <span class="tags">${tags}</span>
-          </td>
+          </th>
           ${cells}
         </tr>`;
     }
 
     function renderHead() {
-      const names = `<tr><th class="bench-col">Benchmark</th>${MODELS.map(m => `<th>${esc(m)}</th>`).join("")}</tr>`;
+      const names = `<tr><th class="bench" scope="col">Benchmarks<span class="count" id="count" aria-live="polite"></span></th>${MODELS.map(m => `<th scope="col">${linked(m, MODEL_LINKS[m])}</th>`).join("")}</tr>`;
       if (!OVERALL) return names;
       const best = bestScore(OVERALL);
       const cells = MODELS.map(m => {
         const v = score(OVERALL, m);
-        return `<td${v !== null && v === best ? ' class="winner"' : ""}>${v === null ? "" : esc(fmt(v, "%"))}</td>`;
+        if (v === null) return "<td></td>";
+        return `<td${v === best ? ' class="best"' : ""}>${esc(fmt(v, "%"))}</td>`;
       }).join("");
       return `${names}
         <tr class="overall">
-          <th class="bench-col" scope="row">Overall<span class="sub">Average win rate vs. each other model, all benchmarks</span></th>
+          <th class="bench" scope="row"><span class="name">Overall</span><span class="sub">Average win rate vs. each other model, all benchmarks</span></th>
           ${cells}
         </tr>`;
     }
 
+    // Filters live in the URL, so a filtered view can be bookmarked or shared.
+    function readUrl() {
+      const params = new URLSearchParams(location.search);
+      els.search.value = params.get("q") || "";
+      els.tagFilter.value = params.get("tag") || "";
+      if (els.tagFilter.selectedIndex < 0) els.tagFilter.value = "";
+      els.completeOnly.checked = params.get("complete") === "1";
+    }
+
+    function writeUrl() {
+      const params = new URLSearchParams();
+      if (els.search.value) params.set("q", els.search.value);
+      if (els.tagFilter.value) params.set("tag", els.tagFilter.value);
+      if (els.completeOnly.checked) params.set("complete", "1");
+      const query = params.toString();
+      history.replaceState(null, "", location.pathname + (query ? `?${query}` : "") + location.hash);
+    }
+
     function render() {
+      writeUrl();
       const filtered = getFiltered();
-      els.count.textContent = `${filtered.length} of ${ROWS.length} benchmarks`;
+      els.resetBtn.hidden = !(els.search.value || els.tagFilter.value || els.completeOnly.checked);
+      $("count").textContent = `${filtered.length < ROWS.length ? `${filtered.length} of ` : ""}${ROWS.length}`;
       els.tbody.innerHTML = filtered.length
         ? filtered.map(renderRow).join("")
         : `<tr><td class="empty" colspan="${MODELS.length + 1}">No benchmarks match these filters.</td></tr>`;
@@ -349,11 +500,12 @@
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         MODELS = Array.isArray(data.models) ? data.models : [];
+        MODEL_LINKS = data.model_links || {};
         ROWS = (Array.isArray(data.rows) ? data.rows : []).filter(r => MODELS.some(m => score(r, m) !== null));
 
         els.meta.textContent = `Last updated: ${fmtUtc(data.updated_at)}`;
-        els.completeLabel.textContent = `Complete only (${MODELS.length}/${MODELS.length})`;
         OVERALL = MODELS.some(m => score({ scores: data.overall }, m) !== null) ? { scores: data.overall } : null;
+        document.documentElement.style.setProperty("--models", MODELS.length);
         els.thead.innerHTML = renderHead();
 
         const counts = new Map();
@@ -361,11 +513,29 @@
         els.tagFilter.innerHTML = `<option value="">All tags</option>` + [...counts.keys()].sort()
           .map(t => `<option value="${esc(t)}">${esc(t)} (${counts.get(t)})</option>`).join("");
 
+        readUrl();
         render();
       } catch (err) {
         els.meta.textContent = `Failed to load benchmarks.json (${err.message})`;
       }
     }
+
+    // Hover opens the panel for a mouse; click, tap or Enter pins it open.
+    const info = $("info"), infoBtn = $("infoBtn"), infoPanel = $("infoPanel");
+    let infoPinned = false, infoTimer;
+    function showInfo(open) {
+      clearTimeout(infoTimer);
+      infoPanel.hidden = !open;
+      infoBtn.setAttribute("aria-expanded", open);
+      if (!open) infoPinned = false;
+    }
+    info.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") showInfo(true); });
+    info.addEventListener("pointerleave", e => {
+      if (e.pointerType === "mouse" && !infoPinned) infoTimer = setTimeout(() => showInfo(false), 200);
+    });
+    infoBtn.addEventListener("click", () => { infoPinned = !infoPinned; showInfo(infoPinned); });
+    document.addEventListener("click", e => { if (!info.contains(e.target)) showInfo(false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") showInfo(false); });
 
     els.search.addEventListener("input", render);
     els.tagFilter.addEventListener("change", render);
