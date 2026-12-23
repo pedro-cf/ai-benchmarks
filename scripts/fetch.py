@@ -33,6 +33,12 @@ AA_ENDPOINTS = [
 # Higher rank wins when merging per-cell values.
 PROVENANCE_RANK = {"snapshot": 0, "live": 1}
 
+# Row order in the dashboard, matched against the start of a row's `source`. Broad independent
+# evaluators come first, then a benchmark's own leaderboard (anything unlisted), then vendor-reported scores.
+SOURCE_PRIORITY = {"Artificial Analysis": 0, "Epoch AI": 1, "HLE / System Card": 3, "System Card": 3}
+DEFAULT_SOURCE_PRIORITY = 2
+UNVERIFIED_PRIORITY = 4
+
 # All known Artificial Analysis v2 index fields (free tier exposes a subset; full tier exposes all).
 AA_INDICES = [
     ("artificial_analysis_intelligence_index", "AA Intelligence Index", "General intelligence"),
@@ -487,16 +493,58 @@ def fetch_swebench(session, featured, aliases, matrix):
     return updated, note, []
 
 
+def source_priority(source):
+    if "unverified" in source.lower():
+        return UNVERIFIED_PRIORITY
+    for prefix, rank in SOURCE_PRIORITY.items():
+        if source.startswith(prefix):
+            return rank
+    return DEFAULT_SOURCE_PRIORITY
+
+
+def overall_scores(rows, featured):
+    """Average head-to-head win rate (0-100) of each model against every other model.
+
+    Each pair is compared only on benchmarks where both have a score (a tie is half a win), and
+    every opponent counts equally. Units need no conversion, and missing scores are never filled in.
+    """
+    overall = {}
+    for model in featured:
+        rates = []
+        for other in featured:
+            if other == model:
+                continue
+            wins = []
+            for row in rows:
+                a, b = row["scores"].get(model), row["scores"].get(other)
+                if a is None or b is None:
+                    continue
+                if a == b:
+                    wins.append(0.5)
+                else:
+                    wins.append(1.0 if (a > b) == row["higher_is_better"] else 0.0)
+            if wins:
+                rates.append(sum(wins) / len(wins))
+        # Without an overlap with every other model the averages would not be comparable.
+        if rates and len(rates) == len(featured) - 1:
+            overall[model] = round(100.0 * sum(rates) / len(rates), 1)
+    return overall
+
+
 def finalize_rows(featured, matrix):
     rows_out = []
     totals = {"live": 0, "snapshot": 0}
+    aa_order = {label: i for i, (_, label, _) in enumerate(AA_INDICES)}
 
-    # Order: AA indices first, then most complete rows, then by name.
+    # Order: source importance, then most complete rows, then AA's own index order, then name.
     def sort_key(row):
-        bm = row["benchmark"].lower()
-        if bm.startswith("aa "):
-            return (0, 0, bm)
-        return (1, -len(row["scores"]), bm)
+        name = row["benchmark"]
+        return (
+            source_priority(row["source"]),
+            -len(row["scores"]),
+            aa_order.get(name, len(aa_order)),
+            name.lower(),
+        )
 
     for row in sorted(matrix.values(), key=sort_key):
         models = [m for m in featured if m in row["scores"]]
@@ -578,6 +626,7 @@ def main():
         "models": featured,
         "coverage": {"filled": total_filled, "total": total_possible, "pct": pct, **totals},
         "sources": sources_status,
+        "overall": overall_scores(rows_out, featured),
         "rows": rows_out,
     })
     print(

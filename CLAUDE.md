@@ -31,6 +31,8 @@ There is no build step, linter, or test suite. To check a pipeline change, run t
 - **A write replaces a cell of equal or lower provenance rank**, so between sources of the same tier the later one wins.
 - **There are no estimates.** A cell without a published score is omitted from `scores` and rendered blank.
 - **Provenance is internal.** `provenance` and `cell_notes` stay in the JSON but are not shown in the dashboard or CSV.
+- **Rows are ordered by source importance** (`SOURCE_PRIORITY`, matched on the start of `source`), then completeness. Update it when adding a source.
+- **`overall` is an average head-to-head win rate**, computed from pairs of published scores in `overall_scores`. Do not replace it with an average of normalized scores: models have very different coverage, so that penalizes whoever appears in the frontier-only rows.
 - **The AA key has a request quota** (100 when last checked), shared by local runs and CI. A 429 is not retried.
 - **Live source failures do not fail the run.** They are recorded in `sources` with `ok: false`, the script exits 0, and `carry_forward` keeps that source's last published scores (as `snapshot`) from the previous `data/benchmarks.json`. It recognises them by the `Live <tag> (` / `Last known <tag> (` prefix in `cell_notes`, so keep those prefixes in sync with the `tag` values in `main()`. A successful CI run does not mean all sources were live.
 
