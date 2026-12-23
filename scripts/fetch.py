@@ -706,16 +706,25 @@ def family_progress(session, featured, aliases, families, rows):
             if family:
                 past[name] = (day, family)
 
-    # Sources spell names differently: "Opus 5" for "Claude Opus 5", "gemini-3.1-pro-preview" for "Gemini 3.1 Pro".
+    # Sources spell names differently: "Opus 5" for "Claude Opus 5", "gemini-3.1-pro-preview" or "gemini-3-1-pro"
+    # for "Gemini 3.1 Pro".
     matrix, names = {}, {}
     for name in past:
         for base in {name.lower(), name.lower().removeprefix("claude ")}:
-            for spelling in (base, base.replace(" ", "-")):
+            for spelling in (base, base.replace(" ", "-"), base.replace(" ", "-").replace(".", "-")):
                 names.update({spelling: name, spelling + " preview": name, spelling + "-preview": name})
     with contextlib.redirect_stdout(io.StringIO()):  # The table's run already reported on these sources.
         fetch_epoch_ai(session, list(past), names, matrix, [])
         fetch_terminal_bench(session, list(past), names, matrix)
         fetch_arena(session, list(past), names, matrix)
+        # Without Artificial Analysis this raises and the previous chart stays, so points do not jump with its quota.
+        slugs = {name: [n for n, m in names.items() if m == name and " " not in n] for name in past}
+        efforts = {name: [s + e for e in ("", "-max", "-xhigh", "-high", "-medium", "-low") for s in slugs[name]] for name in past}
+        fetch_artificial_analysis(session, list(past), names, efforts, matrix, [])
+        try:
+            fetch_announcement(session, list(past), names, matrix)
+        except RuntimeError:
+            pass  # The page loaded but names no earlier model.
     past_rows = list(matrix.values())
 
     progress = {}
@@ -725,7 +734,8 @@ def family_progress(session, featured, aliases, families, rows):
             if family != model or day >= released_on:
                 continue
             scores = scores_of(past_rows, name)
-            shared = [b for b in scores if any(r["benchmark"].lower() == b for r in rows)]
+            # Artificial Analysis' indices do not count: one source alone is too little evidence.
+            shared = [r for r in rows if r["benchmark"].lower() in scores and not r["benchmark"].startswith("AA ")]
             value = win_rate(rows, scores, [o for o in featured if o != model])
             if len(shared) >= MIN_PAST_SCORES and value is not None and (not steps or value > steps[-1][1]):
                 steps.append([day, value, name])
