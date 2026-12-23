@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T11:11:29Z",
+  "updated_at": "2026-12-23T11:17:31Z",
   "models": [
     "Opus 5.6",
     "Fable 5.2",
@@ -39,7 +39,7 @@
       "ok": false,
       "cells": 0,
       "tier": "live",
-      "error": "quota exhausted, retry after 25260s",
+      "error": "quota exhausted, retry after 24899s",
       "carried_forward": 56
     },
     {
@@ -70,9 +70,12 @@
   "rows": [
     {
       "benchmark": "AA Intelligence Index",
-      "category": "General intelligence",
+      "tags": [
+        "General knowledge",
+        "Reasoning"
+      ],
       "source": "Artificial Analysis API",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
       "unit": "score",
       "higher_is_better": true,
       "scores": {
@@ -107,8 +110,669 @@
       }
     },
     {
+      "benchmark": "AA Engineering Index",
+      "tags": [
+        "Coding",
+        "Agents"
+      ],
+      "source": "Artificial Analysis API",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "unit": "score",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 69,
+        "Fable 5.2": 68,
+        "GPT-6.3 Astra": 65,
+        "Gemini 4 Neon": 63,
+        "Muse Wonder Full": 51,
+        "Kimi K3.1 Pro": 47,
+        "DeepSeek V4.1 Flash": 41,
+        "Grok 4.7": 39
+      },
+      "provenance": {
+        "Opus 5.6": "snapshot",
+        "Fable 5.2": "snapshot",
+        "GPT-6.3 Astra": "snapshot",
+        "Gemini 4 Neon": "snapshot",
+        "Muse Wonder Full": "snapshot",
+        "Kimi K3.1 Pro": "snapshot",
+        "DeepSeek V4.1 Flash": "snapshot",
+        "Grok 4.7": "snapshot"
+      },
+      "cell_notes": {
+        "Opus 5.6": "Last known AA API (claude-opus-5-6)",
+        "Fable 5.2": "Last known AA API (claude-fable-5-2)",
+        "GPT-6.3 Astra": "Last known AA API (gpt-6-3-astra)",
+        "Gemini 4 Neon": "Last known AA API (gemini-4-neon)",
+        "Muse Wonder Full": "Last known AA API (muse-wonder-full)",
+        "Kimi K3.1 Pro": "Last known AA API (kimi-k3-1-pro)",
+        "DeepSeek V4.1 Flash": "Last known AA API (deepseek-v4-1-flash)",
+        "Grok 4.7": "Last known AA API (grok-4-7)"
+      }
+    },
+    {
+      "benchmark": "Terminal-Bench 4.1",
+      "tags": [
+        "Coding",
+        "Agents"
+      ],
+      "source": "Terminal-Bench",
+      "url": "https://www.tbench.ai/",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 73.0,
+        "Fable 5.2": 68.0,
+        "GPT-6.3 Astra": 67.3,
+        "Gemini 4 Neon": 65.2
+      },
+      "provenance": {
+        "Opus 5.6": "snapshot",
+        "Fable 5.2": "snapshot",
+        "GPT-6.3 Astra": "snapshot",
+        "Gemini 4 Neon": "snapshot"
+      },
+      "cell_notes": {
+        "Opus 5.6": "Curated system-card snapshot: Terminal-Bench",
+        "Fable 5.2": "Curated system-card snapshot: Terminal-Bench",
+        "GPT-6.3 Astra": "Curated system-card snapshot: Terminal-Bench",
+        "Gemini 4 Neon": "Curated system-card snapshot: Terminal-Bench"
+      }
+    },
+    {
+      "benchmark": "FrontierSWE",
+      "tags": [
+        "Coding",
+        "Agents"
+      ],
+      "source": "Epoch AI",
+      "url": "https://epoch.ai/benchmarks/frontierswe",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Fable 5.2": 69.9,
+        "Gemini 4 Neon": 62.4,
+        "Muse Wonder Full": 40.2,
+        "Grok 4.7": 29.5
+      },
+      "provenance": {
+        "Fable 5.2": "live",
+        "Gemini 4 Neon": "live",
+        "Muse Wonder Full": "live",
+        "Grok 4.7": "live"
+      },
+      "cell_notes": {
+        "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
+        "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_unknown)",
+        "Muse Wonder Full": "Live Epoch AI (muse-wonder-1.0_max)",
+        "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
+      }
+    },
+    {
+      "benchmark": "FrontierCode 2.0",
+      "tags": [
+        "Coding",
+        "Agents"
+      ],
+      "source": "System Card",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 57.6,
+        "Fable 5.2": 50.2,
+        "GPT-6.3 Astra": 44.1,
+        "Gemini 4 Neon": 46.2
+      },
+      "provenance": {
+        "Opus 5.6": "snapshot",
+        "Fable 5.2": "snapshot",
+        "GPT-6.3 Astra": "snapshot",
+        "Gemini 4 Neon": "snapshot"
+      },
+      "cell_notes": {
+        "Opus 5.6": "Curated system-card snapshot: System Card",
+        "Fable 5.2": "Curated system-card snapshot: System Card",
+        "GPT-6.3 Astra": "Curated system-card snapshot: System Card",
+        "Gemini 4 Neon": "Curated system-card snapshot: System Card"
+      }
+    },
+    {
+      "benchmark": "CursorBench 4.1",
+      "tags": [
+        "Coding",
+        "Agents"
+      ],
+      "source": "Epoch AI + Cursor / System Card",
+      "url": "https://epoch.ai/benchmarks/cursorbench",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 63.9,
+        "Fable 5.2": 61.3,
+        "GPT-6.3 Astra": 67.7,
+        "Gemini 4 Neon": 65.4,
+        "DeepSeek V4.1 Flash": 47.7,
+        "Grok 4.7": 48.6
+      },
+      "provenance": {
+        "Opus 5.6": "live",
+        "Fable 5.2": "live",
+        "GPT-6.3 Astra": "live",
+        "Gemini 4 Neon": "live",
+        "DeepSeek V4.1 Flash": "snapshot",
+        "Grok 4.7": "live"
+      },
+      "cell_notes": {
+        "Opus 5.6": "Live Epoch AI (claude-opus-5-6_max)",
+        "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
+        "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
+        "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_xhigh)",
+        "DeepSeek V4.1 Flash": "Curated system-card snapshot: Cursor / System Card",
+        "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
+      }
+    },
+    {
+      "benchmark": "Humanity's Last Exam Diamond (No tools)",
+      "tags": [
+        "Reasoning",
+        "General knowledge"
+      ],
+      "source": "HLE / System Card (partial)",
+      "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=218",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 78.5,
+        "Fable 5.2": 79.3,
+        "GPT-6.3 Astra": 73.9,
+        "Gemini 4 Neon": 71.3
+      },
+      "provenance": {
+        "Opus 5.6": "snapshot",
+        "Fable 5.2": "snapshot",
+        "GPT-6.3 Astra": "snapshot",
+        "Gemini 4 Neon": "snapshot"
+      },
+      "cell_notes": {
+        "Opus 5.6": "Curated system-card snapshot: HLE / System Card (partial)",
+        "Fable 5.2": "Curated system-card snapshot: HLE / System Card (partial)",
+        "GPT-6.3 Astra": "Curated system-card snapshot: HLE / System Card (partial)",
+        "Gemini 4 Neon": "Curated system-card snapshot: HLE / System Card (partial)"
+      }
+    },
+    {
+      "benchmark": "Humanity's Last Exam Diamond (With tools)",
+      "tags": [
+        "Reasoning",
+        "General knowledge",
+        "Agents"
+      ],
+      "source": "HLE / System Card (partial)",
+      "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=218",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 90.2,
+        "Fable 5.2": 88.3
+      },
+      "provenance": {
+        "Opus 5.6": "snapshot",
+        "Fable 5.2": "snapshot"
+      },
+      "cell_notes": {
+        "Opus 5.6": "Curated system-card snapshot: HLE / System Card (partial)",
+        "Fable 5.2": "Curated system-card snapshot: HLE / System Card (partial)"
+      }
+    },
+    {
+      "benchmark": "ARC-AGI-2",
+      "tags": [
+        "Reasoning"
+      ],
+      "source": "Epoch AI",
+      "url": "https://epoch.ai/benchmarks/arc-agi-2",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 95.4,
+        "Fable 5.2": 93.8,
+        "GPT-6.3 Astra": 95.8,
+        "Gemini 4 Neon": 93.8,
+        "DeepSeek V4.1 Flash": 78.1,
+        "Grok 4.7": 61.4
+      },
+      "provenance": {
+        "Opus 5.6": "live",
+        "Fable 5.2": "live",
+        "GPT-6.3 Astra": "live",
+        "Gemini 4 Neon": "live",
+        "DeepSeek V4.1 Flash": "live",
+        "Grok 4.7": "live"
+      },
+      "cell_notes": {
+        "Opus 5.6": "Live Epoch AI (claude-opus-5-6_max)",
+        "Fable 5.2": "Live Epoch AI (claude-fable-5-2_xhigh)",
+        "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
+        "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_medium)",
+        "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash-1017_max)",
+        "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
+      }
+    },
+    {
+      "benchmark": "FrontierMath Tier 4 v2",
+      "tags": [
+        "Math"
+      ],
+      "source": "Epoch AI",
+      "url": "https://epoch.ai/benchmarks/frontiermath-tier-4-v2",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Fable 5.2": 100.0,
+        "GPT-6.3 Astra": 100.0,
+        "Gemini 4 Neon": 97.6,
+        "Muse Wonder Full": 70.7,
+        "Kimi K3.1 Pro": 65.9,
+        "DeepSeek V4.1 Flash": 43.9,
+        "Grok 4.7": 17.1
+      },
+      "provenance": {
+        "Fable 5.2": "live",
+        "GPT-6.3 Astra": "live",
+        "Gemini 4 Neon": "live",
+        "Muse Wonder Full": "live",
+        "Kimi K3.1 Pro": "live",
+        "DeepSeek V4.1 Flash": "live",
+        "Grok 4.7": "live"
+      },
+      "cell_notes": {
+        "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
+        "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
+        "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_xhigh)",
+        "Muse Wonder Full": "Live Epoch AI (muse-wonder-1.0_max)",
+        "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro-together_max)",
+        "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash-1017_max)",
+        "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
+      }
+    },
+    {
+      "benchmark": "FrontierMath Tiers 1-3 v2",
+      "tags": [
+        "Math"
+      ],
+      "source": "Epoch AI",
+      "url": "https://epoch.ai/benchmarks/frontiermath-tiers-1-3-v2",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Fable 5.2": 95.1,
+        "GPT-6.3 Astra": 94.4,
+        "Gemini 4 Neon": 91.2,
+        "Muse Wonder Full": 82.1,
+        "Kimi K3.1 Pro": 78.2,
+        "DeepSeek V4.1 Flash": 71.2,
+        "Grok 4.7": 53.0
+      },
+      "provenance": {
+        "Fable 5.2": "live",
+        "GPT-6.3 Astra": "live",
+        "Gemini 4 Neon": "live",
+        "Muse Wonder Full": "live",
+        "Kimi K3.1 Pro": "live",
+        "DeepSeek V4.1 Flash": "live",
+        "Grok 4.7": "live"
+      },
+      "cell_notes": {
+        "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
+        "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
+        "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_xhigh)",
+        "Muse Wonder Full": "Live Epoch AI (muse-wonder-1.0_max)",
+        "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro-together_max)",
+        "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash-1017_max)",
+        "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
+      }
+    },
+    {
+      "benchmark": "GPQA Diamond",
+      "tags": [
+        "Science",
+        "Reasoning"
+      ],
+      "source": "Epoch AI",
+      "url": "https://epoch.ai/benchmarks/gpqa-diamond",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Fable 5.2": 93.9,
+        "GPT-6.3 Astra": 96.5,
+        "Gemini 4 Neon": 96.3,
+        "Kimi K3.1 Pro": 94.2,
+        "DeepSeek V4.1 Flash": 93.2,
+        "Grok 4.7": 92.7
+      },
+      "provenance": {
+        "Fable 5.2": "live",
+        "GPT-6.3 Astra": "live",
+        "Gemini 4 Neon": "live",
+        "Kimi K3.1 Pro": "live",
+        "DeepSeek V4.1 Flash": "live",
+        "Grok 4.7": "live"
+      },
+      "cell_notes": {
+        "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
+        "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
+        "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_xhigh)",
+        "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro-together_max)",
+        "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash-1017_max)",
+        "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
+      }
+    },
+    {
+      "benchmark": "CritPt v2",
+      "tags": [
+        "Science",
+        "Reasoning"
+      ],
+      "source": "Epoch AI",
+      "url": "https://epoch.ai/benchmarks/critpt-v2",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 84.9,
+        "Fable 5.2": 86.3,
+        "GPT-6.3 Astra": 84.0,
+        "Gemini 4 Neon": 78.0,
+        "Muse Wonder Full": 71.1,
+        "Kimi K3.1 Pro": 70.6,
+        "DeepSeek V4.1 Flash": 52.3,
+        "Grok 4.7": 62.3
+      },
+      "provenance": {
+        "Opus 5.6": "live",
+        "Fable 5.2": "live",
+        "GPT-6.3 Astra": "live",
+        "Gemini 4 Neon": "live",
+        "Muse Wonder Full": "live",
+        "Kimi K3.1 Pro": "live",
+        "DeepSeek V4.1 Flash": "live",
+        "Grok 4.7": "live"
+      },
+      "cell_notes": {
+        "Opus 5.6": "Live Epoch AI (claude-opus-5-6_xhigh)",
+        "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
+        "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
+        "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_medium)",
+        "Muse Wonder Full": "Live Epoch AI (muse-wonder-1.0_max)",
+        "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro_unknown)",
+        "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash-1017_high)",
+        "Grok 4.7": "Live Epoch AI (grok-4.7_low)"
+      }
+    },
+    {
+      "benchmark": "GDPval-AA v2.1",
+      "tags": [
+        "Knowledge work",
+        "Agents"
+      ],
+      "source": "Artificial Analysis (partial)",
+      "url": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "unit": "Elo",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 1766,
+        "Fable 5.2": 1833
+      },
+      "provenance": {
+        "Opus 5.6": "snapshot",
+        "Fable 5.2": "snapshot"
+      },
+      "cell_notes": {
+        "Opus 5.6": "Curated system-card snapshot: Artificial Analysis (partial)",
+        "Fable 5.2": "Curated system-card snapshot: Artificial Analysis (partial)"
+      }
+    },
+    {
+      "benchmark": "APEX-Agents",
+      "tags": [
+        "Agents",
+        "Knowledge work"
+      ],
+      "source": "Epoch AI",
+      "url": "https://epoch.ai/benchmarks/apex-agents",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Fable 5.2": 80.1,
+        "GPT-6.3 Astra": 79.9,
+        "Gemini 4 Neon": 82.9,
+        "Muse Wonder Full": 66.1,
+        "Kimi K3.1 Pro": 65.5,
+        "DeepSeek V4.1 Flash": 69.8,
+        "Grok 4.7": 70.0
+      },
+      "provenance": {
+        "Fable 5.2": "live",
+        "GPT-6.3 Astra": "live",
+        "Gemini 4 Neon": "live",
+        "Muse Wonder Full": "live",
+        "Kimi K3.1 Pro": "live",
+        "DeepSeek V4.1 Flash": "live",
+        "Grok 4.7": "live"
+      },
+      "cell_notes": {
+        "Fable 5.2": "Live Epoch AI (claude-fable-5-2_unknown)",
+        "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_unknown)",
+        "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_xhigh)",
+        "Muse Wonder Full": "Live Epoch AI (muse-wonder-1.0_max)",
+        "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro_unknown)",
+        "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash-1017_max)",
+        "Grok 4.7": "Live Epoch AI (grok-4.7_unknown)"
+      }
+    },
+    {
+      "benchmark": "OSWorld 2.1 (offline, partial)",
+      "tags": [
+        "Agents"
+      ],
+      "source": "OSWorld (partial)",
+      "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=218",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 89.9,
+        "Fable 5.2": 89.6,
+        "GPT-6.3 Astra": 87.4,
+        "Gemini 4 Neon": 87.8
+      },
+      "provenance": {
+        "Opus 5.6": "snapshot",
+        "Fable 5.2": "snapshot",
+        "GPT-6.3 Astra": "snapshot",
+        "Gemini 4 Neon": "snapshot"
+      },
+      "cell_notes": {
+        "Opus 5.6": "Curated system-card snapshot: OSWorld (partial)",
+        "Fable 5.2": "Curated system-card snapshot: OSWorld (partial)",
+        "GPT-6.3 Astra": "Curated system-card snapshot: OSWorld (partial)",
+        "Gemini 4 Neon": "Curated system-card snapshot: OSWorld (partial)"
+      }
+    },
+    {
+      "benchmark": "SimpleQA Verified",
+      "tags": [
+        "General knowledge"
+      ],
+      "source": "Epoch AI",
+      "url": "https://epoch.ai/benchmarks/simpleqa-verified",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 89.1,
+        "Fable 5.2": 94.0,
+        "GPT-6.3 Astra": 76.4,
+        "Gemini 4 Neon": 75.2,
+        "Kimi K3.1 Pro": 62.2,
+        "DeepSeek V4.1 Flash": 42.9,
+        "Grok 4.7": 56.0
+      },
+      "provenance": {
+        "Opus 5.6": "live",
+        "Fable 5.2": "live",
+        "GPT-6.3 Astra": "live",
+        "Gemini 4 Neon": "live",
+        "Kimi K3.1 Pro": "live",
+        "DeepSeek V4.1 Flash": "live",
+        "Grok 4.7": "live"
+      },
+      "cell_notes": {
+        "Opus 5.6": "Live Epoch AI (claude-opus-5-6_max)",
+        "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
+        "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
+        "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_xhigh)",
+        "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro-together_max)",
+        "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash_max)",
+        "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
+      }
+    },
+    {
+      "benchmark": "AA-Briefcase v1.1",
+      "tags": [
+        "Knowledge work",
+        "Legal",
+        "Agents"
+      ],
+      "source": "Artificial Analysis (partial)",
+      "url": "https://artificialanalysis.ai/evaluations/aa-briefcase",
+      "unit": "Elo",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 1758,
+        "Fable 5.2": 1776,
+        "GPT-6.3 Astra": 1751,
+        "Gemini 4 Neon": 1692
+      },
+      "provenance": {
+        "Opus 5.6": "snapshot",
+        "Fable 5.2": "snapshot",
+        "GPT-6.3 Astra": "snapshot",
+        "Gemini 4 Neon": "snapshot"
+      },
+      "cell_notes": {
+        "Opus 5.6": "Curated system-card snapshot: Artificial Analysis (partial)",
+        "Fable 5.2": "Curated system-card snapshot: Artificial Analysis (partial)",
+        "GPT-6.3 Astra": "Curated system-card snapshot: Artificial Analysis (partial)",
+        "Gemini 4 Neon": "Curated system-card snapshot: Artificial Analysis (partial)"
+      }
+    },
+    {
+      "benchmark": "AutomationBench 1.5",
+      "tags": [
+        "Agents",
+        "Knowledge work"
+      ],
+      "source": "AutomationBench (partial)",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 63.0,
+        "Fable 5.2": 45.0,
+        "GPT-6.3 Astra": 45.0,
+        "Gemini 4 Neon": 71.0
+      },
+      "provenance": {
+        "Opus 5.6": "snapshot",
+        "Fable 5.2": "snapshot",
+        "GPT-6.3 Astra": "snapshot",
+        "Gemini 4 Neon": "snapshot"
+      },
+      "cell_notes": {
+        "Opus 5.6": "Curated system-card snapshot: AutomationBench (partial)",
+        "Fable 5.2": "Curated system-card snapshot: AutomationBench (partial)",
+        "GPT-6.3 Astra": "Curated system-card snapshot: AutomationBench (partial)",
+        "Gemini 4 Neon": "Curated system-card snapshot: AutomationBench (partial)"
+      }
+    },
+    {
+      "benchmark": "GDP.pdf",
+      "tags": [
+        "Knowledge work"
+      ],
+      "source": "Epoch AI",
+      "url": "https://epoch.ai/benchmarks/gdp-pdf",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Fable 5.2": 51.8,
+        "GPT-6.3 Astra": 55.3,
+        "Gemini 4 Neon": 53.4,
+        "Muse Wonder Full": 54.8,
+        "Kimi K3.1 Pro": 46.6,
+        "Grok 4.7": 48.8
+      },
+      "provenance": {
+        "Fable 5.2": "live",
+        "GPT-6.3 Astra": "live",
+        "Gemini 4 Neon": "live",
+        "Muse Wonder Full": "live",
+        "Kimi K3.1 Pro": "live",
+        "Grok 4.7": "live"
+      },
+      "cell_notes": {
+        "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
+        "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
+        "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_high)",
+        "Muse Wonder Full": "Live Epoch AI (muse-wonder-1.0_max)",
+        "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro_max)",
+        "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
+      }
+    },
+    {
+      "benchmark": "AA Economics Index",
+      "tags": [
+        "Knowledge work"
+      ],
+      "source": "Artificial Analysis API",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "unit": "score",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 69,
+        "Fable 5.2": 69,
+        "GPT-6.3 Astra": 65,
+        "Gemini 4 Neon": 64,
+        "Muse Wonder Full": 57,
+        "Kimi K3.1 Pro": 53,
+        "DeepSeek V4.1 Flash": 45,
+        "Grok 4.7": 49
+      },
+      "provenance": {
+        "Opus 5.6": "snapshot",
+        "Fable 5.2": "snapshot",
+        "GPT-6.3 Astra": "snapshot",
+        "Gemini 4 Neon": "snapshot",
+        "Muse Wonder Full": "snapshot",
+        "Kimi K3.1 Pro": "snapshot",
+        "DeepSeek V4.1 Flash": "snapshot",
+        "Grok 4.7": "snapshot"
+      },
+      "cell_notes": {
+        "Opus 5.6": "Last known AA API (claude-opus-5-6)",
+        "Fable 5.2": "Last known AA API (claude-fable-5-2)",
+        "GPT-6.3 Astra": "Last known AA API (gpt-6-3-astra)",
+        "Gemini 4 Neon": "Last known AA API (gemini-4-neon)",
+        "Muse Wonder Full": "Last known AA API (muse-wonder-full)",
+        "Kimi K3.1 Pro": "Last known AA API (kimi-k3-1-pro)",
+        "DeepSeek V4.1 Flash": "Last known AA API (deepseek-v4-1-flash)",
+        "Grok 4.7": "Last known AA API (grok-4-7)"
+      }
+    },
+    {
       "benchmark": "AA Finance & Accounting",
-      "category": "Business workflows",
+      "tags": [
+        "Knowledge work"
+      ],
       "source": "Artificial Analysis API",
       "url": "https://artificialanalysis.ai/leaderboards/models",
       "unit": "score",
@@ -146,7 +810,9 @@
     },
     {
       "benchmark": "AA Strategy & Ops",
-      "category": "Business workflows",
+      "tags": [
+        "Knowledge work"
+      ],
       "source": "Artificial Analysis API",
       "url": "https://artificialanalysis.ai/leaderboards/models",
       "unit": "score",
@@ -184,7 +850,10 @@
     },
     {
       "benchmark": "AA Legal Index",
-      "category": "Legal work",
+      "tags": [
+        "Legal",
+        "Knowledge work"
+      ],
       "source": "Artificial Analysis API",
       "url": "https://artificialanalysis.ai/leaderboards/models",
       "unit": "score",
@@ -221,8 +890,39 @@
       }
     },
     {
+      "benchmark": "Harvey LAB 2.0",
+      "tags": [
+        "Legal",
+        "Agents"
+      ],
+      "source": "Harvey LAB (partial)",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "unit": "Elo",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 2219,
+        "Fable 5.2": 2132,
+        "GPT-6.3 Astra": 1996,
+        "Gemini 4 Neon": 1719
+      },
+      "provenance": {
+        "Opus 5.6": "snapshot",
+        "Fable 5.2": "snapshot",
+        "GPT-6.3 Astra": "snapshot",
+        "Gemini 4 Neon": "snapshot"
+      },
+      "cell_notes": {
+        "Opus 5.6": "Curated system-card snapshot: Harvey LAB (partial)",
+        "Fable 5.2": "Curated system-card snapshot: Harvey LAB (partial)",
+        "GPT-6.3 Astra": "Curated system-card snapshot: Harvey LAB (partial)",
+        "Gemini 4 Neon": "Curated system-card snapshot: Harvey LAB (partial)"
+      }
+    },
+    {
       "benchmark": "AA Healthcare Index",
-      "category": "Healthcare",
+      "tags": [
+        "Healthcare"
+      ],
       "source": "Artificial Analysis API",
       "url": "https://artificialanalysis.ai/leaderboards/models",
       "unit": "score",
@@ -259,112 +959,12 @@
       }
     },
     {
-      "benchmark": "AA Engineering Index",
-      "category": "Agentic coding",
-      "source": "Artificial Analysis API",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "unit": "score",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 69,
-        "Fable 5.2": 68,
-        "GPT-6.3 Astra": 65,
-        "Gemini 4 Neon": 63,
-        "Muse Wonder Full": 51,
-        "Kimi K3.1 Pro": 47,
-        "DeepSeek V4.1 Flash": 41,
-        "Grok 4.7": 39
-      },
-      "provenance": {
-        "Opus 5.6": "snapshot",
-        "Fable 5.2": "snapshot",
-        "GPT-6.3 Astra": "snapshot",
-        "Gemini 4 Neon": "snapshot",
-        "Muse Wonder Full": "snapshot",
-        "Kimi K3.1 Pro": "snapshot",
-        "DeepSeek V4.1 Flash": "snapshot",
-        "Grok 4.7": "snapshot"
-      },
-      "cell_notes": {
-        "Opus 5.6": "Last known AA API (claude-opus-5-6)",
-        "Fable 5.2": "Last known AA API (claude-fable-5-2)",
-        "GPT-6.3 Astra": "Last known AA API (gpt-6-3-astra)",
-        "Gemini 4 Neon": "Last known AA API (gemini-4-neon)",
-        "Muse Wonder Full": "Last known AA API (muse-wonder-full)",
-        "Kimi K3.1 Pro": "Last known AA API (kimi-k3-1-pro)",
-        "DeepSeek V4.1 Flash": "Last known AA API (deepseek-v4-1-flash)",
-        "Grok 4.7": "Last known AA API (grok-4-7)"
-      }
-    },
-    {
-      "benchmark": "AA Economics Index",
-      "category": "Knowledge work",
-      "source": "Artificial Analysis API",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "unit": "score",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 69,
-        "Fable 5.2": 69,
-        "GPT-6.3 Astra": 65,
-        "Gemini 4 Neon": 64,
-        "Muse Wonder Full": 57,
-        "Kimi K3.1 Pro": 53,
-        "DeepSeek V4.1 Flash": 45,
-        "Grok 4.7": 49
-      },
-      "provenance": {
-        "Opus 5.6": "snapshot",
-        "Fable 5.2": "snapshot",
-        "GPT-6.3 Astra": "snapshot",
-        "Gemini 4 Neon": "snapshot",
-        "Muse Wonder Full": "snapshot",
-        "Kimi K3.1 Pro": "snapshot",
-        "DeepSeek V4.1 Flash": "snapshot",
-        "Grok 4.7": "snapshot"
-      },
-      "cell_notes": {
-        "Opus 5.6": "Last known AA API (claude-opus-5-6)",
-        "Fable 5.2": "Last known AA API (claude-fable-5-2)",
-        "GPT-6.3 Astra": "Last known AA API (gpt-6-3-astra)",
-        "Gemini 4 Neon": "Last known AA API (gemini-4-neon)",
-        "Muse Wonder Full": "Last known AA API (muse-wonder-full)",
-        "Kimi K3.1 Pro": "Last known AA API (kimi-k3-1-pro)",
-        "DeepSeek V4.1 Flash": "Last known AA API (deepseek-v4-1-flash)",
-        "Grok 4.7": "Last known AA API (grok-4-7)"
-      }
-    },
-    {
-      "benchmark": "AA-Briefcase v1.1",
-      "category": "Legal / knowledge work",
-      "source": "Artificial Analysis (partial)",
-      "url": "https://artificialanalysis.ai/",
-      "unit": "Elo",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 1758,
-        "Fable 5.2": 1776,
-        "GPT-6.3 Astra": 1751,
-        "Gemini 4 Neon": 1692
-      },
-      "provenance": {
-        "Opus 5.6": "snapshot",
-        "Fable 5.2": "snapshot",
-        "GPT-6.3 Astra": "snapshot",
-        "Gemini 4 Neon": "snapshot"
-      },
-      "cell_notes": {
-        "Opus 5.6": "Curated system-card snapshot: Artificial Analysis (partial)",
-        "Fable 5.2": "Curated system-card snapshot: Artificial Analysis (partial)",
-        "GPT-6.3 Astra": "Curated system-card snapshot: Artificial Analysis (partial)",
-        "Gemini 4 Neon": "Curated system-card snapshot: Artificial Analysis (partial)"
-      }
-    },
-    {
       "benchmark": "HealthBench Professional",
-      "category": "Healthcare",
+      "tags": [
+        "Healthcare"
+      ],
       "source": "Artificial Analysis (partial)",
-      "url": "https://artificialanalysis.ai/",
+      "url": "https://artificialanalysis.ai/evaluations/healthbench",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
@@ -384,46 +984,54 @@
       }
     },
     {
-      "benchmark": "GDPval-AA v2.1",
-      "category": "Knowledge work",
-      "source": "Artificial Analysis (partial)",
-      "url": "https://artificialanalysis.ai/",
-      "unit": "Elo",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 1766,
-        "Fable 5.2": 1833
-      },
-      "provenance": {
-        "Opus 5.6": "snapshot",
-        "Fable 5.2": "snapshot"
-      },
-      "cell_notes": {
-        "Opus 5.6": "Curated system-card snapshot: Artificial Analysis (partial)",
-        "Fable 5.2": "Curated system-card snapshot: Artificial Analysis (partial)"
-      }
-    },
-    {
-      "benchmark": "Chess Puzzles",
-      "category": "Reasoning",
-      "source": "Epoch AI",
-      "url": "https://epoch.ai/benchmarks",
+      "benchmark": "Terminal-Bench-Science 0.1",
+      "tags": [
+        "Science",
+        "Agents"
+      ],
+      "source": "Terminal-Bench",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
-        "Opus 5.6": 80.0,
-        "Fable 5.2": 79.0,
-        "GPT-6.3 Astra": 85.0,
-        "Gemini 4 Neon": 83.0,
-        "Muse Wonder Full": 52.0,
-        "Kimi K3.1 Pro": 45.0,
-        "DeepSeek V4.1 Flash": 48.0,
-        "Grok 4.7": 41.0
+        "Opus 5.6": 79.3,
+        "Fable 5.2": 74.6,
+        "GPT-6.3 Astra": 78.9,
+        "Gemini 4 Neon": 70.5
       },
       "provenance": {
-        "Opus 5.6": "live",
+        "Opus 5.6": "snapshot",
+        "Fable 5.2": "snapshot",
+        "GPT-6.3 Astra": "snapshot",
+        "Gemini 4 Neon": "snapshot"
+      },
+      "cell_notes": {
+        "Opus 5.6": "Curated system-card snapshot: Terminal-Bench",
+        "Fable 5.2": "Curated system-card snapshot: Terminal-Bench",
+        "GPT-6.3 Astra": "Curated system-card snapshot: Terminal-Bench",
+        "Gemini 4 Neon": "Curated system-card snapshot: Terminal-Bench"
+      }
+    },
+    {
+      "benchmark": "MirrorCode",
+      "tags": [
+        "Coding",
+        "Agents"
+      ],
+      "source": "Epoch AI",
+      "url": "https://epoch.ai/benchmarks/mirrorcode",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Fable 5.2": 98.9,
+        "Gemini 4 Neon": 61.1,
+        "Muse Wonder Full": 45.6,
+        "Kimi K3.1 Pro": 43.3,
+        "DeepSeek V4.1 Flash": 64.4,
+        "Grok 4.7": 54.4
+      },
+      "provenance": {
         "Fable 5.2": "live",
-        "GPT-6.3 Astra": "live",
         "Gemini 4 Neon": "live",
         "Muse Wonder Full": "live",
         "Kimi K3.1 Pro": "live",
@@ -431,9 +1039,7 @@
         "Grok 4.7": "live"
       },
       "cell_notes": {
-        "Opus 5.6": "Live Epoch AI (claude-opus-5-6_max)",
         "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
-        "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
         "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_xhigh)",
         "Muse Wonder Full": "Live Epoch AI (muse-wonder-1.0_max)",
         "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro-together_max)",
@@ -442,122 +1048,89 @@
       }
     },
     {
-      "benchmark": "CritPt v2",
-      "category": "Science & reasoning",
+      "benchmark": "ALE-Bench",
+      "tags": [
+        "Coding",
+        "Reasoning"
+      ],
       "source": "Epoch AI",
-      "url": "https://epoch.ai/benchmarks",
-      "unit": "%",
+      "url": "https://epoch.ai/benchmarks/ale-bench",
+      "unit": "Elo",
       "higher_is_better": true,
       "scores": {
-        "Opus 5.6": 84.9,
-        "Fable 5.2": 86.3,
-        "GPT-6.3 Astra": 84.0,
-        "Gemini 4 Neon": 78.0,
-        "Muse Wonder Full": 71.1,
-        "Kimi K3.1 Pro": 70.6,
-        "DeepSeek V4.1 Flash": 52.3,
-        "Grok 4.7": 62.3
+        "Fable 5.2": 2510,
+        "GPT-6.3 Astra": 3372,
+        "Gemini 4 Neon": 2572,
+        "Kimi K3.1 Pro": 1933,
+        "DeepSeek V4.1 Flash": 1622,
+        "Grok 4.7": 1546
       },
       "provenance": {
-        "Opus 5.6": "live",
         "Fable 5.2": "live",
         "GPT-6.3 Astra": "live",
         "Gemini 4 Neon": "live",
-        "Muse Wonder Full": "live",
         "Kimi K3.1 Pro": "live",
         "DeepSeek V4.1 Flash": "live",
         "Grok 4.7": "live"
       },
       "cell_notes": {
-        "Opus 5.6": "Live Epoch AI (claude-opus-5-6_xhigh)",
-        "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
+        "Fable 5.2": "Live Epoch AI (claude-fable-5-2_high)",
         "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
-        "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_medium)",
-        "Muse Wonder Full": "Live Epoch AI (muse-wonder-1.0_max)",
-        "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro_unknown)",
-        "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash-1017_high)",
-        "Grok 4.7": "Live Epoch AI (grok-4.7_low)"
-      }
-    },
-    {
-      "benchmark": "Furniture Assembly",
-      "category": "Visual reasoning",
-      "source": "Epoch AI",
-      "url": "https://epoch.ai/benchmarks",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 94.2,
-        "Fable 5.2": 90.0,
-        "GPT-6.3 Astra": 89.2,
-        "Gemini 4 Neon": 89.2,
-        "Muse Wonder Full": 54.2,
-        "Kimi K3.1 Pro": 55.8,
-        "DeepSeek V4.1 Flash": 36.7,
-        "Grok 4.7": 20.8
-      },
-      "provenance": {
-        "Opus 5.6": "live",
-        "Fable 5.2": "live",
-        "GPT-6.3 Astra": "live",
-        "Gemini 4 Neon": "live",
-        "Muse Wonder Full": "live",
-        "Kimi K3.1 Pro": "live",
-        "DeepSeek V4.1 Flash": "live",
-        "Grok 4.7": "live"
-      },
-      "cell_notes": {
-        "Opus 5.6": "Live Epoch AI (claude-opus-5-6_max)",
-        "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
-        "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
-        "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_xhigh)",
-        "Muse Wonder Full": "Live Epoch AI (muse-wonder-1.0_max)",
-        "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro-together_max)",
+        "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_high)",
+        "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro_max)",
         "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash-1017_max)",
         "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
       }
     },
     {
-      "benchmark": "Mystery Game Puzzles",
-      "category": "Reasoning",
-      "source": "Epoch AI",
-      "url": "https://epoch.ai/benchmarks",
+      "benchmark": "ArXivMath (No tools)",
+      "tags": [
+        "Math"
+      ],
+      "source": "System Card",
+      "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=218",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
-        "Opus 5.6": 98.0,
-        "Fable 5.2": 90.0,
-        "GPT-6.3 Astra": 97.0,
-        "Gemini 4 Neon": 85.0,
-        "Muse Wonder Full": 51.0,
-        "Kimi K3.1 Pro": 42.0,
-        "DeepSeek V4.1 Flash": 49.0,
-        "Grok 4.7": 29.0
+        "Opus 5.6": 92.9,
+        "Fable 5.2": 81.1
       },
       "provenance": {
-        "Opus 5.6": "live",
-        "Fable 5.2": "live",
-        "GPT-6.3 Astra": "live",
-        "Gemini 4 Neon": "live",
-        "Muse Wonder Full": "live",
-        "Kimi K3.1 Pro": "live",
-        "DeepSeek V4.1 Flash": "live",
-        "Grok 4.7": "live"
+        "Opus 5.6": "snapshot",
+        "Fable 5.2": "snapshot"
       },
       "cell_notes": {
-        "Opus 5.6": "Live Epoch AI (claude-opus-5-6_max)",
-        "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
-        "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
-        "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_xhigh)",
-        "Muse Wonder Full": "Live Epoch AI (muse-wonder-1.0_max)",
-        "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro-together_max)",
-        "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash-1017_max)",
-        "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
+        "Opus 5.6": "Curated system-card snapshot: System Card",
+        "Fable 5.2": "Curated system-card snapshot: System Card"
+      }
+    },
+    {
+      "benchmark": "ArXivMath (With tools)",
+      "tags": [
+        "Math"
+      ],
+      "source": "System Card",
+      "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=218",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 96.4,
+        "Fable 5.2": 84.2
+      },
+      "provenance": {
+        "Opus 5.6": "snapshot",
+        "Fable 5.2": "snapshot"
+      },
+      "cell_notes": {
+        "Opus 5.6": "Curated system-card snapshot: System Card",
+        "Fable 5.2": "Curated system-card snapshot: System Card"
       }
     },
     {
       "benchmark": "OTIS Mock AIME 2024-2025",
-      "category": "Math",
+      "tags": [
+        "Math"
+      ],
       "source": "Epoch AI",
       "url": "https://epoch.ai/benchmarks/otis-mock-aime-2024-2025",
       "unit": "%",
@@ -594,446 +1167,57 @@
       }
     },
     {
-      "benchmark": "APEX-Agents",
-      "category": "Agentic workflows",
-      "source": "Epoch AI",
-      "url": "https://epoch.ai/benchmarks",
+      "benchmark": "STEM Professor Bench",
+      "tags": [
+        "Science",
+        "Reasoning"
+      ],
+      "source": "System Card",
+      "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=218",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
-        "Fable 5.2": 80.1,
-        "GPT-6.3 Astra": 79.9,
-        "Gemini 4 Neon": 82.9,
-        "Muse Wonder Full": 66.1,
-        "Kimi K3.1 Pro": 65.5,
-        "DeepSeek V4.1 Flash": 69.8,
-        "Grok 4.7": 70.0
-      },
-      "provenance": {
-        "Fable 5.2": "live",
-        "GPT-6.3 Astra": "live",
-        "Gemini 4 Neon": "live",
-        "Muse Wonder Full": "live",
-        "Kimi K3.1 Pro": "live",
-        "DeepSeek V4.1 Flash": "live",
-        "Grok 4.7": "live"
-      },
-      "cell_notes": {
-        "Fable 5.2": "Live Epoch AI (claude-fable-5-2_unknown)",
-        "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_unknown)",
-        "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_xhigh)",
-        "Muse Wonder Full": "Live Epoch AI (muse-wonder-1.0_max)",
-        "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro_unknown)",
-        "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash-1017_max)",
-        "Grok 4.7": "Live Epoch AI (grok-4.7_unknown)"
-      }
-    },
-    {
-      "benchmark": "FrontierMath Tier 4 v2",
-      "category": "Math",
-      "source": "Epoch AI",
-      "url": "https://epoch.ai/benchmarks/frontiermath",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Fable 5.2": 100.0,
-        "GPT-6.3 Astra": 100.0,
-        "Gemini 4 Neon": 97.6,
-        "Muse Wonder Full": 70.7,
-        "Kimi K3.1 Pro": 65.9,
-        "DeepSeek V4.1 Flash": 43.9,
-        "Grok 4.7": 17.1
-      },
-      "provenance": {
-        "Fable 5.2": "live",
-        "GPT-6.3 Astra": "live",
-        "Gemini 4 Neon": "live",
-        "Muse Wonder Full": "live",
-        "Kimi K3.1 Pro": "live",
-        "DeepSeek V4.1 Flash": "live",
-        "Grok 4.7": "live"
-      },
-      "cell_notes": {
-        "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
-        "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
-        "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_xhigh)",
-        "Muse Wonder Full": "Live Epoch AI (muse-wonder-1.0_max)",
-        "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro-together_max)",
-        "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash-1017_max)",
-        "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
-      }
-    },
-    {
-      "benchmark": "FrontierMath Tiers 1-3 v2",
-      "category": "Math",
-      "source": "Epoch AI",
-      "url": "https://epoch.ai/benchmarks/frontiermath",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Fable 5.2": 95.1,
-        "GPT-6.3 Astra": 94.4,
-        "Gemini 4 Neon": 91.2,
-        "Muse Wonder Full": 82.1,
-        "Kimi K3.1 Pro": 78.2,
-        "DeepSeek V4.1 Flash": 71.2,
-        "Grok 4.7": 53.0
-      },
-      "provenance": {
-        "Fable 5.2": "live",
-        "GPT-6.3 Astra": "live",
-        "Gemini 4 Neon": "live",
-        "Muse Wonder Full": "live",
-        "Kimi K3.1 Pro": "live",
-        "DeepSeek V4.1 Flash": "live",
-        "Grok 4.7": "live"
-      },
-      "cell_notes": {
-        "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
-        "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
-        "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_xhigh)",
-        "Muse Wonder Full": "Live Epoch AI (muse-wonder-1.0_max)",
-        "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro-together_max)",
-        "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash-1017_max)",
-        "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
-      }
-    },
-    {
-      "benchmark": "SimpleQA Verified",
-      "category": "Knowledge & factuality",
-      "source": "Epoch AI",
-      "url": "https://epoch.ai/benchmarks/simpleqa-verified",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 89.1,
-        "Fable 5.2": 94.0,
-        "GPT-6.3 Astra": 76.4,
-        "Gemini 4 Neon": 75.2,
-        "Kimi K3.1 Pro": 62.2,
-        "DeepSeek V4.1 Flash": 42.9,
-        "Grok 4.7": 56.0
-      },
-      "provenance": {
-        "Opus 5.6": "live",
-        "Fable 5.2": "live",
-        "GPT-6.3 Astra": "live",
-        "Gemini 4 Neon": "live",
-        "Kimi K3.1 Pro": "live",
-        "DeepSeek V4.1 Flash": "live",
-        "Grok 4.7": "live"
-      },
-      "cell_notes": {
-        "Opus 5.6": "Live Epoch AI (claude-opus-5-6_max)",
-        "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
-        "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
-        "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_xhigh)",
-        "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro-together_max)",
-        "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash_max)",
-        "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
-      }
-    },
-    {
-      "benchmark": "ALE-Bench",
-      "category": "Agentic coding",
-      "source": "Epoch AI",
-      "url": "https://epoch.ai/benchmarks",
-      "unit": "Elo",
-      "higher_is_better": true,
-      "scores": {
-        "Fable 5.2": 2510,
-        "GPT-6.3 Astra": 3372,
-        "Gemini 4 Neon": 2572,
-        "Kimi K3.1 Pro": 1933,
-        "DeepSeek V4.1 Flash": 1622,
-        "Grok 4.7": 1546
-      },
-      "provenance": {
-        "Fable 5.2": "live",
-        "GPT-6.3 Astra": "live",
-        "Gemini 4 Neon": "live",
-        "Kimi K3.1 Pro": "live",
-        "DeepSeek V4.1 Flash": "live",
-        "Grok 4.7": "live"
-      },
-      "cell_notes": {
-        "Fable 5.2": "Live Epoch AI (claude-fable-5-2_high)",
-        "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
-        "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_high)",
-        "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro_max)",
-        "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash-1017_max)",
-        "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
-      }
-    },
-    {
-      "benchmark": "ARC-AGI-2",
-      "category": "Reasoning",
-      "source": "Epoch AI",
-      "url": "https://epoch.ai/benchmarks",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 95.4,
-        "Fable 5.2": 93.8,
-        "GPT-6.3 Astra": 95.8,
-        "Gemini 4 Neon": 93.8,
-        "DeepSeek V4.1 Flash": 78.1,
-        "Grok 4.7": 61.4
-      },
-      "provenance": {
-        "Opus 5.6": "live",
-        "Fable 5.2": "live",
-        "GPT-6.3 Astra": "live",
-        "Gemini 4 Neon": "live",
-        "DeepSeek V4.1 Flash": "live",
-        "Grok 4.7": "live"
-      },
-      "cell_notes": {
-        "Opus 5.6": "Live Epoch AI (claude-opus-5-6_max)",
-        "Fable 5.2": "Live Epoch AI (claude-fable-5-2_xhigh)",
-        "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
-        "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_medium)",
-        "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash-1017_max)",
-        "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
-      }
-    },
-    {
-      "benchmark": "CursorBench 4.1",
-      "category": "Agentic coding",
-      "source": "Epoch AI + Cursor / System Card",
-      "url": "https://llmleaderboard.com/benchmarks/cursorbench",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 63.9,
-        "Fable 5.2": 61.3,
-        "GPT-6.3 Astra": 67.7,
-        "Gemini 4 Neon": 65.4,
-        "DeepSeek V4.1 Flash": 47.7,
-        "Grok 4.7": 48.6
-      },
-      "provenance": {
-        "Opus 5.6": "live",
-        "Fable 5.2": "live",
-        "GPT-6.3 Astra": "live",
-        "Gemini 4 Neon": "live",
-        "DeepSeek V4.1 Flash": "snapshot",
-        "Grok 4.7": "live"
-      },
-      "cell_notes": {
-        "Opus 5.6": "Live Epoch AI (claude-opus-5-6_max)",
-        "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
-        "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
-        "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_xhigh)",
-        "DeepSeek V4.1 Flash": "Curated system-card snapshot: Cursor / System Card",
-        "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
-      }
-    },
-    {
-      "benchmark": "GDP.pdf",
-      "category": "Knowledge work",
-      "source": "Epoch AI",
-      "url": "https://epoch.ai/benchmarks",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Fable 5.2": 51.8,
-        "GPT-6.3 Astra": 55.3,
-        "Gemini 4 Neon": 53.4,
-        "Muse Wonder Full": 54.8,
-        "Kimi K3.1 Pro": 46.6,
-        "Grok 4.7": 48.8
-      },
-      "provenance": {
-        "Fable 5.2": "live",
-        "GPT-6.3 Astra": "live",
-        "Gemini 4 Neon": "live",
-        "Muse Wonder Full": "live",
-        "Kimi K3.1 Pro": "live",
-        "Grok 4.7": "live"
-      },
-      "cell_notes": {
-        "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
-        "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
-        "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_high)",
-        "Muse Wonder Full": "Live Epoch AI (muse-wonder-1.0_max)",
-        "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro_max)",
-        "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
-      }
-    },
-    {
-      "benchmark": "GPQA Diamond",
-      "category": "Science & reasoning",
-      "source": "Epoch AI",
-      "url": "https://epoch.ai/benchmarks/gpqa-diamond",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Fable 5.2": 93.9,
-        "GPT-6.3 Astra": 96.5,
-        "Gemini 4 Neon": 96.3,
-        "Kimi K3.1 Pro": 94.2,
-        "DeepSeek V4.1 Flash": 93.2,
-        "Grok 4.7": 92.7
-      },
-      "provenance": {
-        "Fable 5.2": "live",
-        "GPT-6.3 Astra": "live",
-        "Gemini 4 Neon": "live",
-        "Kimi K3.1 Pro": "live",
-        "DeepSeek V4.1 Flash": "live",
-        "Grok 4.7": "live"
-      },
-      "cell_notes": {
-        "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
-        "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
-        "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_xhigh)",
-        "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro-together_max)",
-        "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash-1017_max)",
-        "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
-      }
-    },
-    {
-      "benchmark": "MirrorCode",
-      "category": "Agentic coding",
-      "source": "Epoch AI",
-      "url": "https://epoch.ai/benchmarks",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Fable 5.2": 98.9,
-        "Gemini 4 Neon": 61.1,
-        "Muse Wonder Full": 45.6,
-        "Kimi K3.1 Pro": 43.3,
-        "DeepSeek V4.1 Flash": 64.4,
-        "Grok 4.7": 54.4
-      },
-      "provenance": {
-        "Fable 5.2": "live",
-        "Gemini 4 Neon": "live",
-        "Muse Wonder Full": "live",
-        "Kimi K3.1 Pro": "live",
-        "DeepSeek V4.1 Flash": "live",
-        "Grok 4.7": "live"
-      },
-      "cell_notes": {
-        "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
-        "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_xhigh)",
-        "Muse Wonder Full": "Live Epoch AI (muse-wonder-1.0_max)",
-        "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro-together_max)",
-        "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash_max)",
-        "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
-      }
-    },
-    {
-      "benchmark": "FrontierSWE",
-      "category": "Agentic coding",
-      "source": "Epoch AI",
-      "url": "https://epoch.ai/benchmarks",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Fable 5.2": 69.9,
-        "Gemini 4 Neon": 62.4,
-        "Muse Wonder Full": 40.2,
-        "Grok 4.7": 29.5
-      },
-      "provenance": {
-        "Fable 5.2": "live",
-        "Gemini 4 Neon": "live",
-        "Muse Wonder Full": "live",
-        "Grok 4.7": "live"
-      },
-      "cell_notes": {
-        "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
-        "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_unknown)",
-        "Muse Wonder Full": "Live Epoch AI (muse-wonder-1.0_max)",
-        "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
-      }
-    },
-    {
-      "benchmark": "AutomationBench 1.5",
-      "category": "Business workflows",
-      "source": "AutomationBench (partial)",
-      "url": "https://artificialanalysis.ai/",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 63.0,
-        "Fable 5.2": 45.0,
-        "GPT-6.3 Astra": 45.0,
-        "Gemini 4 Neon": 71.0
+        "Opus 5.6": 76.6,
+        "Fable 5.2": 44.4
       },
       "provenance": {
         "Opus 5.6": "snapshot",
-        "Fable 5.2": "snapshot",
-        "GPT-6.3 Astra": "snapshot",
-        "Gemini 4 Neon": "snapshot"
+        "Fable 5.2": "snapshot"
       },
       "cell_notes": {
-        "Opus 5.6": "Curated system-card snapshot: AutomationBench (partial)",
-        "Fable 5.2": "Curated system-card snapshot: AutomationBench (partial)",
-        "GPT-6.3 Astra": "Curated system-card snapshot: AutomationBench (partial)",
-        "Gemini 4 Neon": "Curated system-card snapshot: AutomationBench (partial)"
+        "Opus 5.6": "Curated system-card snapshot: System Card",
+        "Fable 5.2": "Curated system-card snapshot: System Card"
       }
     },
     {
-      "benchmark": "Harvey LAB 2.0",
-      "category": "Legal work",
-      "source": "Harvey LAB (partial)",
-      "url": "https://www.harvey.ai/",
-      "unit": "Elo",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 2219,
-        "Fable 5.2": 2132,
-        "GPT-6.3 Astra": 1996,
-        "Gemini 4 Neon": 1719
-      },
-      "provenance": {
-        "Opus 5.6": "snapshot",
-        "Fable 5.2": "snapshot",
-        "GPT-6.3 Astra": "snapshot",
-        "Gemini 4 Neon": "snapshot"
-      },
-      "cell_notes": {
-        "Opus 5.6": "Curated system-card snapshot: Harvey LAB (partial)",
-        "Fable 5.2": "Curated system-card snapshot: Harvey LAB (partial)",
-        "GPT-6.3 Astra": "Curated system-card snapshot: Harvey LAB (partial)",
-        "Gemini 4 Neon": "Curated system-card snapshot: Harvey LAB (partial)"
-      }
-    },
-    {
-      "benchmark": "OSWorld 2.1 (offline, partial)",
-      "category": "Computer use",
-      "source": "OSWorld (partial)",
-      "url": "https://os-world.github.io/",
+      "benchmark": "BenchCAD 2.1 (with tools)",
+      "tags": [
+        "Vision & robotics"
+      ],
+      "source": "System Card (partial)",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
-        "Opus 5.6": 89.9,
-        "Fable 5.2": 89.6,
-        "GPT-6.3 Astra": 87.4,
-        "Gemini 4 Neon": 87.8
+        "Opus 5.6": 91.4,
+        "Fable 5.2": 83.5
       },
       "provenance": {
         "Opus 5.6": "snapshot",
-        "Fable 5.2": "snapshot",
-        "GPT-6.3 Astra": "snapshot",
-        "Gemini 4 Neon": "snapshot"
+        "Fable 5.2": "snapshot"
       },
       "cell_notes": {
-        "Opus 5.6": "Curated system-card snapshot: OSWorld (partial)",
-        "Fable 5.2": "Curated system-card snapshot: OSWorld (partial)",
-        "GPT-6.3 Astra": "Curated system-card snapshot: OSWorld (partial)",
-        "Gemini 4 Neon": "Curated system-card snapshot: OSWorld (partial)"
+        "Opus 5.6": "Curated system-card snapshot: System Card (partial)",
+        "Fable 5.2": "Curated system-card snapshot: System Card (partial)"
       }
     },
     {
       "benchmark": "RoboDojo Sim",
-      "category": "Robotics",
+      "tags": [
+        "Vision & robotics"
+      ],
       "source": "RoboDojo (partial)",
-      "url": "https://www.anthropic.com/",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
@@ -1056,207 +1240,124 @@
       }
     },
     {
-      "benchmark": "Terminal-Bench 4.1",
-      "category": "Agentic coding",
-      "source": "Terminal-Bench",
-      "url": "https://www.tbench.ai/",
+      "benchmark": "Chess Puzzles",
+      "tags": [
+        "Reasoning"
+      ],
+      "source": "Epoch AI",
+      "url": "https://epoch.ai/benchmarks/chess-puzzles",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
-        "Opus 5.6": 73.0,
-        "Fable 5.2": 68.0,
-        "GPT-6.3 Astra": 67.3,
-        "Gemini 4 Neon": 65.2
+        "Opus 5.6": 80.0,
+        "Fable 5.2": 79.0,
+        "GPT-6.3 Astra": 85.0,
+        "Gemini 4 Neon": 83.0,
+        "Muse Wonder Full": 52.0,
+        "Kimi K3.1 Pro": 45.0,
+        "DeepSeek V4.1 Flash": 48.0,
+        "Grok 4.7": 41.0
       },
       "provenance": {
-        "Opus 5.6": "snapshot",
-        "Fable 5.2": "snapshot",
-        "GPT-6.3 Astra": "snapshot",
-        "Gemini 4 Neon": "snapshot"
+        "Opus 5.6": "live",
+        "Fable 5.2": "live",
+        "GPT-6.3 Astra": "live",
+        "Gemini 4 Neon": "live",
+        "Muse Wonder Full": "live",
+        "Kimi K3.1 Pro": "live",
+        "DeepSeek V4.1 Flash": "live",
+        "Grok 4.7": "live"
       },
       "cell_notes": {
-        "Opus 5.6": "Curated system-card snapshot: Terminal-Bench",
-        "Fable 5.2": "Curated system-card snapshot: Terminal-Bench",
-        "GPT-6.3 Astra": "Curated system-card snapshot: Terminal-Bench",
-        "Gemini 4 Neon": "Curated system-card snapshot: Terminal-Bench"
+        "Opus 5.6": "Live Epoch AI (claude-opus-5-6_max)",
+        "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
+        "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
+        "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_xhigh)",
+        "Muse Wonder Full": "Live Epoch AI (muse-wonder-1.0_max)",
+        "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro-together_max)",
+        "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash_max)",
+        "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
       }
     },
     {
-      "benchmark": "Terminal-Bench-Science 0.1",
-      "category": "Agentic scientific research",
-      "source": "Terminal-Bench",
-      "url": "https://www.tbench.ai/",
+      "benchmark": "Mystery Game Puzzles",
+      "tags": [
+        "Reasoning"
+      ],
+      "source": "Epoch AI",
+      "url": "https://epoch.ai/benchmarks/mystery-game-puzzles",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
-        "Opus 5.6": 79.3,
-        "Fable 5.2": 74.6,
-        "GPT-6.3 Astra": 78.9,
-        "Gemini 4 Neon": 70.5
+        "Opus 5.6": 98.0,
+        "Fable 5.2": 90.0,
+        "GPT-6.3 Astra": 97.0,
+        "Gemini 4 Neon": 85.0,
+        "Muse Wonder Full": 51.0,
+        "Kimi K3.1 Pro": 42.0,
+        "DeepSeek V4.1 Flash": 49.0,
+        "Grok 4.7": 29.0
       },
       "provenance": {
-        "Opus 5.6": "snapshot",
-        "Fable 5.2": "snapshot",
-        "GPT-6.3 Astra": "snapshot",
-        "Gemini 4 Neon": "snapshot"
+        "Opus 5.6": "live",
+        "Fable 5.2": "live",
+        "GPT-6.3 Astra": "live",
+        "Gemini 4 Neon": "live",
+        "Muse Wonder Full": "live",
+        "Kimi K3.1 Pro": "live",
+        "DeepSeek V4.1 Flash": "live",
+        "Grok 4.7": "live"
       },
       "cell_notes": {
-        "Opus 5.6": "Curated system-card snapshot: Terminal-Bench",
-        "Fable 5.2": "Curated system-card snapshot: Terminal-Bench",
-        "GPT-6.3 Astra": "Curated system-card snapshot: Terminal-Bench",
-        "Gemini 4 Neon": "Curated system-card snapshot: Terminal-Bench"
+        "Opus 5.6": "Live Epoch AI (claude-opus-5-6_max)",
+        "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
+        "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
+        "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_xhigh)",
+        "Muse Wonder Full": "Live Epoch AI (muse-wonder-1.0_max)",
+        "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro-together_max)",
+        "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash-1017_max)",
+        "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
       }
     },
     {
-      "benchmark": "FrontierCode 2.0",
-      "category": "Agentic coding",
-      "source": "System Card",
-      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "benchmark": "Furniture Assembly",
+      "tags": [
+        "Vision & robotics",
+        "Reasoning"
+      ],
+      "source": "Epoch AI",
+      "url": "https://epoch.ai/benchmarks/furniture-assembly",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
-        "Opus 5.6": 57.6,
-        "Fable 5.2": 50.2,
-        "GPT-6.3 Astra": 44.1,
-        "Gemini 4 Neon": 46.2
+        "Opus 5.6": 94.2,
+        "Fable 5.2": 90.0,
+        "GPT-6.3 Astra": 89.2,
+        "Gemini 4 Neon": 89.2,
+        "Muse Wonder Full": 54.2,
+        "Kimi K3.1 Pro": 55.8,
+        "DeepSeek V4.1 Flash": 36.7,
+        "Grok 4.7": 20.8
       },
       "provenance": {
-        "Opus 5.6": "snapshot",
-        "Fable 5.2": "snapshot",
-        "GPT-6.3 Astra": "snapshot",
-        "Gemini 4 Neon": "snapshot"
+        "Opus 5.6": "live",
+        "Fable 5.2": "live",
+        "GPT-6.3 Astra": "live",
+        "Gemini 4 Neon": "live",
+        "Muse Wonder Full": "live",
+        "Kimi K3.1 Pro": "live",
+        "DeepSeek V4.1 Flash": "live",
+        "Grok 4.7": "live"
       },
       "cell_notes": {
-        "Opus 5.6": "Curated system-card snapshot: System Card",
-        "Fable 5.2": "Curated system-card snapshot: System Card",
-        "GPT-6.3 Astra": "Curated system-card snapshot: System Card",
-        "Gemini 4 Neon": "Curated system-card snapshot: System Card"
-      }
-    },
-    {
-      "benchmark": "Humanity's Last Exam Diamond (No tools)",
-      "category": "Reasoning",
-      "source": "HLE / System Card (partial)",
-      "url": "https://agi.safe.ai/",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 78.5,
-        "Fable 5.2": 79.3,
-        "GPT-6.3 Astra": 73.9,
-        "Gemini 4 Neon": 71.3
-      },
-      "provenance": {
-        "Opus 5.6": "snapshot",
-        "Fable 5.2": "snapshot",
-        "GPT-6.3 Astra": "snapshot",
-        "Gemini 4 Neon": "snapshot"
-      },
-      "cell_notes": {
-        "Opus 5.6": "Curated system-card snapshot: HLE / System Card (partial)",
-        "Fable 5.2": "Curated system-card snapshot: HLE / System Card (partial)",
-        "GPT-6.3 Astra": "Curated system-card snapshot: HLE / System Card (partial)",
-        "Gemini 4 Neon": "Curated system-card snapshot: HLE / System Card (partial)"
-      }
-    },
-    {
-      "benchmark": "BenchCAD 2.1 (with tools)",
-      "category": "Visual reasoning",
-      "source": "System Card (partial)",
-      "url": "https://www.anthropic.com/",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 91.4,
-        "Fable 5.2": 83.5
-      },
-      "provenance": {
-        "Opus 5.6": "snapshot",
-        "Fable 5.2": "snapshot"
-      },
-      "cell_notes": {
-        "Opus 5.6": "Curated system-card snapshot: System Card (partial)",
-        "Fable 5.2": "Curated system-card snapshot: System Card (partial)"
-      }
-    },
-    {
-      "benchmark": "Humanity's Last Exam Diamond (With tools)",
-      "category": "Reasoning",
-      "source": "HLE / System Card (partial)",
-      "url": "https://agi.safe.ai/",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 90.2,
-        "Fable 5.2": 88.3
-      },
-      "provenance": {
-        "Opus 5.6": "snapshot",
-        "Fable 5.2": "snapshot"
-      },
-      "cell_notes": {
-        "Opus 5.6": "Curated system-card snapshot: HLE / System Card (partial)",
-        "Fable 5.2": "Curated system-card snapshot: HLE / System Card (partial)"
-      }
-    },
-    {
-      "benchmark": "ArXivMath (No tools)",
-      "category": "Math",
-      "source": "System Card (unverified)",
-      "url": "https://www.anthropic.com/",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 92.9,
-        "Fable 5.2": 81.1
-      },
-      "provenance": {
-        "Opus 5.6": "snapshot",
-        "Fable 5.2": "snapshot"
-      },
-      "cell_notes": {
-        "Opus 5.6": "Curated system-card snapshot: System Card (unverified)",
-        "Fable 5.2": "Curated system-card snapshot: System Card (unverified)"
-      }
-    },
-    {
-      "benchmark": "ArXivMath (With tools)",
-      "category": "Math",
-      "source": "System Card (unverified)",
-      "url": "https://www.anthropic.com/",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 96.4,
-        "Fable 5.2": 84.2
-      },
-      "provenance": {
-        "Opus 5.6": "snapshot",
-        "Fable 5.2": "snapshot"
-      },
-      "cell_notes": {
-        "Opus 5.6": "Curated system-card snapshot: System Card (unverified)",
-        "Fable 5.2": "Curated system-card snapshot: System Card (unverified)"
-      }
-    },
-    {
-      "benchmark": "STEM Professor Bench",
-      "category": "Science & reasoning",
-      "source": "System Card (unverified)",
-      "url": "https://www.anthropic.com/",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 76.6,
-        "Fable 5.2": 44.4
-      },
-      "provenance": {
-        "Opus 5.6": "snapshot",
-        "Fable 5.2": "snapshot"
-      },
-      "cell_notes": {
-        "Opus 5.6": "Curated system-card snapshot: System Card (unverified)",
-        "Fable 5.2": "Curated system-card snapshot: System Card (unverified)"
+        "Opus 5.6": "Live Epoch AI (claude-opus-5-6_max)",
+        "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
+        "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
+        "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_xhigh)",
+        "Muse Wonder Full": "Live Epoch AI (muse-wonder-1.0_max)",
+        "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro-together_max)",
+        "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash-1017_max)",
+        "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
       }
     }
   ]

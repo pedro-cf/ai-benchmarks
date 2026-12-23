@@ -2,9 +2,7 @@
   "benchmarks": [
     {
       "benchmark": "CursorBench 4.1",
-      "category": "Agentic coding",
       "source": "Cursor / System Card",
-      "url": "https://llmleaderboard.com/benchmarks/cursorbench",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
@@ -18,9 +16,7 @@
     },
     {
       "benchmark": "FrontierCode 2.0",
-      "category": "Agentic coding",
       "source": "System Card",
-      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
@@ -32,9 +28,7 @@
     },
     {
       "benchmark": "Terminal-Bench 4.1",
-      "category": "Agentic coding",
       "source": "Terminal-Bench",
-      "url": "https://www.tbench.ai/",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
@@ -46,9 +40,7 @@
     },
     {
       "benchmark": "Terminal-Bench-Science 0.1",
-      "category": "Agentic scientific research",
       "source": "Terminal-Bench",
-      "url": "https://www.tbench.ai/",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
@@ -60,9 +52,7 @@
     },
     {
       "benchmark": "ArXivMath (No tools)",
-      "category": "Math",
-      "source": "System Card (unverified)",
-      "url": "https://www.anthropic.com/",
+      "source": "System Card",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
@@ -72,9 +62,7 @@
     },
     {
       "benchmark": "ArXivMath (With tools)",
-      "category": "Math",
-      "source": "System Card (unverified)",
-      "url": "https://www.anthropic.com/",
+      "source": "System Card",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
@@ -84,9 +72,7 @@
     },
     {
       "benchmark": "STEM Professor Bench",
-      "category": "Science & reasoning",
-      "source": "System Card (unverified)",
-      "url": "https://www.anthropic.com/",
+      "source": "System Card",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
@@ -96,9 +82,7 @@
     },
     {
       "benchmark": "Humanity's Last Exam Diamond (No tools)",
-      "category": "Reasoning",
       "source": "HLE / System Card (partial)",
-      "url": "https://agi.safe.ai/",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
@@ -110,9 +94,7 @@
     },
     {
       "benchmark": "Humanity's Last Exam Diamond (With tools)",
-      "category": "Reasoning",
       "source": "HLE / System Card (partial)",
-      "url": "https://agi.safe.ai/",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
@@ -122,9 +104,7 @@
     },
     {
       "benchmark": "BenchCAD 2.1 (with tools)",
-      "category": "Visual reasoning",
       "source": "System Card (partial)",
-      "url": "https://www.anthropic.com/",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
@@ -134,9 +114,7 @@
     },
     {
       "benchmark": "OSWorld 2.1 (offline, partial)",
-      "category": "Computer use",
       "source": "OSWorld (partial)",
-      "url": "https://os-world.github.io/",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
@@ -148,9 +126,7 @@
     },
     {
       "benchmark": "RoboDojo Sim",
-      "category": "Robotics",
       "source": "RoboDojo (partial)",
-      "url": "https://www.anthropic.com/",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
@@ -162,9 +138,7 @@
     },
     {
       "benchmark": "Harvey LAB 2.0",
-      "category": "Legal work",
       "source": "Harvey LAB (partial)",
-      "url": "https://www.harvey.ai/",
       "unit": "Elo",
       "higher_is_better": true,
       "scores": {
@@ -176,9 +150,7 @@
     },
     {
       "benchmark": "GDPval-AA v2.1",
-      "category": "Knowledge work",
       "source": "Artificial Analysis (partial)",
-      "url": "https://artificialanalysis.ai/",
       "unit": "Elo",
       "higher_is_better": true,
       "scores": {
@@ -188,9 +160,7 @@
     },
     {
       "benchmark": "AA-Briefcase v1.1",
-      "category": "Legal / knowledge work",
       "source": "Artificial Analysis (partial)",
-      "url": "https://artificialanalysis.ai/",
       "unit": "Elo",
       "higher_is_better": true,
       "scores": {
@@ -202,9 +172,7 @@
     },
     {
       "benchmark": "AutomationBench 1.5",
-      "category": "Business workflows",
       "source": "AutomationBench (partial)",
-      "url": "https://artificialanalysis.ai/",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
@@ -216,9 +184,7 @@
     },
     {
       "benchmark": "HealthBench Professional",
-      "category": "Healthcare",
       "source": "Artificial Analysis (partial)",
-      "url": "https://artificialanalysis.ai/",
       "unit": "%",
       "higher_is_better": true,
       "scores": {

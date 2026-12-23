@@ -16,6 +16,7 @@
       --win-text: #1d3512;
       --header-bg: #f1efe9;
       --accent: #2c5282;
+      --tag-bg: #eeebe4;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -28,6 +29,7 @@
         --win-text: #c7f0c9;
         --header-bg: #1f242a;
         --accent: #7ab0ff;
+        --tag-bg: #272d35;
       }
     }
     * { box-sizing: border-box; }
@@ -137,6 +139,17 @@
     }
     .bname { font-weight: 700; font-size: 0.88rem; display: block; }
     .sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; display: block; }
+    .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+    .tag {
+      background: var(--tag-bg);
+      color: var(--muted);
+      border: 1px solid transparent;
+      border-radius: 5px;
+      padding: 1px 7px;
+      font-size: 0.72rem;
+      font-weight: 500;
+    }
+    .tag[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
     .bname a { color: inherit; text-decoration: none; }
     .bname a:hover { text-decoration: underline; color: var(--accent); }
     tbody td.winner, thead td.winner {
@@ -172,8 +185,8 @@
     </header>
 
     <div class="toolbar">
-      <input type="search" id="search" aria-label="Filter benchmarks" placeholder="Filter benchmark, category, or source…" />
-      <select id="categoryFilter" aria-label="Category"><option value="">All categories</option></select>
+      <input type="search" id="search" aria-label="Filter benchmarks" placeholder="Filter benchmark, tag, or source…" />
+      <select id="tagFilter" aria-label="Tag"><option value="">All tags</option></select>
       <label class="chk" title="Show only benchmarks with a score for every model"><input type="checkbox" id="completeOnly"> <span id="completeLabel">Complete only</span></label>
       <button id="resetBtn" type="button">Reset</button>
       <button id="exportBtn" type="button">CSV</button>
@@ -202,7 +215,7 @@
       thead: $("thead"),
       tbody: $("tbody"),
       search: $("search"),
-      categoryFilter: $("categoryFilter"),
+      tagFilter: $("tagFilter"),
       completeOnly: $("completeOnly"),
       completeLabel: $("completeLabel"),
       resetBtn: $("resetBtn"),
@@ -219,6 +232,10 @@
     function score(row, model) {
       const v = row.scores?.[model];
       return typeof v === "number" && Number.isFinite(v) ? v : null;
+    }
+
+    function tagsOf(row) {
+      return Array.isArray(row.tags) ? row.tags : [];
     }
 
     function fmt(val, unit) {
@@ -238,12 +255,12 @@
 
     function getFiltered() {
       const terms = normalize(els.search.value).split(" ").filter(Boolean);
-      const cat = els.categoryFilter.value;
+      const tag = els.tagFilter.value;
       const onlyFull = els.completeOnly.checked;
       return ROWS.filter(r => {
-        if (cat && r.category !== cat) return false;
+        if (tag && !tagsOf(r).includes(tag)) return false;
         if (onlyFull && !MODELS.every(m => score(r, m) !== null)) return false;
-        const hay = normalize(`${r.benchmark} ${r.category} ${r.source}`);
+        const hay = normalize(`${r.benchmark} ${tagsOf(r).join(" ")} ${r.source}`);
         return terms.every(t => hay.includes(t));
       });
     }
@@ -264,11 +281,14 @@
         if (v === null) return "<td></td>";
         return `<td${v === best ? ' class="winner"' : ""}>${esc(fmt(v, r.unit))}</td>`;
       }).join("");
+      const tags = tagsOf(r).map(t =>
+        `<button type="button" class="tag" data-tag="${esc(t)}" aria-pressed="${t === els.tagFilter.value}">${esc(t)}</button>`
+      ).join("");
       return `
         <tr>
           <td class="bench-cell">
             <span class="bname">${name}</span>
-            <span class="sub">${esc(r.category)} · ${esc(r.source)}</span>
+            <span class="tags">${tags}</span>
           </td>
           ${cells}
         </tr>`;
@@ -299,7 +319,7 @@
 
     function resetFilters() {
       els.search.value = "";
-      els.categoryFilter.value = "";
+      els.tagFilter.value = "";
       els.completeOnly.checked = false;
       render();
     }
@@ -310,9 +330,9 @@
 
     function exportCsv() {
       const lines = [
-        ["Benchmark", "Category", "Source", "Unit", ...MODELS],
-        ...(OVERALL ? [["Overall", "Average win rate, all benchmarks", "", "%", ...MODELS.map(m => score(OVERALL, m))]] : []),
-        ...getFiltered().map(r => [r.benchmark, r.category, r.source, r.unit, ...MODELS.map(m => score(r, m))]),
+        ["Benchmark", "Tags", "Source", "Link", "Unit", ...MODELS],
+        ...(OVERALL ? [["Overall", "Average win rate, all benchmarks", "", "", "%", ...MODELS.map(m => score(OVERALL, m))]] : []),
+        ...getFiltered().map(r => [r.benchmark, tagsOf(r).join("; "), r.source, r.url, r.unit, ...MODELS.map(m => score(r, m))]),
       ].map(cols => cols.map(csvCell).join(","));
       const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
@@ -337,9 +357,9 @@
         els.thead.innerHTML = renderHead();
 
         const counts = new Map();
-        ROWS.forEach(r => counts.set(r.category, (counts.get(r.category) || 0) + 1));
-        els.categoryFilter.innerHTML = `<option value="">All categories</option>` + [...counts.keys()].sort()
-          .map(c => `<option value="${esc(c)}">${esc(c)} (${counts.get(c)})</option>`).join("");
+        ROWS.forEach(r => tagsOf(r).forEach(t => counts.set(t, (counts.get(t) || 0) + 1)));
+        els.tagFilter.innerHTML = `<option value="">All tags</option>` + [...counts.keys()].sort()
+          .map(t => `<option value="${esc(t)}">${esc(t)} (${counts.get(t)})</option>`).join("");
 
         render();
       } catch (err) {
@@ -348,7 +368,13 @@
     }
 
     els.search.addEventListener("input", render);
-    els.categoryFilter.addEventListener("change", render);
+    els.tagFilter.addEventListener("change", render);
+    els.tbody.addEventListener("click", e => {
+      const tag = e.target.closest(".tag")?.dataset.tag;
+      if (!tag) return;
+      els.tagFilter.value = els.tagFilter.value === tag ? "" : tag;
+      render();
+    });
     els.completeOnly.addEventListener("change", render);
     els.resetBtn.addEventListener("click", resetFilters);
     els.exportBtn.addEventListener("click", exportCsv);

@@ -12,11 +12,15 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
+from version_check import find_newer
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 MODELS_PATH = DATA_DIR / "models.json"
 AA_SNAPSHOT_PATH = DATA_DIR / "aa_snapshot.json"
 OVERRIDES_PATH = DATA_DIR / "manual_overrides.json"
+INFO_PATH = DATA_DIR / "benchmark_info.json"
+NEW_VERSIONS_PATH = ROOT / "new_versions.json"  # Read by version_check.py; not committed.
 OUT_PATH = DATA_DIR / "benchmarks.json"
 
 TIMEOUT = 25
@@ -33,44 +37,38 @@ AA_ENDPOINTS = [
 # Higher rank wins when merging per-cell values.
 PROVENANCE_RANK = {"snapshot": 0, "live": 1}
 
-# Row order in the dashboard, matched against the start of a row's `source`. Broad independent
-# evaluators come first, then a benchmark's own leaderboard (anything unlisted), then vendor-reported scores.
-SOURCE_PRIORITY = {"Artificial Analysis": 0, "Epoch AI": 1, "HLE / System Card": 3, "System Card": 3}
-DEFAULT_SOURCE_PRIORITY = 2
-UNVERIFIED_PRIORITY = 4
-
 # All known Artificial Analysis v2 index fields (free tier exposes a subset; full tier exposes all).
 AA_INDICES = [
-    ("artificial_analysis_intelligence_index", "AA Intelligence Index", "General intelligence"),
-    ("artificial_analysis_coding_index", "AA Coding Index", "Agentic coding"),
-    ("artificial_analysis_agentic_index", "AA Agentic Index", "Agentic coding"),
-    ("artificial_analysis_finance_and_accounting_index", "AA Finance & Accounting", "Business workflows"),
-    ("artificial_analysis_strategy_and_ops_index", "AA Strategy & Ops", "Business workflows"),
-    ("artificial_analysis_legal_index", "AA Legal Index", "Legal work"),
-    ("artificial_analysis_healthcare_and_medical_index", "AA Healthcare Index", "Healthcare"),
-    ("artificial_analysis_engineering_index", "AA Engineering Index", "Agentic coding"),
-    ("artificial_analysis_economics_index", "AA Economics Index", "Knowledge work"),
+    ("artificial_analysis_intelligence_index", "AA Intelligence Index"),
+    ("artificial_analysis_coding_index", "AA Coding Index"),
+    ("artificial_analysis_agentic_index", "AA Agentic Index"),
+    ("artificial_analysis_finance_and_accounting_index", "AA Finance & Accounting"),
+    ("artificial_analysis_strategy_and_ops_index", "AA Strategy & Ops"),
+    ("artificial_analysis_legal_index", "AA Legal Index"),
+    ("artificial_analysis_healthcare_and_medical_index", "AA Healthcare Index"),
+    ("artificial_analysis_engineering_index", "AA Engineering Index"),
+    ("artificial_analysis_economics_index", "AA Economics Index"),
 ]
 
 # Curated high-signal Epoch AI CSVs inside benchmark_data.zip.
-# Tuple: (csv_filename, benchmark_label, category, score_col, scale, unit, decimals, source_url)
+# Tuple: (csv_filename, benchmark_label, score_col, scale, unit, decimals)
 EPOCH_BENCHMARKS = [
-    ("cursorbench_external.csv", "CursorBench 4.1", "Agentic coding", "Score", 100.0, "%", 1, "https://epoch.ai/benchmarks"),
-    ("otis_mock_aime_2024_2025.csv", "OTIS Mock AIME 2024-2025", "Math", "Best score (across scorers)", 100.0, "%", 1, "https://epoch.ai/benchmarks/otis-mock-aime-2024-2025"),
-    ("frontiermath_tiers_1_3_v2.csv", "FrontierMath Tiers 1-3 v2", "Math", "Best score (across scorers)", 100.0, "%", 1, "https://epoch.ai/benchmarks/frontiermath"),
-    ("frontiermath_tier_4_v2.csv", "FrontierMath Tier 4 v2", "Math", "Best score (across scorers)", 100.0, "%", 1, "https://epoch.ai/benchmarks/frontiermath"),
-    ("simpleqa_verified.csv", "SimpleQA Verified", "Knowledge & factuality", "Best score (across scorers)", 100.0, "%", 1, "https://epoch.ai/benchmarks/simpleqa-verified"),
-    ("gpqa_diamond.csv", "GPQA Diamond", "Science & reasoning", "Best score (across scorers)", 100.0, "%", 1, "https://epoch.ai/benchmarks/gpqa-diamond"),
-    ("apex_agents_external.csv", "APEX-Agents", "Agentic workflows", "Pass@1 score", 100.0, "%", 1, "https://epoch.ai/benchmarks"),
-    ("critpt_v2_external.csv", "CritPt v2", "Science & reasoning", "Accuracy", 100.0, "%", 1, "https://epoch.ai/benchmarks"),
-    ("arc_agi_2_external.csv", "ARC-AGI-2", "Reasoning", "Score", 100.0, "%", 1, "https://epoch.ai/benchmarks"),
-    ("gdp_pdf_external.csv", "GDP.pdf", "Knowledge work", "GDP.pdf score", 100.0, "%", 1, "https://epoch.ai/benchmarks"),
-    ("ale_bench_external.csv", "ALE-Bench", "Agentic coding", "Performance", 1.0, "Elo", 0, "https://epoch.ai/benchmarks"),
-    ("frontierswe_external.csv", "FrontierSWE", "Agentic coding", "Score", 100.0, "%", 1, "https://epoch.ai/benchmarks"),
-    ("mirrorcode.csv", "MirrorCode", "Agentic coding", "Best score (across scorers)", 100.0, "%", 1, "https://epoch.ai/benchmarks"),
-    ("chess_puzzles.csv", "Chess Puzzles", "Reasoning", "Best score (across scorers)", 100.0, "%", 1, "https://epoch.ai/benchmarks"),
-    ("mystery_game_puzzles.csv", "Mystery Game Puzzles", "Reasoning", "Best score (across scorers)", 100.0, "%", 1, "https://epoch.ai/benchmarks"),
-    ("furniture_assembly.csv", "Furniture Assembly", "Visual reasoning", "Best score (across scorers)", 100.0, "%", 1, "https://epoch.ai/benchmarks"),
+    ("cursorbench_external.csv", "CursorBench 4.1", "Score", 100.0, "%", 1),
+    ("otis_mock_aime_2024_2025.csv", "OTIS Mock AIME 2024-2025", "Best score (across scorers)", 100.0, "%", 1),
+    ("frontiermath_tiers_1_3_v2.csv", "FrontierMath Tiers 1-3 v2", "Best score (across scorers)", 100.0, "%", 1),
+    ("frontiermath_tier_4_v2.csv", "FrontierMath Tier 4 v2", "Best score (across scorers)", 100.0, "%", 1),
+    ("simpleqa_verified.csv", "SimpleQA Verified", "Best score (across scorers)", 100.0, "%", 1),
+    ("gpqa_diamond.csv", "GPQA Diamond", "Best score (across scorers)", 100.0, "%", 1),
+    ("apex_agents_external.csv", "APEX-Agents", "Pass@1 score", 100.0, "%", 1),
+    ("critpt_v2_external.csv", "CritPt v2", "Accuracy", 100.0, "%", 1),
+    ("arc_agi_2_external.csv", "ARC-AGI-2", "Score", 100.0, "%", 1),
+    ("gdp_pdf_external.csv", "GDP.pdf", "GDP.pdf score", 100.0, "%", 1),
+    ("ale_bench_external.csv", "ALE-Bench", "Performance", 1.0, "Elo", 0),
+    ("frontierswe_external.csv", "FrontierSWE", "Score", 100.0, "%", 1),
+    ("mirrorcode.csv", "MirrorCode", "Best score (across scorers)", 100.0, "%", 1),
+    ("chess_puzzles.csv", "Chess Puzzles", "Best score (across scorers)", 100.0, "%", 1),
+    ("mystery_game_puzzles.csv", "Mystery Game Puzzles", "Best score (across scorers)", 100.0, "%", 1),
+    ("furniture_assembly.csv", "Furniture Assembly", "Best score (across scorers)", 100.0, "%", 1),
 ]
 
 _SUFFIX_RE = re.compile(
@@ -166,9 +164,7 @@ def ensure_row(matrix, bench):
     if key not in matrix:
         matrix[key] = {
             "benchmark": bench["benchmark"],
-            "category": bench.get("category", "General"),
             "source": bench.get("source", "Curated"),
-            "url": bench.get("url", ""),
             "unit": bench.get("unit", "%"),
             "higher_is_better": bench.get("higher_is_better", True),
             "scores": {},
@@ -264,7 +260,7 @@ def _tier_rank(model, slug, tier_priority):
     return (1, 999)
 
 
-def fetch_artificial_analysis(session, featured, aliases, tier_priority, matrix):
+def fetch_artificial_analysis(session, featured, aliases, tier_priority, matrix, seen):
     api_key = (os.getenv("AA_API_KEY") or os.getenv("ARTIFICIAL_ANALYSIS_API_KEY") or "").strip()
     if not api_key:
         raise RuntimeError("AA_API_KEY not set")
@@ -312,6 +308,7 @@ def fetch_artificial_analysis(session, featured, aliases, tier_priority, matrix)
         slug = (m.get("slug") or "").strip()
         name = (m.get("name") or "").strip()
         model = normalize_model(slug, featured, aliases) or normalize_model(name, featured, aliases)
+        seen.append({"name": slug or name, "date": m.get("release_date") or "", "scored_on": "Artificial Analysis"})
         if not model:
             continue
         rank = _tier_rank(model, slug, tier_priority)
@@ -323,12 +320,10 @@ def fetch_artificial_analysis(session, featured, aliases, tier_priority, matrix)
         print("[INFO] Matched AA models:", matched_slugs)
 
     count = 0
-    for field, label, cat in AA_INDICES:
+    for field, label in AA_INDICES:
         meta = {
             "benchmark": label,
-            "category": cat,
             "source": "Artificial Analysis API",
-            "url": "https://artificialanalysis.ai/leaderboards/models",
             "unit": "score",
             "higher_is_better": True,
         }
@@ -346,7 +341,7 @@ def fetch_artificial_analysis(session, featured, aliases, tier_priority, matrix)
     return count, f"endpoint={ep_label}, matched={len(matched_slugs)}/{len(featured)}", []
 
 
-def fetch_epoch_ai(session, featured, aliases, matrix):
+def fetch_epoch_ai(session, featured, aliases, matrix, seen):
     r = session.get(EPOCH_ZIP_URL, timeout=45)
     r.raise_for_status()
     z = zipfile.ZipFile(io.BytesIO(r.content))
@@ -360,6 +355,7 @@ def fetch_epoch_ai(session, featured, aliases, matrix):
             mg = (row.get("model_group") or "").strip()
             if not mv:
                 continue
+            seen.append({"name": mv, "date": (row.get("date") or "").strip(), "scored_on": None})
             canon = normalize_model(mg, featured, aliases) or normalize_model(mv, featured, aliases)
             if canon:
                 ver_to_canon[mv] = canon
@@ -372,7 +368,7 @@ def fetch_epoch_ai(session, featured, aliases, matrix):
     total_live = 0
     rows_updated = 0
     unavailable = []
-    for fn, label, cat, score_col, scale, unit, decimals, url in EPOCH_BENCHMARKS:
+    for fn, label, score_col, scale, unit, decimals in EPOCH_BENCHMARKS:
         if fn not in z.namelist():
             print(f"[WARN] Epoch AI: {fn} missing from archive")
             unavailable.append(label)
@@ -388,6 +384,8 @@ def fetch_epoch_ai(session, featured, aliases, matrix):
             mv = (row.get("Model version") or row.get("model_version") or "").strip()
             raw_name = (row.get("Name") or "").strip()
             canon = resolve_epoch_model(mv, raw_name)
+            if row.get(score_col) not in (None, ""):
+                seen.append({"name": mv, "date": "", "scored_on": label})
             if not canon:
                 continue
             raw_val = row.get(score_col)
@@ -410,9 +408,7 @@ def fetch_epoch_ai(session, featured, aliases, matrix):
             continue
         meta = {
             "benchmark": label,
-            "category": cat,
             "source": "Epoch AI",
-            "url": url,
             "unit": unit,
             "higher_is_better": True,
         }
@@ -477,9 +473,7 @@ def fetch_swebench(session, featured, aliases, matrix):
         if scores:
             meta = {
                 "benchmark": f"SWE-bench {board_name}",
-                "category": "Agentic coding",
                 "source": "SWE-bench",
-                "url": "https://www.swebench.com/",
                 "unit": "%",
                 "higher_is_better": True,
             }
@@ -493,13 +487,17 @@ def fetch_swebench(session, featured, aliases, matrix):
     return updated, note, []
 
 
-def source_priority(source):
-    if "unverified" in source.lower():
-        return UNVERIFIED_PRIORITY
-    for prefix, rank in SOURCE_PRIORITY.items():
-        if source.startswith(prefix):
-            return rank
-    return DEFAULT_SOURCE_PRIORITY
+def load_benchmark_info():
+    """Tags and links per benchmark, keyed by lowercased name. File order is the dashboard's row order."""
+    info = {}
+    for order, entry in enumerate(json.loads(INFO_PATH.read_text(encoding="utf-8"))):
+        key = entry["benchmark"].strip().lower()
+        if key in info:
+            raise ValueError(f"{INFO_PATH.name}: duplicate benchmark {entry['benchmark']!r}")
+        if not entry.get("tags"):
+            raise ValueError(f"{INFO_PATH.name}: no tags for {entry['benchmark']!r}")
+        info[key] = {"order": order, "tags": entry["tags"], "url": entry.get("url", "")}
+    return info
 
 
 def overall_scores(rows, featured):
@@ -531,32 +529,30 @@ def overall_scores(rows, featured):
     return overall
 
 
-def finalize_rows(featured, matrix):
+def finalize_rows(featured, matrix, info):
     rows_out = []
     totals = {"live": 0, "snapshot": 0}
-    aa_order = {label: i for i, (_, label, _) in enumerate(AA_INDICES)}
+    unlisted = {"order": len(info), "tags": [], "url": ""}
 
-    # Order: source importance, then most complete rows, then AA's own index order, then name.
     def sort_key(row):
-        name = row["benchmark"]
-        return (
-            source_priority(row["source"]),
-            -len(row["scores"]),
-            aa_order.get(name, len(aa_order)),
-            name.lower(),
-        )
+        name = row["benchmark"].lower()
+        return (info.get(name, unlisted)["order"], name)
 
     for row in sorted(matrix.values(), key=sort_key):
         models = [m for m in featured if m in row["scores"]]
         if not models:
             continue
+        meta = info.get(row["benchmark"].lower())
+        if meta is None:
+            print(f"[WARN] {row['benchmark']!r} is not in {INFO_PATH.name}: shown last, without tags or link")
+            meta = unlisted
         for m in models:
             totals[row["provenance"][m]] += 1
         rows_out.append({
             "benchmark": row["benchmark"],
-            "category": row["category"],
+            "tags": meta["tags"],
             "source": row["source"],
-            "url": row["url"],
+            "url": meta["url"],
             "unit": row["unit"],
             "higher_is_better": row["higher_is_better"],
             "scores": {m: row["scores"][m] for m in models},
@@ -577,10 +573,12 @@ def write_json_atomic(path, payload):
 def main():
     load_dotenv()
     featured, aliases, tier_priority = load_config()
+    info = load_benchmark_info()
     previous_rows = load_previous_rows()
     session = make_session()
     matrix = {}
     sources_status = []
+    seen = []  # Every model name the live sources list, for the new-version check.
 
     # Tier 1: verified snapshots, superseded cell by cell by live data.
     for name, path, prefix in (
@@ -595,8 +593,8 @@ def main():
     # Tier 2: live sources. If one fails, its last published scores are kept.
     live_sources = (
         ("Artificial Analysis API", "AA API",
-         lambda: fetch_artificial_analysis(session, featured, aliases, tier_priority, matrix)),
-        ("Epoch AI Benchmark Data", "Epoch AI", lambda: fetch_epoch_ai(session, featured, aliases, matrix)),
+         lambda: fetch_artificial_analysis(session, featured, aliases, tier_priority, matrix, seen)),
+        ("Epoch AI Benchmark Data", "Epoch AI", lambda: fetch_epoch_ai(session, featured, aliases, matrix, seen)),
         ("SWE-bench", "SWE-bench", lambda: fetch_swebench(session, featured, aliases, matrix)),
     )
     for name, tag, fetch in live_sources:
@@ -614,9 +612,14 @@ def main():
             print(f"[INFO] {name}: kept {carried} previously published cells")
         sources_status.append(status)
 
-    rows_out, totals = finalize_rows(featured, matrix)
+    rows_out, totals = finalize_rows(featured, matrix, info)
     if not rows_out:
         raise SystemExit("No benchmark scores collected; keeping the existing output")
+    newer = find_newer(featured, tier_priority, seen)
+    write_json_atomic(NEW_VERSIONS_PATH, newer)
+    for n in newer:
+        print(f"[INFO] Newer than {n['featured']}: {n['name']} ({len(n['scored_on'])} benchmarks)")
+
     total_possible = len(rows_out) * len(featured)
     total_filled = sum(totals.values())
     pct = round((total_filled / total_possible) * 100.0, 1)

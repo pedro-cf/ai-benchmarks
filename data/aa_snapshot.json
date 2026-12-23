@@ -5,9 +5,7 @@
   "benchmarks": [
     {
       "benchmark": "AA Intelligence Index",
-      "category": "General intelligence",
       "source": "Artificial Analysis API",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
       "unit": "score",
       "higher_is_better": true,
       "scores": {
@@ -23,9 +21,7 @@
     },
     {
       "benchmark": "AA Finance & Accounting",
-      "category": "Business workflows",
       "source": "Artificial Analysis API",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
       "unit": "score",
       "higher_is_better": true,
       "scores": {
@@ -41,9 +37,7 @@
     },
     {
       "benchmark": "AA Strategy & Ops",
-      "category": "Business workflows",
       "source": "Artificial Analysis API",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
       "unit": "score",
       "higher_is_better": true,
       "scores": {
@@ -59,9 +53,7 @@
     },
     {
       "benchmark": "AA Legal Index",
-      "category": "Legal work",
       "source": "Artificial Analysis API",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
       "unit": "score",
       "higher_is_better": true,
       "scores": {
@@ -77,9 +69,7 @@
     },
     {
       "benchmark": "AA Healthcare Index",
-      "category": "Healthcare",
       "source": "Artificial Analysis API",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
       "unit": "score",
       "higher_is_better": true,
       "scores": {
@@ -95,9 +85,7 @@
     },
     {
       "benchmark": "AA Engineering Index",
-      "category": "Agentic coding",
       "source": "Artificial Analysis API",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
       "unit": "score",
       "higher_is_better": true,
       "scores": {
@@ -113,9 +101,7 @@
     },
     {
       "benchmark": "AA Economics Index",
-      "category": "Knowledge work",
       "source": "Artificial Analysis API",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
       "unit": "score",
       "higher_is_better": true,
       "scores": {

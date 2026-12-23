@@ -5,11 +5,15 @@ on:
     - cron: '17 6 * * *'   # Daily at 06:17 UTC
     - cron: '47 12 * * *'  # Backup at 12:47 UTC, in case GitHub skips the first run
   workflow_dispatch:       # Manual trigger button in Actions tab
+  push:                    # Deploy changes to the page, fetcher or curated data
+    branches: [main]
+    paths: ['index.html', 'scripts/**', 'data/**', '!data/benchmarks.json', '.github/workflows/update.yml']
 
 permissions:
   contents: write
   pages: write
   id-token: write
+  issues: write
 
 concurrency:
   group: update-and-deploy
@@ -64,3 +68,9 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Open issues for new model versions
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/version_check.py

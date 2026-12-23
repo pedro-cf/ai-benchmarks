@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Static GitHub Pages dashboard (`index.html`) comparing featured AI models across benchmarks. `scripts/fetch.py` generates its data, `data/benchmarks.json`, and `.github/workflows/update.yml` runs that on a schedule, commits the result, and deploys.
+Static GitHub Pages dashboard (`index.html`) comparing featured AI models across benchmarks. `scripts/fetch.py` generates its data, `data/benchmarks.json`, and `.github/workflows/update.yml` runs that on a schedule and on relevant pushes to `main`, commits the result, and deploys.
 
 ## Rules
 
@@ -27,11 +27,11 @@ There is no build step, linter, or test suite. To check a pipeline change, run t
 `main()` in `scripts/fetch.py` builds one in-memory `matrix`, keyed by lowercased benchmark name, in this order: AA snapshot, manual overrides, AA API, Epoch AI, SWE-bench, `finalize_rows`. All cell writes go through `upsert_cell`.
 
 - **Rows merge by benchmark name.** A label in `AA_INDICES` or `EPOCH_BENCHMARKS` must match the `benchmark` string in the snapshot/override JSON (ignoring case), or you get two rows instead of an upgraded one.
-- **The first writer sets row metadata** (category, unit, URL). For a benchmark also present in the JSON files, changing its category or unit in `fetch.py` has no effect. Epoch AI adjusts `source` separately.
+- **`data/benchmark_info.json` holds each benchmark's tags and link, and its order is the row order** (most important first). The link is the only place the dashboard shows a source, so point it at the page with the scores. An unlisted benchmark gets a `[WARN]` and is shown last. Unit and `source` come from whichever source writes the row first; Epoch AI adjusts `source` separately.
 - **A write replaces a cell of equal or lower provenance rank**, so between sources of the same tier the later one wins.
 - **There are no estimates.** A cell without a published score is omitted from `scores` and rendered blank.
 - **Provenance is internal.** `provenance` and `cell_notes` stay in the JSON but are not shown in the dashboard or CSV.
-- **Rows are ordered by source importance** (`SOURCE_PRIORITY`, matched on the start of `source`), then completeness. Update it when adding a source.
+- **New model versions are reported, never switched to automatically.** `fetch.py` writes `new_versions.json` (not committed) and `scripts/version_check.py` opens one GitHub issue per new version in CI. Closing the issue dismisses it for good.
 - **`overall` is an average head-to-head win rate**, computed from pairs of published scores in `overall_scores`. Do not replace it with an average of normalized scores: models have very different coverage, so that penalizes whoever appears in the frontier-only rows.
 - **The AA key has a request quota** (100 when last checked), shared by local runs and CI. A 429 is not retried.
 - **Live source failures do not fail the run.** They are recorded in `sources` with `ok: false`, the script exits 0, and `carry_forward` keeps that source's last published scores (as `snapshot`) from the previous `data/benchmarks.json`. It recognises them by the `Live <tag> (` / `Last known <tag> (` prefix in `cell_notes`, so keep those prefixes in sync with the `tag` values in `main()`. A successful CI run does not mean all sources were live.
@@ -45,5 +45,5 @@ There is no build step, linter, or test suite. To check a pipeline change, run t
 ## Common changes
 
 - **Featured models:** edit `featured_models`, `tier_priority`, and `aliases` together in `data/models.json`. Alias values and the model keys in the snapshot/override JSON must match the `featured_models` name exactly; unmatched models there are skipped with a `[WARN]`, and a bad alias or tier name aborts the run. `index.html` reads its columns from the JSON.
-- **Epoch AI benchmarks:** add a tuple to `EPOCH_BENCHMARKS`. `score_col` must match the CSV header, and `scale` converts fractions to percentages.
+- **Epoch AI benchmarks:** add a tuple to `EPOCH_BENCHMARKS` and an entry to `data/benchmark_info.json`. `score_col` must match the CSV header, and `scale` converts fractions to percentages.
 - **Curated scores:** edit `data/manual_overrides.json`, never `data/benchmarks.json`, which is overwritten on every run.
