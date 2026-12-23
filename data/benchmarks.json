@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T19:19:53Z",
+  "updated_at": "2026-12-23T10:53:29Z",
   "models": [
     "Opus 5.6",
     "Fable 5.2",
@@ -14,9 +14,9 @@
     "filled": 312,
     "total": 312,
     "pct": 100.0,
-    "live": 160,
-    "snapshot": 53,
-    "estimated": 99
+    "live": 163,
+    "snapshot": 52,
+    "estimated": 97
   },
   "sources": [
     {
@@ -45,7 +45,7 @@
     {
       "source": "Epoch AI Benchmark Data",
       "ok": true,
-      "cells": 104,
+      "cells": 107,
       "tier": "live",
       "note": "16 benchmarks from benchmark_data.zip"
     },
@@ -59,7 +59,7 @@
     {
       "source": "Anchor-Calibrated Estimates",
       "ok": true,
-      "cells": 99,
+      "cells": 97,
       "tier": "estimated",
       "note": "filled only where neither live nor verified snapshot scores exist"
     }
@@ -410,6 +410,49 @@
       }
     },
     {
+      "benchmark": "CritPt v2",
+      "category": "Science & reasoning",
+      "source": "Epoch AI",
+      "url": "https://epoch.ai/benchmarks",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 84.9,
+        "Fable 5.2": 86.3,
+        "GPT-6.3 Astra": 84.0,
+        "Gemini 4 Neon": 78.0,
+        "Muse Wonder Full": 71.1,
+        "Kimi K3.1 Pro": 70.6,
+        "DeepSeek V4.1 Flash": 52.3,
+        "Grok 4.7": 62.3
+      },
+      "provenance": {
+        "Opus 5.6": "live",
+        "Fable 5.2": "live",
+        "GPT-6.3 Astra": "live",
+        "Gemini 4 Neon": "live",
+        "Muse Wonder Full": "live",
+        "Kimi K3.1 Pro": "live",
+        "DeepSeek V4.1 Flash": "live",
+        "Grok 4.7": "live"
+      },
+      "cell_notes": {
+        "Opus 5.6": "Live Epoch AI (claude-opus-5-6_xhigh)",
+        "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
+        "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
+        "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_medium)",
+        "Muse Wonder Full": "Live Epoch AI (muse-wonder-1.0_max)",
+        "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro_unknown)",
+        "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash-1017_high)",
+        "Grok 4.7": "Live Epoch AI (grok-4.7_low)"
+      },
+      "provenance_counts": {
+        "live": 8,
+        "snapshot": 0,
+        "estimated": 0
+      }
+    },
+    {
       "benchmark": "Furniture Assembly",
       "category": "Visual reasoning",
       "source": "Epoch AI",
@@ -574,49 +617,6 @@
         "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro_unknown)",
         "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash-1017_max)",
         "Grok 4.7": "Live Epoch AI (grok-4.7_unknown)"
-      },
-      "provenance_counts": {
-        "live": 7,
-        "snapshot": 0,
-        "estimated": 1
-      }
-    },
-    {
-      "benchmark": "CritPt v2",
-      "category": "Science & reasoning",
-      "source": "Epoch AI",
-      "url": "https://epoch.ai/benchmarks",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 86.1,
-        "Fable 5.2": 86.3,
-        "GPT-6.3 Astra": 84.0,
-        "Gemini 4 Neon": 78.0,
-        "Muse Wonder Full": 71.1,
-        "Kimi K3.1 Pro": 70.6,
-        "DeepSeek V4.1 Flash": 52.3,
-        "Grok 4.7": 62.3
-      },
-      "provenance": {
-        "Opus 5.6": "estimated",
-        "Fable 5.2": "live",
-        "GPT-6.3 Astra": "live",
-        "Gemini 4 Neon": "live",
-        "Muse Wonder Full": "live",
-        "Kimi K3.1 Pro": "live",
-        "DeepSeek V4.1 Flash": "live",
-        "Grok 4.7": "live"
-      },
-      "cell_notes": {
-        "Opus 5.6": "Estimated from AA Intelligence Index (ridge OLS, r=0.91, n=7)",
-        "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
-        "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
-        "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_medium)",
-        "Muse Wonder Full": "Live Epoch AI (muse-wonder-1.0_max)",
-        "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro_unknown)",
-        "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash-1017_high)",
-        "Grok 4.7": "Live Epoch AI (grok-4.7_low)"
       },
       "provenance_counts": {
         "live": 7,
@@ -797,6 +797,49 @@
       }
     },
     {
+      "benchmark": "ARC-AGI-2",
+      "category": "Reasoning",
+      "source": "Epoch AI",
+      "url": "https://epoch.ai/benchmarks",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 95.4,
+        "Fable 5.2": 93.8,
+        "GPT-6.3 Astra": 95.8,
+        "Gemini 4 Neon": 93.8,
+        "Muse Wonder Full": 79.9,
+        "Kimi K3.1 Pro": 77.1,
+        "DeepSeek V4.1 Flash": 78.1,
+        "Grok 4.7": 61.4
+      },
+      "provenance": {
+        "Opus 5.6": "live",
+        "Fable 5.2": "live",
+        "GPT-6.3 Astra": "live",
+        "Gemini 4 Neon": "live",
+        "Muse Wonder Full": "estimated",
+        "Kimi K3.1 Pro": "estimated",
+        "DeepSeek V4.1 Flash": "live",
+        "Grok 4.7": "live"
+      },
+      "cell_notes": {
+        "Opus 5.6": "Live Epoch AI (claude-opus-5-6_max)",
+        "Fable 5.2": "Live Epoch AI (claude-fable-5-2_xhigh)",
+        "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
+        "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_medium)",
+        "Muse Wonder Full": "Estimated from AA Intelligence Index (ridge OLS, r=0.95, n=6)",
+        "Kimi K3.1 Pro": "Estimated from AA Intelligence Index (ridge OLS, r=0.95, n=6)",
+        "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash-1017_max)",
+        "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
+      },
+      "provenance_counts": {
+        "live": 6,
+        "snapshot": 0,
+        "estimated": 2
+      }
+    },
+    {
       "benchmark": "GDP.pdf",
       "category": "Knowledge work",
       "source": "Epoch AI",
@@ -943,7 +986,7 @@
         "Grok 4.7": 48.6
       },
       "provenance": {
-        "Opus 5.6": "snapshot",
+        "Opus 5.6": "live",
         "Fable 5.2": "live",
         "GPT-6.3 Astra": "live",
         "Gemini 4 Neon": "live",
@@ -953,7 +996,7 @@
         "Grok 4.7": "live"
       },
       "cell_notes": {
-        "Opus 5.6": "Curated system-card snapshot: Cursor / System Card",
+        "Opus 5.6": "Live Epoch AI (claude-opus-5-6_max)",
         "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
         "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
         "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_xhigh)",
@@ -963,8 +1006,8 @@
         "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
       },
       "provenance_counts": {
-        "live": 4,
-        "snapshot": 2,
+        "live": 5,
+        "snapshot": 1,
         "estimated": 2
       }
     },
@@ -1654,49 +1697,6 @@
         "live": 0,
         "snapshot": 2,
         "estimated": 6
-      }
-    },
-    {
-      "benchmark": "ARC-AGI-2",
-      "category": "Reasoning",
-      "source": "Epoch AI",
-      "url": "https://epoch.ai/benchmarks",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "Opus 5.6": 98.1,
-        "Fable 5.2": 93.8,
-        "GPT-6.3 Astra": 95.8,
-        "Gemini 4 Neon": 93.8,
-        "Muse Wonder Full": 80.0,
-        "Kimi K3.1 Pro": 77.1,
-        "DeepSeek V4.1 Flash": 78.1,
-        "Grok 4.7": 61.4
-      },
-      "provenance": {
-        "Opus 5.6": "estimated",
-        "Fable 5.2": "live",
-        "GPT-6.3 Astra": "live",
-        "Gemini 4 Neon": "live",
-        "Muse Wonder Full": "estimated",
-        "Kimi K3.1 Pro": "estimated",
-        "DeepSeek V4.1 Flash": "live",
-        "Grok 4.7": "live"
-      },
-      "cell_notes": {
-        "Opus 5.6": "Estimated from AA Intelligence Index (ridge OLS, r=0.95, n=5)",
-        "Fable 5.2": "Live Epoch AI (claude-fable-5-2_xhigh)",
-        "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
-        "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_medium)",
-        "Muse Wonder Full": "Estimated from AA Intelligence Index (ridge OLS, r=0.95, n=5)",
-        "Kimi K3.1 Pro": "Estimated from AA Intelligence Index (ridge OLS, r=0.95, n=5)",
-        "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash-1017_max)",
-        "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
-      },
-      "provenance_counts": {
-        "live": 5,
-        "snapshot": 0,
-        "estimated": 3
       }
     },
     {
