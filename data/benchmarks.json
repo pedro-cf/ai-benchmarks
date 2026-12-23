@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T13:14:47Z",
+  "updated_at": "2026-12-23T19:19:28Z",
   "models": [
     "Opus 5.6",
     "Fable 5.2",
@@ -21,11 +21,11 @@
     "Grok 4.7": "https://x.ai/news/grok-4-7"
   },
   "coverage": {
-    "filled": 225,
+    "filled": 232,
     "total": 328,
-    "pct": 68.6,
-    "live": 154,
-    "snapshot": 71
+    "pct": 70.7,
+    "live": 210,
+    "snapshot": 22
   },
   "sources": [
     {
@@ -46,12 +46,10 @@
     },
     {
       "source": "Artificial Analysis API",
-      "ok": false,
-      "cells": 0,
+      "ok": true,
+      "cells": 56,
       "tier": "live",
-      "error": "quota exhausted, retry after 17861s",
-      "failing_since": "2026-12-23",
-      "carried_forward": 49
+      "note": "endpoint=/free, matched=8/8"
     },
     {
       "source": "Epoch AI Benchmark Data",
@@ -91,13 +89,13 @@
   ],
   "overall": {
     "Opus 5.6": 93.0,
-    "Fable 5.2": 73.4,
+    "Fable 5.2": 74.1,
     "GPT-6.3 Astra": 75.3,
-    "Gemini 4 Neon": 66.6,
-    "Muse Wonder": 33.6,
-    "Kimi K3.1 Pro": 29.5,
-    "DeepSeek V4.1 Flash": 19.0,
-    "Grok 4.7": 9.7
+    "Gemini 4 Neon": 66.9,
+    "Muse Wonder": 28.9,
+    "Kimi K3.1 Pro": 32.9,
+    "DeepSeek V4.1 Flash": 17.5,
+    "Grok 4.7": 11.4
   },
   "progress": {
     "Opus 5.6": [
@@ -133,7 +131,7 @@
       ],
       [
         "2026-09-22",
-        59.6,
+        60.3,
         "Claude Opus 5.5"
       ],
       [
@@ -155,7 +153,7 @@
       ],
       [
         "2026-11-09",
-        73.4,
+        74.1,
         "Claude Fable 5.2"
       ]
     ],
@@ -191,13 +189,18 @@
         "GPT-5.5"
       ],
       [
+        "2026-07-09",
+        41.4,
+        "GPT-5.6 Sol"
+      ],
+      [
         "2026-09-03",
         59.6,
         "GPT-6 Astra"
       ],
       [
         "2026-11-17",
-        71.0,
+        69.3,
         "GPT-6.2 Astra"
       ],
       [
@@ -224,29 +227,29 @@
       ],
       [
         "2026-10-13",
-        57.9,
+        57.7,
         "Gemini 4 Argon"
       ],
       [
         "2026-11-10",
-        66.4,
+        64.2,
         "Gemini 4 Carbon"
       ],
       [
         "2026-11-18",
-        66.6,
+        66.9,
         "Gemini 4 Neon"
       ]
     ],
     "Muse Wonder": [
       [
         "2026-09-02",
-        18.1,
+        18.5,
         "Muse Spark 1.3"
       ],
       [
         "2026-10-12",
-        33.6,
+        28.9,
         "Muse Wonder"
       ]
     ],
@@ -263,7 +266,7 @@
       ],
       [
         "2026-10-23",
-        29.5,
+        32.9,
         "Kimi K3.1 Pro"
       ]
     ],
@@ -285,7 +288,7 @@
       ],
       [
         "2026-09-09",
-        19.0,
+        17.5,
         "DeepSeek V4.1 Flash"
       ]
     ],
@@ -302,12 +305,12 @@
       ],
       [
         "2026-08-12",
-        4.4,
+        4.6,
         "Grok 4.6"
       ],
       [
         "2026-09-21",
-        9.7,
+        11.4,
         "Grok 4.7"
       ]
     ]
@@ -330,27 +333,30 @@
         "Fable 5.2": 62,
         "GPT-6.3 Astra": 61,
         "Gemini 4 Neon": 59,
+        "Muse Wonder": 40,
         "Kimi K3.1 Pro": 43,
         "DeepSeek V4.1 Flash": 38,
         "Grok 4.7": 34
       },
       "provenance": {
-        "Opus 5.6": "snapshot",
-        "Fable 5.2": "snapshot",
-        "GPT-6.3 Astra": "snapshot",
-        "Gemini 4 Neon": "snapshot",
-        "Kimi K3.1 Pro": "snapshot",
-        "DeepSeek V4.1 Flash": "snapshot",
-        "Grok 4.7": "snapshot"
+        "Opus 5.6": "live",
+        "Fable 5.2": "live",
+        "GPT-6.3 Astra": "live",
+        "Gemini 4 Neon": "live",
+        "Muse Wonder": "live",
+        "Kimi K3.1 Pro": "live",
+        "DeepSeek V4.1 Flash": "live",
+        "Grok 4.7": "live"
       },
       "cell_notes": {
-        "Opus 5.6": "Last known AA API (claude-opus-5-6)",
-        "Fable 5.2": "Last known AA API (claude-fable-5-2)",
-        "GPT-6.3 Astra": "Last known AA API (gpt-6-3-astra)",
-        "Gemini 4 Neon": "Last known AA API (gemini-4-neon)",
-        "Kimi K3.1 Pro": "Last known AA API (kimi-k3-1-pro)",
-        "DeepSeek V4.1 Flash": "Last known AA API (deepseek-v4-1-flash)",
-        "Grok 4.7": "Last known AA API (grok-4-7)"
+        "Opus 5.6": "Live AA API (claude-opus-5-6)",
+        "Fable 5.2": "Live AA API (claude-fable-5-2)",
+        "GPT-6.3 Astra": "Live AA API (gpt-6-3-astra)",
+        "Gemini 4 Neon": "Live AA API (gemini-4-neon)",
+        "Muse Wonder": "Live AA API (muse-wonder)",
+        "Kimi K3.1 Pro": "Live AA API (kimi-k3-1-pro)",
+        "DeepSeek V4.1 Flash": "Live AA API (deepseek-v4-1-flash)",
+        "Grok 4.7": "Live AA API (grok-4-7)"
       }
     },
     {
@@ -725,27 +731,30 @@
         "Fable 5.2": 68,
         "GPT-6.3 Astra": 65,
         "Gemini 4 Neon": 63,
+        "Muse Wonder": 46,
         "Kimi K3.1 Pro": 47,
         "DeepSeek V4.1 Flash": 41,
         "Grok 4.7": 39
       },
       "provenance": {
-        "Opus 5.6": "snapshot",
-        "Fable 5.2": "snapshot",
-        "GPT-6.3 Astra": "snapshot",
-        "Gemini 4 Neon": "snapshot",
-        "Kimi K3.1 Pro": "snapshot",
-        "DeepSeek V4.1 Flash": "snapshot",
-        "Grok 4.7": "snapshot"
+        "Opus 5.6": "live",
+        "Fable 5.2": "live",
+        "GPT-6.3 Astra": "live",
+        "Gemini 4 Neon": "live",
+        "Muse Wonder": "live",
+        "Kimi K3.1 Pro": "live",
+        "DeepSeek V4.1 Flash": "live",
+        "Grok 4.7": "live"
       },
       "cell_notes": {
-        "Opus 5.6": "Last known AA API (claude-opus-5-6)",
-        "Fable 5.2": "Last known AA API (claude-fable-5-2)",
-        "GPT-6.3 Astra": "Last known AA API (gpt-6-3-astra)",
-        "Gemini 4 Neon": "Last known AA API (gemini-4-neon)",
-        "Kimi K3.1 Pro": "Last known AA API (kimi-k3-1-pro)",
-        "DeepSeek V4.1 Flash": "Last known AA API (deepseek-v4-1-flash)",
-        "Grok 4.7": "Last known AA API (grok-4-7)"
+        "Opus 5.6": "Live AA API (claude-opus-5-6)",
+        "Fable 5.2": "Live AA API (claude-fable-5-2)",
+        "GPT-6.3 Astra": "Live AA API (gpt-6-3-astra)",
+        "Gemini 4 Neon": "Live AA API (gemini-4-neon)",
+        "Muse Wonder": "Live AA API (muse-wonder)",
+        "Kimi K3.1 Pro": "Live AA API (kimi-k3-1-pro)",
+        "DeepSeek V4.1 Flash": "Live AA API (deepseek-v4-1-flash)",
+        "Grok 4.7": "Live AA API (grok-4-7)"
       }
     },
     {
@@ -1052,27 +1061,30 @@
         "Fable 5.2": 69,
         "GPT-6.3 Astra": 65,
         "Gemini 4 Neon": 64,
+        "Muse Wonder": 52,
         "Kimi K3.1 Pro": 53,
         "DeepSeek V4.1 Flash": 45,
         "Grok 4.7": 49
       },
       "provenance": {
-        "Opus 5.6": "snapshot",
-        "Fable 5.2": "snapshot",
-        "GPT-6.3 Astra": "snapshot",
-        "Gemini 4 Neon": "snapshot",
-        "Kimi K3.1 Pro": "snapshot",
-        "DeepSeek V4.1 Flash": "snapshot",
-        "Grok 4.7": "snapshot"
+        "Opus 5.6": "live",
+        "Fable 5.2": "live",
+        "GPT-6.3 Astra": "live",
+        "Gemini 4 Neon": "live",
+        "Muse Wonder": "live",
+        "Kimi K3.1 Pro": "live",
+        "DeepSeek V4.1 Flash": "live",
+        "Grok 4.7": "live"
       },
       "cell_notes": {
-        "Opus 5.6": "Last known AA API (claude-opus-5-6)",
-        "Fable 5.2": "Last known AA API (claude-fable-5-2)",
-        "GPT-6.3 Astra": "Last known AA API (gpt-6-3-astra)",
-        "Gemini 4 Neon": "Last known AA API (gemini-4-neon)",
-        "Kimi K3.1 Pro": "Last known AA API (kimi-k3-1-pro)",
-        "DeepSeek V4.1 Flash": "Last known AA API (deepseek-v4-1-flash)",
-        "Grok 4.7": "Last known AA API (grok-4-7)"
+        "Opus 5.6": "Live AA API (claude-opus-5-6)",
+        "Fable 5.2": "Live AA API (claude-fable-5-2)",
+        "GPT-6.3 Astra": "Live AA API (gpt-6-3-astra)",
+        "Gemini 4 Neon": "Live AA API (gemini-4-neon)",
+        "Muse Wonder": "Live AA API (muse-wonder)",
+        "Kimi K3.1 Pro": "Live AA API (kimi-k3-1-pro)",
+        "DeepSeek V4.1 Flash": "Live AA API (deepseek-v4-1-flash)",
+        "Grok 4.7": "Live AA API (grok-4-7)"
       }
     },
     {
@@ -1089,27 +1101,30 @@
         "Fable 5.2": 65,
         "GPT-6.3 Astra": 63,
         "Gemini 4 Neon": 66,
+        "Muse Wonder": 51,
         "Kimi K3.1 Pro": 54,
         "DeepSeek V4.1 Flash": 47,
         "Grok 4.7": 53
       },
       "provenance": {
-        "Opus 5.6": "snapshot",
-        "Fable 5.2": "snapshot",
-        "GPT-6.3 Astra": "snapshot",
-        "Gemini 4 Neon": "snapshot",
-        "Kimi K3.1 Pro": "snapshot",
-        "DeepSeek V4.1 Flash": "snapshot",
-        "Grok 4.7": "snapshot"
+        "Opus 5.6": "live",
+        "Fable 5.2": "live",
+        "GPT-6.3 Astra": "live",
+        "Gemini 4 Neon": "live",
+        "Muse Wonder": "live",
+        "Kimi K3.1 Pro": "live",
+        "DeepSeek V4.1 Flash": "live",
+        "Grok 4.7": "live"
       },
       "cell_notes": {
-        "Opus 5.6": "Last known AA API (claude-opus-5-6)",
-        "Fable 5.2": "Last known AA API (claude-fable-5-2)",
-        "GPT-6.3 Astra": "Last known AA API (gpt-6-3-astra)",
-        "Gemini 4 Neon": "Last known AA API (gemini-4-neon)",
-        "Kimi K3.1 Pro": "Last known AA API (kimi-k3-1-pro)",
-        "DeepSeek V4.1 Flash": "Last known AA API (deepseek-v4-1-flash)",
-        "Grok 4.7": "Last known AA API (grok-4-7)"
+        "Opus 5.6": "Live AA API (claude-opus-5-6)",
+        "Fable 5.2": "Live AA API (claude-fable-5-2)",
+        "GPT-6.3 Astra": "Live AA API (gpt-6-3-astra)",
+        "Gemini 4 Neon": "Live AA API (gemini-4-neon)",
+        "Muse Wonder": "Live AA API (muse-wonder)",
+        "Kimi K3.1 Pro": "Live AA API (kimi-k3-1-pro)",
+        "DeepSeek V4.1 Flash": "Live AA API (deepseek-v4-1-flash)",
+        "Grok 4.7": "Live AA API (grok-4-7)"
       }
     },
     {
@@ -1126,27 +1141,30 @@
         "Fable 5.2": 71,
         "GPT-6.3 Astra": 65,
         "Gemini 4 Neon": 68,
+        "Muse Wonder": 50,
         "Kimi K3.1 Pro": 58,
         "DeepSeek V4.1 Flash": 55,
         "Grok 4.7": 58
       },
       "provenance": {
-        "Opus 5.6": "snapshot",
-        "Fable 5.2": "snapshot",
-        "GPT-6.3 Astra": "snapshot",
-        "Gemini 4 Neon": "snapshot",
-        "Kimi K3.1 Pro": "snapshot",
-        "DeepSeek V4.1 Flash": "snapshot",
-        "Grok 4.7": "snapshot"
+        "Opus 5.6": "live",
+        "Fable 5.2": "live",
+        "GPT-6.3 Astra": "live",
+        "Gemini 4 Neon": "live",
+        "Muse Wonder": "live",
+        "Kimi K3.1 Pro": "live",
+        "DeepSeek V4.1 Flash": "live",
+        "Grok 4.7": "live"
       },
       "cell_notes": {
-        "Opus 5.6": "Last known AA API (claude-opus-5-6)",
-        "Fable 5.2": "Last known AA API (claude-fable-5-2)",
-        "GPT-6.3 Astra": "Last known AA API (gpt-6-3-astra)",
-        "Gemini 4 Neon": "Last known AA API (gemini-4-neon)",
-        "Kimi K3.1 Pro": "Last known AA API (kimi-k3-1-pro)",
-        "DeepSeek V4.1 Flash": "Last known AA API (deepseek-v4-1-flash)",
-        "Grok 4.7": "Last known AA API (grok-4-7)"
+        "Opus 5.6": "Live AA API (claude-opus-5-6)",
+        "Fable 5.2": "Live AA API (claude-fable-5-2)",
+        "GPT-6.3 Astra": "Live AA API (gpt-6-3-astra)",
+        "Gemini 4 Neon": "Live AA API (gemini-4-neon)",
+        "Muse Wonder": "Live AA API (muse-wonder)",
+        "Kimi K3.1 Pro": "Live AA API (kimi-k3-1-pro)",
+        "DeepSeek V4.1 Flash": "Live AA API (deepseek-v4-1-flash)",
+        "Grok 4.7": "Live AA API (grok-4-7)"
       }
     },
     {
@@ -1163,27 +1181,30 @@
         "Fable 5.2": 65,
         "GPT-6.3 Astra": 60,
         "Gemini 4 Neon": 66,
+        "Muse Wonder": 47,
         "Kimi K3.1 Pro": 50,
         "DeepSeek V4.1 Flash": 41,
         "Grok 4.7": 50
       },
       "provenance": {
-        "Opus 5.6": "snapshot",
-        "Fable 5.2": "snapshot",
-        "GPT-6.3 Astra": "snapshot",
-        "Gemini 4 Neon": "snapshot",
-        "Kimi K3.1 Pro": "snapshot",
-        "DeepSeek V4.1 Flash": "snapshot",
-        "Grok 4.7": "snapshot"
+        "Opus 5.6": "live",
+        "Fable 5.2": "live",
+        "GPT-6.3 Astra": "live",
+        "Gemini 4 Neon": "live",
+        "Muse Wonder": "live",
+        "Kimi K3.1 Pro": "live",
+        "DeepSeek V4.1 Flash": "live",
+        "Grok 4.7": "live"
       },
       "cell_notes": {
-        "Opus 5.6": "Last known AA API (claude-opus-5-6)",
-        "Fable 5.2": "Last known AA API (claude-fable-5-2)",
-        "GPT-6.3 Astra": "Last known AA API (gpt-6-3-astra)",
-        "Gemini 4 Neon": "Last known AA API (gemini-4-neon)",
-        "Kimi K3.1 Pro": "Last known AA API (kimi-k3-1-pro)",
-        "DeepSeek V4.1 Flash": "Last known AA API (deepseek-v4-1-flash)",
-        "Grok 4.7": "Last known AA API (grok-4-7)"
+        "Opus 5.6": "Live AA API (claude-opus-5-6)",
+        "Fable 5.2": "Live AA API (claude-fable-5-2)",
+        "GPT-6.3 Astra": "Live AA API (gpt-6-3-astra)",
+        "Gemini 4 Neon": "Live AA API (gemini-4-neon)",
+        "Muse Wonder": "Live AA API (muse-wonder)",
+        "Kimi K3.1 Pro": "Live AA API (kimi-k3-1-pro)",
+        "DeepSeek V4.1 Flash": "Live AA API (deepseek-v4-1-flash)",
+        "Grok 4.7": "Live AA API (grok-4-7)"
       }
     },
     {
@@ -1228,27 +1249,30 @@
         "Fable 5.2": 66,
         "GPT-6.3 Astra": 58,
         "Gemini 4 Neon": 62,
+        "Muse Wonder": 46,
         "Kimi K3.1 Pro": 49,
         "DeepSeek V4.1 Flash": 43,
         "Grok 4.7": 46
       },
       "provenance": {
-        "Opus 5.6": "snapshot",
-        "Fable 5.2": "snapshot",
-        "GPT-6.3 Astra": "snapshot",
-        "Gemini 4 Neon": "snapshot",
-        "Kimi K3.1 Pro": "snapshot",
-        "DeepSeek V4.1 Flash": "snapshot",
-        "Grok 4.7": "snapshot"
+        "Opus 5.6": "live",
+        "Fable 5.2": "live",
+        "GPT-6.3 Astra": "live",
+        "Gemini 4 Neon": "live",
+        "Muse Wonder": "live",
+        "Kimi K3.1 Pro": "live",
+        "DeepSeek V4.1 Flash": "live",
+        "Grok 4.7": "live"
       },
       "cell_notes": {
-        "Opus 5.6": "Last known AA API (claude-opus-5-6)",
-        "Fable 5.2": "Last known AA API (claude-fable-5-2)",
-        "GPT-6.3 Astra": "Last known AA API (gpt-6-3-astra)",
-        "Gemini 4 Neon": "Last known AA API (gemini-4-neon)",
-        "Kimi K3.1 Pro": "Last known AA API (kimi-k3-1-pro)",
-        "DeepSeek V4.1 Flash": "Last known AA API (deepseek-v4-1-flash)",
-        "Grok 4.7": "Last known AA API (grok-4-7)"
+        "Opus 5.6": "Live AA API (claude-opus-5-6)",
+        "Fable 5.2": "Live AA API (claude-fable-5-2)",
+        "GPT-6.3 Astra": "Live AA API (gpt-6-3-astra)",
+        "Gemini 4 Neon": "Live AA API (gemini-4-neon)",
+        "Muse Wonder": "Live AA API (muse-wonder)",
+        "Kimi K3.1 Pro": "Live AA API (kimi-k3-1-pro)",
+        "DeepSeek V4.1 Flash": "Live AA API (deepseek-v4-1-flash)",
+        "Grok 4.7": "Live AA API (grok-4-7)"
       }
     },
     {
