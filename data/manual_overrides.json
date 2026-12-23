@@ -1,16 +1,7 @@
 {
-  "note": "Scores that cannot be fetched. Each was checked against page 218 of the Claude Opus 5.6 system card, except CursorBench (DeepSeek), whose original source was not found.",
+  "note": "Scores that cannot be fetched. Each was checked against page 218 of the Claude Opus 5.6 system card.",
   "checked_on": "2026-12-23",
   "benchmarks": [
-    {
-      "benchmark": "CursorBench 4.1",
-      "source": "Curated",
-      "unit": "%",
-      "higher_is_better": true,
-      "scores": {
-        "DeepSeek V4.1 Flash": 47.7
-      }
-    },
     {
       "benchmark": "ArXivMath (No tools)",
       "source": "Claude Opus 5.6 system card",

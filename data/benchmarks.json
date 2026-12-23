@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T12:51:14Z",
+  "updated_at": "2026-12-23T13:13:58Z",
   "models": [
     "Opus 5.6",
     "Fable 5.2",
@@ -21,11 +21,11 @@
     "Grok 4.7": "https://x.ai/news/grok-4-7"
   },
   "coverage": {
-    "filled": 226,
+    "filled": 225,
     "total": 328,
-    "pct": 68.9,
+    "pct": 68.6,
     "live": 154,
-    "snapshot": 72
+    "snapshot": 71
   },
   "sources": [
     {
@@ -39,8 +39,8 @@
     {
       "source": "Curated scores",
       "ok": true,
-      "rows": 9,
-      "cells": 23,
+      "rows": 8,
+      "cells": 22,
       "tier": "snapshot",
       "note": ""
     },
@@ -49,7 +49,7 @@
       "ok": false,
       "cells": 0,
       "tier": "live",
-      "error": "quota exhausted, retry after 19273s",
+      "error": "quota exhausted, retry after 17910s",
       "failing_since": "2026-12-23",
       "carried_forward": 49
     },
@@ -96,8 +96,8 @@
     "Gemini 4 Neon": 66.6,
     "Muse Wonder": 33.6,
     "Kimi K3.1 Pro": 29.5,
-    "DeepSeek V4.1 Flash": 18.6,
-    "Grok 4.7": 10.1
+    "DeepSeek V4.1 Flash": 19.0,
+    "Grok 4.7": 9.7
   },
   "progress": {
     "Opus 5.6": [
@@ -285,7 +285,7 @@
       ],
       [
         "2026-09-09",
-        18.6,
+        19.0,
         "DeepSeek V4.1 Flash"
       ]
     ],
@@ -307,7 +307,7 @@
       ],
       [
         "2026-09-21",
-        10.1,
+        9.7,
         "Grok 4.7"
       ]
     ]
@@ -489,7 +489,7 @@
       "tags": [
         "Coding"
       ],
-      "source": "Epoch AI + Curated",
+      "source": "Epoch AI",
       "url": "https://epoch.ai/benchmarks/cursorbench",
       "unit": "%",
       "higher_is_better": true,
@@ -498,7 +498,6 @@
         "Fable 5.2": 61.3,
         "GPT-6.3 Astra": 67.7,
         "Gemini 4 Neon": 65.4,
-        "DeepSeek V4.1 Flash": 47.7,
         "Grok 4.7": 48.6
       },
       "provenance": {
@@ -506,7 +505,6 @@
         "Fable 5.2": "live",
         "GPT-6.3 Astra": "live",
         "Gemini 4 Neon": "live",
-        "DeepSeek V4.1 Flash": "snapshot",
         "Grok 4.7": "live"
       },
       "cell_notes": {
@@ -514,7 +512,6 @@
         "Fable 5.2": "Live Epoch AI (claude-fable-5-2_max)",
         "GPT-6.3 Astra": "Live Epoch AI (gpt-6.3-astra_max)",
         "Gemini 4 Neon": "Live Epoch AI (gemini-4-neon_xhigh)",
-        "DeepSeek V4.1 Flash": "Curated: Curated",
         "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
       }
     },

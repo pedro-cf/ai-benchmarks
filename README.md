@@ -1,24 +1,39 @@
 # Model Benchmarks
 
-**View the dashboard:** [pedro-cf.github.io/ai-benchmarks](https://pedro-cf.github.io/ai-benchmarks/)
+**See how the leading AI models compare: [pedro-cf.github.io/ai-benchmarks](https://pedro-cf.github.io/ai-benchmarks/)**
 
-[![Table comparing AI models across benchmarks](https://pedro-cf.github.io/ai-benchmarks/preview.png)](https://pedro-cf.github.io/ai-benchmarks/)
+[![Chart and table comparing AI models across benchmarks](https://pedro-cf.github.io/ai-benchmarks/preview.png)](https://pedro-cf.github.io/ai-benchmarks/)
 
-Compares flagship AI models across public benchmarks. The best score in each row is highlighted, and blank cells mean no score has been published.
+Eight leading AI models from seven companies, side by side on about 40 public benchmarks covering coding, math, science, law, health and more. It is free, needs no account and updates daily.
 
-## Data sources
+## What you can do
 
-- [Artificial Analysis](https://artificialanalysis.ai/)
-- [Epoch AI](https://epoch.ai/benchmarks)
-- [Arena](https://arena.ai/leaderboard)
-- [Terminal-Bench](https://www.tbench.ai/)
-- [Anthropic's Claude Opus 5.6 announcement](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)
-- [SWE-bench](https://www.swebench.com/), once it lists the featured models
-- A few scores that cannot be fetched, in `data/manual_overrides.json`
+- **Compare models** on each benchmark. The best score in every row is green.
+- **See the big picture** in the Overall row, and how each model family has progressed in the chart.
+- **Focus on what matters to you** by searching or filtering by subject. The link keeps your filters, so you can share the view.
+- **Check the source** by clicking a benchmark, or open a model's announcement by clicking its name.
+- **Take the data with you** as CSV or JSON.
 
-GitHub Actions refreshes the data and redeploys the page daily. If a source is down, its last published scores are kept.
+## How to read it
 
-## Run locally
+- **Overall** is how often a model beats the others on the benchmarks they share. 75% means it wins about three out of four comparisons.
+- **A blank cell** means no published score was found. Scores are never estimated.
+- **Small gaps mean little.** Test settings differ between sources, and some scores are reported by the companies that make the models.
+
+The (i) button on the page explains more.
+
+## Where the scores come from
+
+[Artificial Analysis](https://artificialanalysis.ai/), [Epoch AI](https://epoch.ai/benchmarks), [Arena](https://arena.ai/leaderboard), [Terminal-Bench](https://www.tbench.ai/) and [Anthropic's published results](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6). A few scores are entered by hand.
+
+Spotted a mistake or a missing score? [Open an issue](https://github.com/pedro-cf/ai-benchmarks/issues).
+
+## Support
+
+Made by [pedro-cf](https://github.com/pedro-cf). If you find it useful, you can [buy me a coffee](https://www.buymeacoffee.com/pedro_cf).
+
+<details>
+<summary>Run your own copy</summary>
 
 ```bash
 pip install requests
@@ -26,24 +41,10 @@ python scripts/fetch.py
 python -m http.server 8000
 ```
 
-Then open http://localhost:8000. To fetch Artificial Analysis data, set `AA_API_KEY` in your environment or in `.env`.
+Then open http://localhost:8000. For live Artificial Analysis data, set `AA_API_KEY` in your environment or in `.env`.
 
-## Customize
+Choose the models in `data/models.json`, and the benchmark order, tags and links in `data/benchmark_info.json`. `data/benchmarks.json` is generated, so don't edit it by hand, and don't delete `data/history.json`, which keeps each day's Overall scores.
 
-- `data/models.json`: featured models, their links and aliases
-- `data/benchmark_info.json`: row order, tags and links
-- `data/manual_overrides.json`: curated scores
-- `index.html`: the page
-- `preview.png`: fallback for the preview image, which is retaken on every update
-
-`data/benchmarks.json` is generated, so don't edit it by hand. `data/history.json` stores each day's Overall scores and only ever grows, so don't delete it.
-
-## Support
-
-Made by [pedro-cf](https://github.com/pedro-cf). If you find this project useful, consider buying me a coffee!
-
-[![Buy me a coffee](https://img.shields.io/badge/-Buy%20me%20a%20coffee-orange?logo=buy-me-a-coffee&logoColor=white&style=for-the-badge)](https://www.buymeacoffee.com/pedro_cf)
-
-## License
+</details>
 
 The code is released under the [MIT License](LICENSE). Benchmark data belongs to its respective sources.
