@@ -1,0 +1,47 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+Static GitHub Pages dashboard (`index.html`) comparing featured AI models across benchmarks. `scripts/fetch.py` generates its data, `data/benchmarks.json`, and `.github/workflows/update.yml` runs that on a schedule, commits the result, and deploys.
+
+## Rules
+
+- **Never read, print, log, or commit `.env` or `AA_API_KEY`.** `fetch.py` loads `.env` itself; CI uses `secrets.AA_API_KEY`.
+- **Never fabricate or estimate scores.** Leave unmeasured cells blank. Live data takes precedence over snapshots.
+- **Do not show live/snapshot indicators or a footer in the dashboard.**
+- **Keep `fetch.py` to stdlib + `requests`**, which is all CI installs.
+- **Leave `data/aliases.json` alone** unless asked. It is unused; active aliases are in `data/models.json`.
+
+## Commands
+
+```bash
+pip install requests          # only dependency (CI uses Python 3.12)
+python scripts/fetch.py       # regenerate data/benchmarks.json (hits the network)
+python -m http.server 8000    # serve the dashboard; index.html fetches JSON, so file:// won't work
+```
+
+There is no build step, linter, or test suite. To check a pipeline change, run the fetcher and review its `[OK]`/`[WARN]` lines and the `data/benchmarks.json` diff.
+
+## How the pipeline fits together
+
+`main()` in `scripts/fetch.py` builds one in-memory `matrix`, keyed by lowercased benchmark name, in this order: AA snapshot, manual overrides, AA API, Epoch AI, SWE-bench, `finalize_rows`. All cell writes go through `upsert_cell`.
+
+- **Rows merge by benchmark name.** A label in `AA_INDICES` or `EPOCH_BENCHMARKS` must match the `benchmark` string in the snapshot/override JSON (ignoring case), or you get two rows instead of an upgraded one.
+- **The first writer sets row metadata** (category, unit, URL). For a benchmark also present in the JSON files, changing its category or unit in `fetch.py` has no effect. Epoch AI adjusts `source` separately.
+- **A write replaces a cell of equal or lower provenance rank**, so between sources of the same tier the later one wins.
+- **There are no estimates.** A cell without a published score is omitted from `scores` and rendered blank.
+- **Provenance is internal.** `provenance` and `cell_notes` stay in the JSON but are not shown in the dashboard or CSV.
+- **The AA key has a request quota** (100 when last checked), shared by local runs and CI. A 429 is not retried.
+- **Live source failures do not fail the run.** They are recorded in `sources` with `ok: false`, the script exits 0, and `carry_forward` keeps that source's last published scores (as `snapshot`) from the previous `data/benchmarks.json`. It recognises them by the `Live <tag> (` / `Last known <tag> (` prefix in `cell_notes`, so keep those prefixes in sync with the `tag` values in `main()`. A successful CI run does not mean all sources were live.
+
+## Data sources
+
+- **Artificial Analysis:** `/api/v2/language/models/free` is tried first because free keys get a 403 from `/api/v2/language/models`. The free endpoint returns null for the coding and agentic indices, so those rows are absent.
+- **Epoch AI:** public zip, no key. `model_metadata.csv` maps `model_version` to `model_group`; `-fallback` variants are used only when a model has no other score.
+- **SWE-bench:** public JSON, no key. Its latest entry is 2026-02-26, before the featured models, so 0 matches is expected for now.
+
+## Common changes
+
+- **Featured models:** edit `featured_models`, `tier_priority`, and `aliases` together in `data/models.json`. Alias values and the model keys in the snapshot/override JSON must match the `featured_models` name exactly; unmatched models there are skipped with a `[WARN]`, and a bad alias or tier name aborts the run. `index.html` reads its columns from the JSON.
+- **Epoch AI benchmarks:** add a tuple to `EPOCH_BENCHMARKS`. `score_col` must match the CSV header, and `scale` converts fractions to percentages.
+- **Curated scores:** edit `data/manual_overrides.json`, never `data/benchmarks.json`, which is overwritten on every run.

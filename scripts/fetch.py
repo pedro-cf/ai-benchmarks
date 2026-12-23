@@ -9,6 +9,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
@@ -18,6 +20,7 @@ OVERRIDES_PATH = DATA_DIR / "manual_overrides.json"
 OUT_PATH = DATA_DIR / "benchmarks.json"
 
 TIMEOUT = 25
+MAX_PAGES = 50
 HEADERS = {"User-Agent": "ai-benchmarks/7.0 (github-actions)"}
 
 EPOCH_ZIP_URL = "https://epoch.ai/data/benchmark_data.zip"
@@ -28,7 +31,7 @@ AA_ENDPOINTS = [
 ]
 
 # Higher rank wins when merging per-cell values.
-PROVENANCE_RANK = {"estimated": 0, "snapshot": 1, "live": 2}
+PROVENANCE_RANK = {"snapshot": 0, "live": 1}
 
 # All known Artificial Analysis v2 index fields (free tier exposes a subset; full tier exposes all).
 AA_INDICES = [
@@ -64,21 +67,32 @@ EPOCH_BENCHMARKS = [
     ("furniture_assembly.csv", "Furniture Assembly", "Visual reasoning", "Best score (across scorers)", 100.0, "%", 1, "https://epoch.ai/benchmarks"),
 ]
 
-# Anchor index selection for deterministic estimation of unmeasured cells.
-CATEGORY_ANCHOR = {
-    "Agentic coding": "AA Engineering Index",
-    "Agentic workflows": "AA Strategy & Ops",
-    "Legal work": "AA Legal Index",
-    "Legal / knowledge work": "AA Legal Index",
-    "Healthcare": "AA Healthcare Index",
-    "Business workflows": "AA Strategy & Ops",
-    "Knowledge work": "AA Economics Index",
-}
-
 _SUFFIX_RE = re.compile(
     r"(?:[_-](?:max|xhigh|high|medium|low|minimal|none|unknown|together|fallback|non-reasoning))+$"
 )
 _PAREN_TIER_RE = re.compile(r"\s*\([^)]*(?:max|xhigh|high|medium|low|thinking|\d{4}-?\d{2}-?\d{2})[^)]*\)\s*$", re.I)
+
+
+class RateLimited(RuntimeError):
+    """The API request quota is used up."""
+
+
+def make_session():
+    """HTTP session that retries transient network errors and 5xx responses.
+
+    429 is not retried: the AA key has a small request quota that retries would only drain.
+    """
+    retry = Retry(
+        total=3,
+        backoff_factor=1,
+        status_forcelist=(500, 502, 503, 504),
+        allowed_methods=("GET",),
+        respect_retry_after_header=False,
+    )
+    session = requests.Session()
+    session.headers.update(HEADERS)
+    session.mount("https://", HTTPAdapter(max_retries=retry))
+    return session
 
 
 def load_dotenv(path=None):
@@ -106,6 +120,11 @@ def load_config():
         k.strip(): [s.strip().lower() for s in v]
         for k, v in cfg.get("tier_priority", {}).items()
     }
+    if not featured:
+        raise ValueError(f"{MODELS_PATH.name}: featured_models is empty")
+    unknown = (set(aliases.values()) | set(tier_priority)) - set(featured)
+    if unknown:
+        raise ValueError(f"{MODELS_PATH.name}: names not in featured_models: {sorted(unknown)}")
     return featured, aliases, tier_priority
 
 
@@ -168,8 +187,7 @@ def upsert_cell(matrix, bench, model, score, status, note=""):
         rounded = round(float(score), 1)
     row["scores"][model] = rounded
     row["provenance"][model] = status
-    if note:
-        row["cell_notes"][model] = note
+    row["cell_notes"][model] = note
     return True
 
 
@@ -184,11 +202,52 @@ def load_json_benchmarks(path, status, note_prefix, matrix, featured):
         rows_seen += 1
         src = b.get("source", "Snapshot")
         for model, score in (b.get("scores") or {}).items():
-            if model in featured:
-                note = f"{note_prefix}: {src}"
-                if upsert_cell(matrix, b, model, score, status, note):
-                    cells += 1
+            if model not in featured:
+                print(f"[WARN] {path.name}: unknown model {model!r} in {b['benchmark']!r}")
+                continue
+            note = f"{note_prefix}: {src}"
+            if upsert_cell(matrix, b, model, score, status, note):
+                cells += 1
     return rows_seen, cells
+
+
+def load_previous_rows():
+    """Rows from the last generated output, used when a live source is unavailable."""
+    try:
+        rows = json.loads(OUT_PATH.read_text(encoding="utf-8")).get("rows", [])
+        return [r for r in rows if isinstance(r, dict) and r.get("benchmark")]
+    except FileNotFoundError:
+        return []
+    except (OSError, ValueError, AttributeError) as e:
+        print(f"[WARN] Could not read previous {OUT_PATH.name}: {e}")
+        return []
+
+
+def carry_forward(previous_rows, matrix, featured, tag, labels=None):
+    """Reuse a source's last published scores, as snapshots, so an outage does not blank them.
+
+    Cells are attributed by note: "Live <tag> (...)", or "Last known <tag> (...)" once carried.
+    `labels` limits this to specific benchmarks; None means every row.
+    """
+    prefixes = (f"Live {tag} (", f"Last known {tag} (")
+    wanted = None if labels is None else {label.lower() for label in labels}
+    count = 0
+    for prev in previous_rows:
+        if wanted is not None and prev["benchmark"].lower() not in wanted:
+            continue
+        carried = 0
+        notes = prev.get("cell_notes") or {}
+        for model, score in (prev.get("scores") or {}).items():
+            note = notes.get(model) or ""
+            if model not in featured or not note.startswith(prefixes):
+                continue
+            note = note.replace("Live ", "Last known ", 1)
+            if upsert_cell(matrix, prev, model, score, "snapshot", note):
+                carried += 1
+        if carried:
+            ensure_row(matrix, prev)["source"] = prev.get("source", tag)
+        count += carried
+    return count
 
 
 def _tier_rank(model, slug, tier_priority):
@@ -199,25 +258,26 @@ def _tier_rank(model, slug, tier_priority):
     return (1, 999)
 
 
-def fetch_artificial_analysis(featured, aliases, tier_priority, matrix):
+def fetch_artificial_analysis(session, featured, aliases, tier_priority, matrix):
     api_key = (os.getenv("AA_API_KEY") or os.getenv("ARTIFICIAL_ANALYSIS_API_KEY") or "").strip()
     if not api_key:
-        return 0, "AA_API_KEY not set (using verified snapshot fallback)"
+        raise RuntimeError("AA_API_KEY not set")
 
     all_models = None
     used_endpoint = None
     errors = []
     for base_url in AA_ENDPOINTS:
         try:
-            page = 1
             collected = []
-            while True:
-                r = requests.get(
+            for page in range(1, MAX_PAGES + 1):
+                r = session.get(
                     base_url,
-                    headers={"x-api-key": api_key, **HEADERS},
+                    headers={"x-api-key": api_key},
                     params={"page": page, "page_size": 200},
                     timeout=TIMEOUT,
                 )
+                if r.status_code == 429:
+                    raise RateLimited(f"quota exhausted, retry after {r.headers.get('Retry-After', '?')}s")
                 r.raise_for_status()
                 body = r.json()
                 batch = body.get("data", []) if isinstance(body, dict) else []
@@ -227,10 +287,13 @@ def fetch_artificial_analysis(featured, aliases, tier_priority, matrix):
                 pagination = body.get("pagination") or {}
                 if not pagination.get("has_more") or not batch:
                     break
-                page += 1
+            if not collected:
+                raise ValueError("no models returned")
             all_models = collected
             used_endpoint = base_url
             break
+        except RateLimited:
+            raise  # The quota is shared, so the other endpoint would fail too.
         except Exception as e:
             errors.append(f"{base_url} -> {e}")
 
@@ -272,11 +335,13 @@ def fetch_artificial_analysis(featured, aliases, tier_priority, matrix):
                     count += 1
 
     ep_label = "/free" if used_endpoint and used_endpoint.endswith("/free") else "/models"
-    return count, f"endpoint={ep_label}, matched={len(matched_slugs)}/{len(featured)}"
+    if count == 0:
+        raise RuntimeError(f"no scores for featured models (endpoint={ep_label})")
+    return count, f"endpoint={ep_label}, matched={len(matched_slugs)}/{len(featured)}", []
 
 
-def fetch_epoch_ai(featured, aliases, matrix):
-    r = requests.get(EPOCH_ZIP_URL, headers=HEADERS, timeout=45)
+def fetch_epoch_ai(session, featured, aliases, matrix):
+    r = session.get(EPOCH_ZIP_URL, timeout=45)
     r.raise_for_status()
     z = zipfile.ZipFile(io.BytesIO(r.content))
 
@@ -300,10 +365,17 @@ def fetch_epoch_ai(featured, aliases, matrix):
 
     total_live = 0
     rows_updated = 0
+    unavailable = []
     for fn, label, cat, score_col, scale, unit, decimals, url in EPOCH_BENCHMARKS:
         if fn not in z.namelist():
+            print(f"[WARN] Epoch AI: {fn} missing from archive")
+            unavailable.append(label)
             continue
         rows = csv.DictReader(io.StringIO(z.read(fn).decode("utf-8", errors="ignore")))
+        if score_col not in (rows.fieldnames or []):
+            print(f"[WARN] Epoch AI: column {score_col!r} missing from {fn}")
+            unavailable.append(label)
+            continue
         # Pick best non-fallback score per model; use fallback only if no primary score exists.
         chosen = {}
         for row in rows:
@@ -327,6 +399,8 @@ def fetch_epoch_ai(featured, aliases, matrix):
                 chosen[canon] = cand
 
         if not chosen:
+            print(f"[WARN] Epoch AI: no featured models found in {fn}")
+            unavailable.append(label)
             continue
         meta = {
             "benchmark": label,
@@ -355,11 +429,13 @@ def fetch_epoch_ai(featured, aliases, matrix):
         if updated_this:
             rows_updated += 1
 
-    return total_live, f"{rows_updated} benchmarks from benchmark_data.zip"
+    if total_live == 0:
+        raise RuntimeError("no scores for featured models in benchmark_data.zip")
+    return total_live, f"{rows_updated} benchmarks from benchmark_data.zip", unavailable
 
 
-def fetch_swebench(featured, aliases, matrix):
-    r = requests.get(SWEBENCH_URL, headers=HEADERS, timeout=TIMEOUT)
+def fetch_swebench(session, featured, aliases, matrix):
+    r = session.get(SWEBENCH_URL, timeout=TIMEOUT)
     r.raise_for_status()
     data = r.json()
     boards = data.get("leaderboards", []) if isinstance(data, dict) else []
@@ -408,151 +484,26 @@ def fetch_swebench(featured, aliases, matrix):
     if updated == 0:
         cutoff = f"latest entry {latest_date}" if latest_date else "no entries"
         note = f"upstream {cutoff} predates featured models"
-    return updated, note
-
-
-def _choose_anchor_row(row, matrix):
-    cat = row.get("category", "")
-    name_low = row.get("benchmark", "").lower()
-    if "finance" in name_low or "accounting" in name_low:
-        preferred = "AA Finance & Accounting"
-    else:
-        preferred = CATEGORY_ANCHOR.get(cat, "AA Intelligence Index")
-    for candidate in (preferred, "AA Intelligence Index"):
-        key = candidate.lower()
-        if key in matrix and len(matrix[key]["scores"]) >= 4:
-            return matrix[key]
-    return None
-
-
-def _clamp(val, unit):
-    if unit == "%":
-        return max(0.0, min(100.0, val))
-    if unit == "Elo":
-        return max(0.0, val)
-    return max(0.0, val)
-
-
-def fill_missing_estimates(featured, matrix):
-    estimated_count = 0
-    for row in matrix.values():
-        missing = [m for m in featured if m not in row["scores"]]
-        if not missing:
-            continue
-        anchor_row = _choose_anchor_row(row, matrix)
-        if not anchor_row:
-            continue
-        anchor_name = anchor_row["benchmark"]
-        anchor_scores = anchor_row["scores"]
-
-        obs = [
-            (float(anchor_scores[m]), float(row["scores"][m]))
-            for m in featured
-            if m in row["scores"] and row["provenance"].get(m) in ("live", "snapshot") and m in anchor_scores
-        ]
-        if not obs:
-            continue
-
-        xs = [p[0] for p in obs]
-        ys = [p[1] for p in obs]
-        mean_x = sum(xs) / len(xs)
-        mean_y = sum(ys) / len(ys)
-        min_x, max_x = min(xs), max(xs)
-        var_x = sum((x - mean_x) ** 2 for x in xs) / len(xs)
-        var_y = sum((y - mean_y) ** 2 for y in ys) / len(ys)
-
-        def _make_predictor():
-            if len(obs) >= 5 and var_x > 1e-6:
-                cov_xy = sum((x - mean_x) * (y - mean_y) for x, y in obs) / len(obs)
-                r = cov_xy / math.sqrt(var_x * var_y) if var_y > 1e-6 else 0.0
-                if r > 0.15:
-                    # Ridge-damped OLS when we have strong observed coverage (n >= 5).
-                    lam = 0.08 * var_x
-                    slope = cov_xy / (var_x + lam)
-                    intercept = mean_y - slope * mean_x
-                    return (lambda x: intercept + slope * x), f"ridge OLS, r={r:.2f}"
-                return (
-                    (lambda x: mean_y * (0.75 + 0.25 * (x / mean_x)) if mean_x > 0 else mean_y),
-                    f"mean+anchor blend, r={r:.2f}",
-                )
-
-            if len(obs) >= 3 and var_x > 1e-6 and mean_x > 0 and mean_y > 0:
-                cov_xy = sum((x - mean_x) * (y - mean_y) for x, y in obs) / len(obs)
-                r = cov_xy / math.sqrt(var_x * var_y) if var_y > 1e-6 else 0.0
-                if r <= 0.15:
-                    return (
-                        lambda x: mean_y * (0.80 + 0.20 * (x / mean_x)),
-                        f"mean+anchor blend, r={r:.2f}",
-                    )
-                # For small observed subsets (n=3..4), use elasticity-clamped power-law scaling
-                # so extrapolating to weaker models stays realistic instead of collapsing to 0.
-                slope = cov_xy / (var_x + 0.25 * var_x)
-                raw_gamma = slope * (mean_x / mean_y)
-                if row["unit"] == "Elo":
-                    gamma = max(0.20, min(0.65, raw_gamma))
-                else:
-                    gamma = max(0.35, min(1.25, raw_gamma))
-                return (
-                    lambda x: mean_y * ((max(x, 1e-6) / mean_x) ** gamma),
-                    f"damped anchor curve (g={gamma:.2f}, r={r:.2f})",
-                )
-
-            if mean_x > 0:
-                if row["unit"] == "Elo":
-                    return (lambda x: mean_y * (0.55 + 0.45 * (x / mean_x))), "damped Elo ratio"
-                return (lambda x: mean_y * (x / mean_x)), "anchor ratio"
-            return (lambda _x: mean_y), "row mean"
-
-        predict, method = _make_predictor()
-
-        for m in missing:
-            ax = anchor_scores.get(m)
-            if not isinstance(ax, (int, float)):
-                est = mean_y
-            else:
-                est = predict(float(ax))
-            # Soft sanity guard for large-n OLS extrapolations well outside observed anchor range.
-            if len(obs) >= 5 and isinstance(ax, (int, float)) and ax < min_x and mean_y > 0 and est < 0.15 * min(ys):
-                est = min(ys) * (max(float(ax), 1e-6) / min_x)
-            est = _clamp(est, row["unit"])
-            note = f"Estimated from {anchor_name} ({method}, n={len(obs)})"
-            if upsert_cell(matrix, row, m, est, "estimated", note):
-                estimated_count += 1
-    return estimated_count
+    return updated, note, []
 
 
 def finalize_rows(featured, matrix):
     rows_out = []
-    totals = {"live": 0, "snapshot": 0, "estimated": 0}
+    totals = {"live": 0, "snapshot": 0}
 
-    # Order: AA indices first, then live/high-coverage Epoch rows, then curated/hybrid system cards.
+    # Order: AA indices first, then most complete rows, then by name.
     def sort_key(row):
         bm = row["benchmark"].lower()
         if bm.startswith("aa "):
-            return (0, bm)
-        live_cnt = sum(1 for v in row["provenance"].values() if v == "live")
-        snap_cnt = sum(1 for v in row["provenance"].values() if v == "snapshot")
-        if live_cnt >= 6:
-            return (1, -live_cnt, bm)
-        if snap_cnt > 0:
-            return (2, -(live_cnt + snap_cnt), bm)
-        return (3, -live_cnt, bm)
+            return (0, 0, bm)
+        return (1, -len(row["scores"]), bm)
 
     for row in sorted(matrix.values(), key=sort_key):
-        counts = {"live": 0, "snapshot": 0, "estimated": 0}
-        ordered_scores = {}
-        ordered_prov = {}
-        ordered_notes = {}
-        for m in featured:
-            if m in row["scores"]:
-                ordered_scores[m] = row["scores"][m]
-                st = row["provenance"].get(m, "snapshot")
-                ordered_prov[m] = st
-                counts[st] = counts.get(st, 0) + 1
-                totals[st] = totals.get(st, 0) + 1
-            if m in row["cell_notes"]:
-                ordered_notes[m] = row["cell_notes"][m]
-
+        models = [m for m in featured if m in row["scores"]]
+        if not models:
+            continue
+        for m in models:
+            totals[row["provenance"][m]] += 1
         rows_out.append({
             "benchmark": row["benchmark"],
             "category": row["category"],
@@ -560,142 +511,78 @@ def finalize_rows(featured, matrix):
             "url": row["url"],
             "unit": row["unit"],
             "higher_is_better": row["higher_is_better"],
-            "scores": ordered_scores,
-            "provenance": ordered_prov,
-            "cell_notes": ordered_notes,
-            "provenance_counts": counts,
+            "scores": {m: row["scores"][m] for m in models},
+            "provenance": {m: row["provenance"][m] for m in models},
+            "cell_notes": {m: row["cell_notes"][m] for m in models},
         })
 
     return rows_out, totals
 
 
+def write_json_atomic(path, payload):
+    """Write via a temp file so an interrupted run cannot leave truncated JSON behind."""
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    os.replace(tmp, path)
+
+
 def main():
     load_dotenv()
     featured, aliases, tier_priority = load_config()
+    previous_rows = load_previous_rows()
+    session = make_session()
     matrix = {}
     sources_status = []
 
-    # Tier 1: Verified snapshot layers (always superseded cell-by-cell by live fetches).
-    aa_snap_rows, aa_snap_cells = load_json_benchmarks(
-        AA_SNAPSHOT_PATH, "snapshot", "Verified AA snapshot (commit 9341653)", matrix, featured
+    # Tier 1: verified snapshots, superseded cell by cell by live data.
+    for name, path, prefix in (
+        ("Artificial Analysis Snapshot", AA_SNAPSHOT_PATH, "Verified AA snapshot"),
+        ("Verified / System Card Overrides", OVERRIDES_PATH, "Curated system-card snapshot"),
+    ):
+        n_rows, n_cells = load_json_benchmarks(path, "snapshot", prefix, matrix, featured)
+        sources_status.append({
+            "source": name, "ok": n_cells > 0, "rows": n_rows, "cells": n_cells, "tier": "snapshot", "note": "",
+        })
+
+    # Tier 2: live sources. If one fails, its last published scores are kept.
+    live_sources = (
+        ("Artificial Analysis API", "AA API",
+         lambda: fetch_artificial_analysis(session, featured, aliases, tier_priority, matrix)),
+        ("Epoch AI Benchmark Data", "Epoch AI", lambda: fetch_epoch_ai(session, featured, aliases, matrix)),
+        ("SWE-bench", "SWE-bench", lambda: fetch_swebench(session, featured, aliases, matrix)),
     )
-    sources_status.append({
-        "source": "Artificial Analysis Snapshot",
-        "ok": aa_snap_cells > 0,
-        "rows": aa_snap_rows,
-        "cells": aa_snap_cells,
-        "tier": "snapshot",
-        "note": "verified fallback from commit 9341653",
-    })
-
-    ov_rows, ov_cells = load_json_benchmarks(
-        OVERRIDES_PATH, "snapshot", "Curated system-card snapshot", matrix, featured
-    )
-    sources_status.append({
-        "source": "Verified / System Card Overrides",
-        "ok": ov_cells > 0,
-        "rows": ov_rows,
-        "cells": ov_cells,
-        "tier": "snapshot",
-        "note": "",
-    })
-
-    # Tier 2: Live public/API sources (upgrade snapshot cells to 'live' when available).
-    try:
-        n_aa, aa_note = fetch_artificial_analysis(featured, aliases, tier_priority, matrix)
-        sources_status.append({
-            "source": "Artificial Analysis API",
-            "ok": True,
-            "cells": n_aa,
-            "tier": "live",
-            "note": aa_note,
-        })
-        print(f"[OK] Artificial Analysis API: {n_aa} live cells ({aa_note})")
-    except Exception as e:
-        sources_status.append({
-            "source": "Artificial Analysis API",
-            "ok": False,
-            "cells": 0,
-            "tier": "live",
-            "error": str(e),
-        })
-        print(f"[WARN] Artificial Analysis API: {e}")
-
-    try:
-        n_epoch, epoch_note = fetch_epoch_ai(featured, aliases, matrix)
-        sources_status.append({
-            "source": "Epoch AI Benchmark Data",
-            "ok": True,
-            "cells": n_epoch,
-            "tier": "live",
-            "note": epoch_note,
-        })
-        print(f"[OK] Epoch AI: {n_epoch} live cells ({epoch_note})")
-    except Exception as e:
-        sources_status.append({
-            "source": "Epoch AI Benchmark Data",
-            "ok": False,
-            "cells": 0,
-            "tier": "live",
-            "error": str(e),
-        })
-        print(f"[WARN] Epoch AI: {e}")
-
-    try:
-        n_swe, swe_note = fetch_swebench(featured, aliases, matrix)
-        sources_status.append({
-            "source": "SWE-bench",
-            "ok": True,
-            "cells": n_swe,
-            "tier": "live",
-            "note": swe_note,
-        })
-        print(f"[OK] SWE-bench: {n_swe} live cells" + (f" ({swe_note})" if swe_note else ""))
-    except Exception as e:
-        sources_status.append({
-            "source": "SWE-bench",
-            "ok": False,
-            "cells": 0,
-            "tier": "live",
-            "error": str(e),
-        })
-        print(f"[WARN] SWE-bench: {e}")
-
-    # Tier 3: Deterministic calibrated estimation for any remaining unmeasured cells.
-    n_est = fill_missing_estimates(featured, matrix)
-    sources_status.append({
-        "source": "Anchor-Calibrated Estimates",
-        "ok": True,
-        "cells": n_est,
-        "tier": "estimated",
-        "note": "filled only where neither live nor verified snapshot scores exist",
-    })
-    print(f"[OK] Calibrated estimates: {n_est} cells")
+    for name, tag, fetch in live_sources:
+        status = {"source": name, "ok": True, "cells": 0, "tier": "live"}
+        try:
+            status["cells"], status["note"], unavailable = fetch()
+            print(f"[OK] {name}: {status['cells']} live cells" + (f" ({status['note']})" if status["note"] else ""))
+        except Exception as e:
+            unavailable = None  # Every benchmark from this source.
+            status.update(ok=False, error=str(e))
+            print(f"[WARN] {name}: {e}")
+        if unavailable is None or unavailable:
+            carried = carry_forward(previous_rows, matrix, featured, tag, unavailable)
+            status["carried_forward"] = carried
+            print(f"[INFO] {name}: kept {carried} previously published cells")
+        sources_status.append(status)
 
     rows_out, totals = finalize_rows(featured, matrix)
+    if not rows_out:
+        raise SystemExit("No benchmark scores collected; keeping the existing output")
     total_possible = len(rows_out) * len(featured)
     total_filled = sum(totals.values())
-    pct = round((total_filled / total_possible) * 100.0, 1) if total_possible else 0.0
+    pct = round((total_filled / total_possible) * 100.0, 1)
 
-    payload = {
+    write_json_atomic(OUT_PATH, {
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "models": featured,
-        "coverage": {
-            "filled": total_filled,
-            "total": total_possible,
-            "pct": pct,
-            "live": totals.get("live", 0),
-            "snapshot": totals.get("snapshot", 0),
-            "estimated": totals.get("estimated", 0),
-        },
+        "coverage": {"filled": total_filled, "total": total_possible, "pct": pct, **totals},
         "sources": sources_status,
         "rows": rows_out,
-    }
-    OUT_PATH.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    })
     print(
         f"Wrote {len(rows_out)} rows x {len(featured)} models -> {OUT_PATH} "
-        f"({total_filled}/{total_possible} = {pct}% | "
-        f"live={totals['live']}, snapshot={totals['snapshot']}, estimated={totals['estimated']})"
+        f"({total_filled}/{total_possible} = {pct}% | live={totals['live']}, snapshot={totals['snapshot']})"
     )
 
 
