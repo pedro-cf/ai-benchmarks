@@ -704,8 +704,9 @@ def family_progress(session, featured, aliases, families, rows):
     featured model, from the same sources. Only releases that raised the family's best are kept.
 
     Also returns {featured model: [[release date, name, {benchmark: score}], ...]}: every earlier model with
-    enough scores, on the rows that count, so the page can redo the chart for the benchmarks a filter leaves.
+    enough scores, except on model makers' rows, so the page can redo the chart for the benchmarks a filter leaves.
     """
+    independent = [r for r in rows if r["source"] not in MAKER_SOURCES]
     rows = [r for r in rows if counts_in_overall(r)]
     z = zipfile.ZipFile(io.BytesIO(session.get(EPOCH_ZIP_URL, timeout=45).content))
     listed = csv.DictReader(io.StringIO(z.read("epoch_capabilities_index/eci_scores.csv").decode("utf-8")))
@@ -751,7 +752,7 @@ def family_progress(session, featured, aliases, families, rows):
             if len(shared) < MIN_PAST_SCORES or value is None:
                 continue
             earlier.append([day, name, {r["benchmark"]: scores[r["benchmark"].lower()]
-                                        for r in rows if r["benchmark"].lower() in scores}])
+                                        for r in independent if r["benchmark"].lower() in scores}])
             if not steps or value > steps[-1][1]:
                 steps.append([day, value, name])
         progress[model] = steps + [[released_on, None, own_name]]

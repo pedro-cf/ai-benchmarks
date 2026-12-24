@@ -335,8 +335,8 @@
             </ul>
             <h3>Overall</h3>
             <p>How often a model beats the others on the benchmarks they share. 75% means it wins about three out of four comparisons, however narrowly. It is less certain for models with many blanks.</p>
-            <p>With a filter on, Overall and the chart use only the benchmarks shown. Models with fewer than 3 counted scores there are left out.</p>
-            <p>Not counted: benchmarks published by Anthropic, which makes two of these models, and Artificial Analysis indices other than the Intelligence Index, which reuse the same tests.</p>
+            <p>With a filter on, Overall and the chart use only the benchmarks shown. With only one or two, a single result decides a lot.</p>
+            <p>Not counted: benchmarks published by Anthropic, which makes two of these models, and Artificial Analysis indices other than the Intelligence Index, which reuse the same tests. Those indices do count when a filter leaves nothing else.</p>
             <h3>Chart</h3>
             <p>Overall by release date, one line per model family. Each dot is a release that raised the family’s best. Older models are scored against today’s.</p>
             <h3>Sources</h3>
@@ -369,7 +369,7 @@
 
     <div class="toolbar">
       <input class="control" type="search" id="search" aria-label="Search benchmarks" placeholder="Search benchmarks" />
-      <select class="control" id="tagFilter" aria-label="Tag"><option value="">All tags</option></select>
+      <select class="control" id="tagFilter" aria-label="Category"><option value="">All categories</option></select>
       <label class="toggle" title="Show only benchmarks with a score for every model"><input type="checkbox" role="switch" id="completeOnly">Hide incomplete</label>
       <button id="resetBtn" class="clear" type="button" hidden>Clear filters</button>
       <div class="actions">
@@ -487,7 +487,7 @@
     }
 
     // ---- Overall for the current filters ----
-    const MIN_SCORES = 3;  // With fewer counted scores in a filter, a win rate says too little.
+    const MIN_PAST = 3;  // Older models need this many scores in a filter (or all of them), so one lucky result does not bend a line.
 
     // The same calculation as win_rate in scripts/fetch.py. `get` returns the model's score in a row, or null.
     function winRate(rows, get, opponents) {
@@ -508,7 +508,7 @@
 
     // Sets OVERALL and LINES from the rows that are shown. With every counted row shown, the published values are used.
     function updateOverall(shown) {
-      const rows = shown.filter(r => r.counts_in_overall);
+      let rows = shown.filter(r => r.counts_in_overall);
       const line = (m, steps) => ({ i: FEATURED.indexOf(m), color: seriesColor(FEATURED.indexOf(m)), steps });
       const step = ([day, v, name]) => ({ time: Date.parse(day), v, name });
       if (!PUBLISHED || rows.length === ROWS.filter(r => r.counts_in_overall).length) {
@@ -516,8 +516,9 @@
         LINES = FEATURED.filter(m => PROGRESS[m]?.length).map(m => line(m, PROGRESS[m].map(step)));
         return;
       }
-      const enough = get => rows.filter(r => get(r) !== null).length >= MIN_SCORES;
-      const compared = FEATURED.filter(m => enough(r => score(r, m)));
+      // The specialized Artificial Analysis indices only overlap with rows that count, so alone they can be used.
+      if (!rows.length) rows = shown.filter(r => r.benchmark.startsWith("AA "));
+      const compared = FEATURED.filter(m => rows.some(r => score(r, m) !== null));
       OVERALL = { scores: {} };
       LINES = [];
       for (const m of compared) {
@@ -530,7 +531,8 @@
         const steps = [];
         for (const [day, name, scores] of RELEASES[m] || []) {
           const get = r => scores[r.benchmark] ?? null;
-          const v = enough(get) ? winRate(rows, get, opponents) : null;
+          const enough = rows.filter(r => get(r) !== null).length >= Math.min(MIN_PAST, rows.length);
+          const v = enough ? winRate(rows, get, opponents) : null;
           if (v !== null && (!steps.length || v > steps.at(-1)[1])) steps.push([day, v, name]);
         }
         const [day, , name] = PROGRESS[m].at(-1);
@@ -815,7 +817,7 @@
         if (v === null) return "<td></td>";
         return `<td${v === best ? ' class="best"' : ""}>${esc(fmt(v, "%"))}</td>`;
       }).join("");
-      const sub = Object.keys(OVERALL.scores).length ? "Average win rate vs. each other model" : "Too few of these benchmarks count";
+      const sub = Object.keys(OVERALL.scores).length ? "Average win rate vs. each other model" : "No counted benchmarks to compare";
       return `
         <tr class="overall">
           <th class="bench" scope="row"><span class="name">Overall</span><span class="sub">${sub}</span></th>
@@ -827,7 +829,7 @@
     function readUrl() {
       const params = new URLSearchParams(location.search);
       els.search.value = params.get("q") || "";
-      els.tagFilter.value = params.get("tag") || "";
+      els.tagFilter.value = params.get("category") || params.get("tag") || "";
       if (els.tagFilter.selectedIndex < 0) els.tagFilter.value = "";
       els.completeOnly.checked = params.get("complete") === "1";
     }
@@ -835,7 +837,7 @@
     function writeUrl() {
       const params = new URLSearchParams();
       if (els.search.value) params.set("q", els.search.value);
-      if (els.tagFilter.value) params.set("tag", els.tagFilter.value);
+      if (els.tagFilter.value) params.set("category", els.tagFilter.value);
       if (els.completeOnly.checked) params.set("complete", "1");
       const query = params.toString();
       history.replaceState(null, "", location.pathname + (query ? `?${query}` : "") + location.hash);
@@ -880,7 +882,7 @@
 
     function exportCsv() {
       const lines = [
-        ["Benchmark", "Tags", "Source", "Link", "Unit", ...MODELS],
+        ["Benchmark", "Categories", "Source", "Link", "Unit", ...MODELS],
         ...(OVERALL ? [["Overall", "Average win rate", "", "", "%", ...MODELS.map(m => score(OVERALL, m))]] : []),
         ...getFiltered().map(r => [r.benchmark, tagsOf(r).join("; "), r.source, r.url, r.unit, ...MODELS.map(m => score(r, m))]),
       ].map(cols => cols.map(csvCell).join(","));
@@ -906,7 +908,7 @@
 
         const counts = new Map();
         ROWS.forEach(r => tagsOf(r).forEach(t => counts.set(t, (counts.get(t) || 0) + 1)));
-        els.tagFilter.innerHTML = `<option value="">All tags</option>` + [...counts.keys()].sort()
+        els.tagFilter.innerHTML = `<option value="">All categories</option>` + [...counts.keys()].sort()
           .map(t => `<option value="${esc(t)}">${esc(t)} (${counts.get(t)})</option>`).join("");
 
         readUrl();
