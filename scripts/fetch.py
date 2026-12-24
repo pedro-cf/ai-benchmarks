@@ -281,7 +281,7 @@ def load_previous():
     try:
         data = json.loads(OUT_PATH.read_text(encoding="utf-8"))
         rows = [r for r in data.get("rows", []) if isinstance(r, dict) and r.get("benchmark")]
-        return rows, {s["source"]: s for s in data.get("sources", [])}, data.get("progress") or {}
+        return rows, {s["source"]: s for s in data.get("sources", [])}, data
     except FileNotFoundError:
         return [], {}, {}
     except (OSError, ValueError, AttributeError, KeyError, TypeError) as e:
@@ -702,6 +702,9 @@ def family_progress(session, featured, aliases, families, rows):
 
     Earlier models of the same family get the Overall calculation against the same opponents as the
     featured model, from the same sources. Only releases that raised the family's best are kept.
+
+    Also returns {featured model: [[release date, name, {benchmark: score}], ...]}: every earlier model with
+    enough scores, on the rows that count, so the page can redo the chart for the benchmarks a filter leaves.
     """
     rows = [r for r in rows if counts_in_overall(r)]
     z = zipfile.ZipFile(io.BytesIO(session.get(EPOCH_ZIP_URL, timeout=45).content))
@@ -735,9 +738,9 @@ def family_progress(session, featured, aliases, families, rows):
         fetch_artificial_analysis(session, list(past), names, efforts, matrix, [])
     past_rows = list(matrix.values())
 
-    progress = {}
+    progress, releases = {}, {}
     for model, (released_on, own_name) in released.items():
-        steps = []
+        steps, earlier = [], []
         for name, (day, family) in past.items():
             if family != model or day >= released_on:
                 continue
@@ -745,10 +748,15 @@ def family_progress(session, featured, aliases, families, rows):
             # Artificial Analysis' indices do not count: one source alone is too little evidence.
             shared = [r for r in rows if r["benchmark"].lower() in scores and not r["benchmark"].startswith("AA ")]
             value = win_rate(rows, scores, [o for o in featured if o != model])
-            if len(shared) >= MIN_PAST_SCORES and value is not None and (not steps or value > steps[-1][1]):
+            if len(shared) < MIN_PAST_SCORES or value is None:
+                continue
+            earlier.append([day, name, {r["benchmark"]: scores[r["benchmark"].lower()]
+                                        for r in rows if r["benchmark"].lower() in scores}])
+            if not steps or value > steps[-1][1]:
                 steps.append([day, value, name])
         progress[model] = steps + [[released_on, None, own_name]]
-    return progress
+        releases[model] = earlier
+    return progress, releases
 
 
 def finalize_rows(featured, matrix, info):
@@ -777,6 +785,7 @@ def finalize_rows(featured, matrix, info):
             "url": meta["url"],
             "unit": row["unit"],
             "higher_is_better": row["higher_is_better"],
+            "counts_in_overall": counts_in_overall(row),
             "scores": {m: row["scores"][m] for m in models},
             "provenance": {m: row["provenance"][m] for m in models},
             "cell_notes": {m: row["cell_notes"][m] for m in models},
@@ -837,7 +846,7 @@ def main():
     load_dotenv()
     featured, aliases, tier_priority, links, families = load_config()
     info = load_benchmark_info()
-    previous_rows, previous_sources, previous_progress = load_previous()
+    previous_rows, previous_sources, previous = load_previous()
     now = datetime.now(timezone.utc)
     alerts = []
     session = CachedSession(make_session())
@@ -907,10 +916,10 @@ def main():
     if overall:
         update_history(overall, now.strftime("%Y-%m-%d"))
     try:
-        progress = family_progress(session, featured, aliases, families, rows_out)
+        progress, releases = family_progress(session, featured, aliases, families, rows_out)
         print(f"[OK] Chart: {sum(map(len, progress.values()))} releases")
     except Exception as e:  # The chart must not cost the table its update.
-        progress = previous_progress
+        progress, releases = previous.get("progress") or {}, previous.get("releases") or {}
         print(f"[WARN] Chart: {e!r}; keeping the previous one")
     # A line always ends on the featured model's current Overall.
     progress = {m: progress[m][:-1] + [[progress[m][-1][0], overall[m], progress[m][-1][2]]]
@@ -923,6 +932,7 @@ def main():
         "sources": sources_status,
         "overall": overall,
         "progress": progress,
+        "releases": {m: releases[m] for m in featured if releases.get(m)},
         "rows": rows_out,
     })
     print(

@@ -334,7 +334,8 @@
               <li>Small gaps mean little: test settings differ, and some scores are reported by the models’ makers.</li>
             </ul>
             <h3>Overall</h3>
-            <p>How often a model beats the others on the benchmarks they share. 75% means it wins about three out of four comparisons, however narrowly. It is less certain for models with many blanks, and filters don’t change it.</p>
+            <p>How often a model beats the others on the benchmarks they share. 75% means it wins about three out of four comparisons, however narrowly. It is less certain for models with many blanks.</p>
+            <p>With a filter on, Overall and the chart use only the benchmarks shown. Models with fewer than 3 counted scores there are left out.</p>
             <p>Not counted: benchmarks published by Anthropic, which makes two of these models, and Artificial Analysis indices other than the Intelligence Index, which reuse the same tests.</p>
             <h3>Chart</h3>
             <p>Overall by release date, one line per model family. Each dot is a release that raised the family’s best. Older models are scored against today’s.</p>
@@ -389,7 +390,8 @@
     let MODELS = [];
     let MODEL_LINKS = {};
     let ROWS = [];
-    let OVERALL = null;
+    let OVERALL = null;    // The Overall row as shown, for the current filters
+    let PUBLISHED = null;  // The Overall row for all benchmarks
 
     const $ = id => document.getElementById(id);
     const els = {
@@ -483,7 +485,61 @@
       return i < 8 ? `var(--s${i + 1})` : "var(--muted)";
     }
 
+    // ---- Overall for the current filters ----
+    const MIN_SCORES = 3;  // With fewer counted scores in a filter, a win rate says too little.
+
+    // The same calculation as win_rate in scripts/fetch.py. `get` returns the model's score in a row, or null.
+    function winRate(rows, get, opponents) {
+      let total = 0;
+      for (const other of opponents) {
+        let wins = 0, shared = 0;
+        for (const row of rows) {
+          const a = get(row), b = score(row, other);
+          if (a === null || b === null) continue;
+          shared++;
+          wins += a === b ? 0.5 : (a > b) === (row.higher_is_better !== false) ? 1 : 0;
+        }
+        if (!shared) return null;
+        total += wins / shared;
+      }
+      return opponents.length ? Math.round(1000 * total / opponents.length) / 10 : null;
+    }
+
+    // Sets OVERALL and LINES from the rows that are shown. With every counted row shown, the published values are used.
+    function updateOverall(shown) {
+      const rows = shown.filter(r => r.counts_in_overall);
+      const line = (m, steps) => ({ i: MODELS.indexOf(m), color: seriesColor(MODELS.indexOf(m)), steps });
+      const step = ([day, v, name]) => ({ time: Date.parse(day), v, name });
+      if (!PUBLISHED || rows.length === ROWS.filter(r => r.counts_in_overall).length) {
+        OVERALL = PUBLISHED;
+        LINES = MODELS.filter(m => PROGRESS[m]?.length).map(m => line(m, PROGRESS[m].map(step)));
+        return;
+      }
+      const enough = get => rows.filter(r => get(r) !== null).length >= MIN_SCORES;
+      const compared = MODELS.filter(m => enough(r => score(r, m)));
+      OVERALL = { scores: {} };
+      LINES = [];
+      for (const m of compared) {
+        const opponents = compared.filter(o => o !== m);
+        const own = winRate(rows, r => score(r, m), opponents);
+        if (own === null) continue;
+        OVERALL.scores[m] = own;
+        if (!PROGRESS[m]?.length) continue;
+        // Like the full chart: only releases that raised the family's best, ending on the Overall row.
+        const steps = [];
+        for (const [day, name, scores] of RELEASES[m] || []) {
+          const get = r => scores[r.benchmark] ?? null;
+          const v = enough(get) ? winRate(rows, get, opponents) : null;
+          if (v !== null && (!steps.length || v > steps.at(-1)[1])) steps.push([day, v, name]);
+        }
+        const [day, , name] = PROGRESS[m].at(-1);
+        LINES.push(line(m, [...steps, [day, own, name]].map(step)));
+      }
+    }
+
     // ---- Overall over time ----
+    let PROGRESS = {};  // Per model: [[release date, win rate, name], ...] for all benchmarks
+    let RELEASES = {};  // Per model: [[release date, name, scores], ...], its family's earlier models
     let LINES = [];  // Per model: { i, color, steps: [{ time, v, name }] }, oldest first
     let END = 0;
     const START = Date.parse("2026-01-01");
@@ -499,12 +555,10 @@
     }
 
     function loadChart(data) {
-      const progress = data.progress || {};
       END = Date.parse(data.updated_at.slice(0, 10));
-      LINES = MODELS.map((m, i) => ({ i, color: seriesColor(i), steps: (progress[m] || []).map(([day, v, name]) => ({ time: Date.parse(day), v, name })) }))
-        .filter(l => l.steps.length);
-      $("chart").hidden = !LINES.length;
-      if (!LINES.length) return;
+      const any = MODELS.some(m => PROGRESS[m]?.length);
+      $("chart").hidden = !any;
+      if (!any) return;
       const options = [[91, "3M"], [182, "6M"], [365, "1Y"]].filter(([days]) => (END - START) / DAY > days);
       $("ranges").replaceChildren(...[...options, [Infinity, "All"]].map(([days, label]) => {
         const b = document.createElement("button");
@@ -593,6 +647,7 @@
       let current = t1;
       // Every family's best released model on that day, best first.
       function show(time) {
+        if (!LINES.length) return;
         current = Math.max(t0, Math.min(t1, time));
         const px = x(current);
         cross.setAttribute("x1", px);
@@ -691,7 +746,8 @@
       ctx.fillStyle = color("--surface");
       ctx.fillRect(0, 0, W, H);
       text("AI Model Benchmarks", pad, 52, "700 26px", color("--text"));
-      text("Overall: average win rate vs. each other model", pad, 78, "400 15px", color("--muted"));
+      const filters = [els.tagFilter.value, els.search.value.trim() && `“${els.search.value.trim()}”`, els.completeOnly.checked && "complete rows only"].filter(Boolean);
+      text(`Overall${filters.length ? ` (${filters.join(", ")})` : ""}: average win rate vs. each other model`, pad, 78, "400 15px", color("--muted"));
       MODELS.forEach((m, i) => {
         const x = pad + i % perRow * (W - 2 * pad) / perRow, y = 112 + Math.floor(i / perRow) * 26;
         ctx.fillStyle = color(i < 8 ? `--s${i + 1}` : "--muted");
@@ -740,16 +796,21 @@
 
     function renderHead() {
       const names = `<tr><th class="bench" scope="col">Benchmarks<span class="count" id="count" aria-live="polite"></span></th>${MODELS.map((m, i) => `<th scope="col" data-series style="--series: ${seriesColor(i)}">${linked(m, MODEL_LINKS[m])}</th>`).join("")}</tr>`;
-      if (!OVERALL) return names;
+      return names + renderOverall();
+    }
+
+    function renderOverall() {
+      if (!OVERALL) return "";
       const best = bestScore(OVERALL);
       const cells = MODELS.map(m => {
         const v = score(OVERALL, m);
         if (v === null) return "<td></td>";
         return `<td${v === best ? ' class="best"' : ""}>${esc(fmt(v, "%"))}</td>`;
       }).join("");
-      return `${names}
+      const sub = Object.keys(OVERALL.scores).length ? "Average win rate vs. each other model" : "Too few of these benchmarks count";
+      return `
         <tr class="overall">
-          <th class="bench" scope="row"><span class="name">Overall</span><span class="sub">Average win rate vs. each other model</span></th>
+          <th class="bench" scope="row"><span class="name">Overall</span><span class="sub">${sub}</span></th>
           ${cells}
         </tr>`;
     }
@@ -780,6 +841,10 @@
       els.tbody.innerHTML = filtered.length
         ? filtered.map(renderRow).join("")
         : `<tr><td class="empty" colspan="${MODELS.length + 1}">No benchmarks match these filters.</td></tr>`;
+      updateOverall(filtered);
+      const row = els.thead.querySelector(".overall");
+      if (row) row.outerHTML = renderOverall();
+      if (END) drawChart();
     }
 
     function resetFilters() {
@@ -821,7 +886,9 @@
         ROWS = (Array.isArray(data.rows) ? data.rows : []).filter(r => MODELS.some(m => score(r, m) !== null));
 
         els.meta.textContent = `Last updated: ${fmtUtc(data.updated_at)}`;
-        OVERALL = MODELS.some(m => score({ scores: data.overall }, m) !== null) ? { scores: data.overall } : null;
+        OVERALL = PUBLISHED = MODELS.some(m => score({ scores: data.overall }, m) !== null) ? { scores: data.overall } : null;
+        PROGRESS = data.progress || {};
+        RELEASES = data.releases || {};
         document.documentElement.style.setProperty("--models", MODELS.length);
         els.thead.innerHTML = renderHead();
 

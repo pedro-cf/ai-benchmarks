@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T12:34:19Z",
+  "updated_at": "2026-12-24T12:39:14Z",
   "models": [
     "Opus 5.6",
     "Fable 5.2",
@@ -315,6 +315,1043 @@
       ]
     ]
   },
+  "releases": {
+    "Opus 5.6": [
+      [
+        "2025-08-05",
+        "Claude Opus 4.1",
+        {
+          "Arena Text": 1419,
+          "Arena WebDev": 1391,
+          "FrontierMath Tier 4 v2": 2.4,
+          "FrontierMath Tiers 1-3 v2": 12.6,
+          "GPQA Diamond": 77.3,
+          "ALE-Bench": 675,
+          "OTIS Mock AIME 2024-2025": 68.9,
+          "Mystery Game Puzzles": 21.0
+        }
+      ],
+      [
+        "2025-11-24",
+        "Claude Opus 4.5",
+        {
+          "Arena Text": 1451,
+          "Arena WebDev": 1494,
+          "ARC-AGI-2": 37.6,
+          "FrontierMath Tier 4 v2": 4.9,
+          "FrontierMath Tiers 1-3 v2": 34.4,
+          "GPQA Diamond": 86.0,
+          "SimpleQA Verified": 45.7,
+          "MirrorCode": 18.9,
+          "ALE-Bench": 1025,
+          "OTIS Mock AIME 2024-2025": 86.1,
+          "Chess Puzzles": 14.0,
+          "Mystery Game Puzzles": 22.0,
+          "Furniture Assembly": 28.3
+        }
+      ],
+      [
+        "2026-02-05",
+        "Claude Opus 4.6",
+        {
+          "Arena Text": 1502,
+          "Arena WebDev": 1546,
+          "ARC-AGI-2": 69.2,
+          "FrontierMath Tier 4 v2": 26.8,
+          "FrontierMath Tiers 1-3 v2": 66.0,
+          "GPQA Diamond": 90.5,
+          "APEX-Agents": 46.3,
+          "SimpleQA Verified": 47.0,
+          "MirrorCode": 33.3,
+          "ALE-Bench": 996,
+          "OTIS Mock AIME 2024-2025": 94.4,
+          "Chess Puzzles": 21.0,
+          "Mystery Game Puzzles": 25.0,
+          "Furniture Assembly": 28.3
+        }
+      ],
+      [
+        "2026-04-16",
+        "Claude Opus 4.7",
+        {
+          "Arena Text": 1490,
+          "Arena WebDev": 1557,
+          "ARC-AGI-2": 75.8,
+          "FrontierMath Tier 4 v2": 31.7,
+          "FrontierMath Tiers 1-3 v2": 70.2,
+          "GPQA Diamond": 90.2,
+          "APEX-Agents": 49.2,
+          "SimpleQA Verified": 51.7,
+          "MirrorCode": 43.3,
+          "ALE-Bench": 1323,
+          "OTIS Mock AIME 2024-2025": 97.8,
+          "Chess Puzzles": 41.0,
+          "Mystery Game Puzzles": 28.0,
+          "Furniture Assembly": 33.3
+        }
+      ],
+      [
+        "2026-05-28",
+        "Claude Opus 4.8",
+        {
+          "Arena Text": 1462,
+          "Terminal-Bench 4.1": 23.6,
+          "Arena WebDev": 1556,
+          "ARC-AGI-2": 72.1,
+          "FrontierMath Tier 4 v2": 56.1,
+          "FrontierMath Tiers 1-3 v2": 80.0,
+          "GPQA Diamond": 91.0,
+          "APEX-Agents": 48.9,
+          "SimpleQA Verified": 53.0,
+          "MirrorCode": 65.6,
+          "ALE-Bench": 1564,
+          "OTIS Mock AIME 2024-2025": 98.3,
+          "Chess Puzzles": 52.0,
+          "Mystery Game Puzzles": 36.0,
+          "Furniture Assembly": 42.5
+        }
+      ],
+      [
+        "2026-07-24",
+        "Claude Opus 5",
+        {
+          "Arena Text": 1506,
+          "Terminal-Bench 4.1": 53.3,
+          "FrontierSWE": 52.0,
+          "Arena WebDev": 1692,
+          "ARC-AGI-2": 90.4,
+          "FrontierMath Tier 4 v2": 73.2,
+          "FrontierMath Tiers 1-3 v2": 85.6,
+          "GPQA Diamond": 93.9,
+          "CritPt v2": 71.4,
+          "APEX-Agents": 65.8,
+          "SimpleQA Verified": 59.9,
+          "MirrorCode": 87.8,
+          "ALE-Bench": 2165,
+          "OTIS Mock AIME 2024-2025": 98.9,
+          "Chess Puzzles": 43.0,
+          "Mystery Game Puzzles": 59.0,
+          "Furniture Assembly": 60.8
+        }
+      ],
+      [
+        "2026-09-22",
+        "Claude Opus 5.5",
+        {
+          "AA Intelligence Index": 55,
+          "Arena Text": 1510,
+          "Terminal-Bench 4.1": 65.8,
+          "FrontierSWE": 62.3,
+          "CursorBench 4.1": 58.1,
+          "Arena WebDev": 1820,
+          "ARC-AGI-2": 93.3,
+          "FrontierMath Tier 4 v2": 95.0,
+          "FrontierMath Tiers 1-3 v2": 91.2,
+          "GPQA Diamond": 90.6,
+          "CritPt v2": 81.7,
+          "APEX-Agents": 73.5,
+          "SimpleQA Verified": 72.2,
+          "GDP.pdf": 48.8,
+          "MirrorCode": 95.6,
+          "ALE-Bench": 2147,
+          "OTIS Mock AIME 2024-2025": 100.0,
+          "Chess Puzzles": 67.0,
+          "Mystery Game Puzzles": 71.0,
+          "Furniture Assembly": 83.3
+        }
+      ]
+    ],
+    "Fable 5.2": [
+      [
+        "2026-06-09",
+        "Claude Fable 5",
+        {
+          "Arena Text": 1492,
+          "Terminal-Bench 4.1": 44.9,
+          "FrontierSWE": 47.0,
+          "Arena WebDev": 1625,
+          "ARC-AGI-2": 89.2,
+          "FrontierMath Tier 4 v2": 90.2,
+          "FrontierMath Tiers 1-3 v2": 87.0,
+          "GPQA Diamond": 85.9,
+          "APEX-Agents": 63.6,
+          "SimpleQA Verified": 70.7,
+          "MirrorCode": 70.0,
+          "ALE-Bench": 2041,
+          "OTIS Mock AIME 2024-2025": 100.0,
+          "Chess Puzzles": 47.0,
+          "Mystery Game Puzzles": 52.0,
+          "Furniture Assembly": 35.8
+        }
+      ],
+      [
+        "2026-09-01",
+        "Claude Fable 5.1",
+        {
+          "Arena Text": 1511,
+          "Terminal-Bench 4.1": 57.6,
+          "FrontierSWE": 56.3,
+          "Arena WebDev": 1742,
+          "ARC-AGI-2": 90.0,
+          "FrontierMath Tier 4 v2": 87.8,
+          "FrontierMath Tiers 1-3 v2": 90.2,
+          "CritPt v2": 77.7,
+          "APEX-Agents": 68.6,
+          "SimpleQA Verified": 70.8,
+          "GDP.pdf": 49.4,
+          "MirrorCode": 93.3,
+          "ALE-Bench": 2143,
+          "OTIS Mock AIME 2024-2025": 100.0,
+          "Chess Puzzles": 48.0,
+          "Mystery Game Puzzles": 58.0,
+          "Furniture Assembly": 70.0
+        }
+      ]
+    ],
+    "GPT-6.3 Astra": [
+      [
+        "2024-07-18",
+        "GPT-4o mini",
+        {
+          "Arena Text": 1286,
+          "ARC-AGI-2": 0.0,
+          "FrontierMath Tiers 1-3 v2": 0.7,
+          "GPQA Diamond": 37.7,
+          "SimpleQA Verified": 8.3,
+          "OTIS Mock AIME 2024-2025": 6.9,
+          "Chess Puzzles": 3.0,
+          "Mystery Game Puzzles": 12.0
+        }
+      ],
+      [
+        "2025-04-14",
+        "GPT-4.1",
+        {
+          "Arena Text": 1383,
+          "ARC-AGI-2": 0.4,
+          "FrontierMath Tiers 1-3 v2": 6.0,
+          "GPQA Diamond": 66.9,
+          "SimpleQA Verified": 31.1,
+          "ALE-Bench": 558,
+          "OTIS Mock AIME 2024-2025": 38.3,
+          "Chess Puzzles": 11.0
+        }
+      ],
+      [
+        "2025-04-14",
+        "GPT-4.1 mini",
+        {
+          "Arena Text": 1341,
+          "ARC-AGI-2": 0.0,
+          "FrontierMath Tiers 1-3 v2": 6.7,
+          "GPQA Diamond": 65.8,
+          "SimpleQA Verified": 12.7,
+          "OTIS Mock AIME 2024-2025": 44.7,
+          "Chess Puzzles": 1.0,
+          "Mystery Game Puzzles": 7.0
+        }
+      ],
+      [
+        "2025-08-07",
+        "GPT-5",
+        {
+          "Arena Text": 1406,
+          "Arena WebDev": 1418,
+          "ARC-AGI-2": 9.9,
+          "FrontierMath Tier 4 v2": 22.0,
+          "FrontierMath Tiers 1-3 v2": 55.4,
+          "GPQA Diamond": 86.2,
+          "CritPt v2": 28.9,
+          "SimpleQA Verified": 50.1,
+          "MirrorCode": 4.4,
+          "ALE-Bench": 1162,
+          "OTIS Mock AIME 2024-2025": 91.4,
+          "Chess Puzzles": 36.0,
+          "Mystery Game Puzzles": 23.0
+        }
+      ],
+      [
+        "2025-08-07",
+        "GPT-5 mini",
+        {
+          "Arena Text": 1374,
+          "ARC-AGI-2": 4.4,
+          "FrontierMath Tier 4 v2": 12.2,
+          "FrontierMath Tiers 1-3 v2": 46.7,
+          "GPQA Diamond": 75.0,
+          "SimpleQA Verified": 21.6,
+          "ALE-Bench": 800,
+          "OTIS Mock AIME 2024-2025": 86.7,
+          "Chess Puzzles": 24.0,
+          "Mystery Game Puzzles": 10.0
+        }
+      ],
+      [
+        "2025-08-07",
+        "GPT-5 nano",
+        {
+          "Arena Text": 1320,
+          "ARC-AGI-2": 2.6,
+          "FrontierMath Tier 4 v2": 2.4,
+          "FrontierMath Tiers 1-3 v2": 20.0,
+          "GPQA Diamond": 69.4,
+          "SimpleQA Verified": 11.7,
+          "ALE-Bench": 719,
+          "OTIS Mock AIME 2024-2025": 81.1,
+          "Chess Puzzles": 22.0,
+          "Mystery Game Puzzles": 9.0
+        }
+      ],
+      [
+        "2025-11-13",
+        "GPT-5.1",
+        {
+          "Arena Text": 1442,
+          "Arena WebDev": 1397,
+          "ARC-AGI-2": 17.6,
+          "GPQA Diamond": 87.6,
+          "SimpleQA Verified": 48.0,
+          "ALE-Bench": 1192,
+          "OTIS Mock AIME 2024-2025": 88.6,
+          "Chess Puzzles": 42.0,
+          "Mystery Game Puzzles": 19.0
+        }
+      ],
+      [
+        "2025-12-11",
+        "GPT-5.2",
+        {
+          "Arena Text": 1416,
+          "Arena WebDev": 1419,
+          "ARC-AGI-2": 52.9,
+          "FrontierMath Tier 4 v2": 31.7,
+          "FrontierMath Tiers 1-3 v2": 67.4,
+          "GPQA Diamond": 91.4,
+          "SimpleQA Verified": 37.1,
+          "MirrorCode": 32.2,
+          "ALE-Bench": 1294,
+          "OTIS Mock AIME 2024-2025": 96.1,
+          "Chess Puzzles": 48.0,
+          "Mystery Game Puzzles": 23.0,
+          "Furniture Assembly": 38.3
+        }
+      ],
+      [
+        "2026-03-05",
+        "GPT-5.4",
+        {
+          "Arena Text": 1469,
+          "Arena WebDev": 1462,
+          "ARC-AGI-2": 74.0,
+          "FrontierMath Tier 4 v2": 49.0,
+          "FrontierMath Tiers 1-3 v2": 78.6,
+          "GPQA Diamond": 93.3,
+          "APEX-Agents": 52.4,
+          "SimpleQA Verified": 45.1,
+          "MirrorCode": 23.3,
+          "ALE-Bench": 1607,
+          "OTIS Mock AIME 2024-2025": 97.8,
+          "Chess Puzzles": 48.0,
+          "Mystery Game Puzzles": 37.0,
+          "Furniture Assembly": 37.5
+        }
+      ],
+      [
+        "2026-03-17",
+        "GPT-5.4 Mini",
+        {
+          "Arena Text": 1412,
+          "Terminal-Bench 4.1": 1.8,
+          "Arena WebDev": 1398,
+          "ARC-AGI-2": 18.9,
+          "FrontierMath Tier 4 v2": 9.8,
+          "FrontierMath Tiers 1-3 v2": 51.2,
+          "GPQA Diamond": 86.9,
+          "SimpleQA Verified": 29.4,
+          "ALE-Bench": 1189,
+          "OTIS Mock AIME 2024-2025": 88.9,
+          "Chess Puzzles": 23.0,
+          "Mystery Game Puzzles": 11.0
+        }
+      ],
+      [
+        "2026-03-17",
+        "GPT-5.4 Nano",
+        {
+          "Arena Text": 1372,
+          "ARC-AGI-2": 5.7,
+          "FrontierMath Tier 4 v2": 12.2,
+          "FrontierMath Tiers 1-3 v2": 44.9,
+          "GPQA Diamond": 78.5,
+          "SimpleQA Verified": 11.7,
+          "ALE-Bench": 1005,
+          "OTIS Mock AIME 2024-2025": 87.8,
+          "Chess Puzzles": 45.0,
+          "Mystery Game Puzzles": 9.0
+        }
+      ],
+      [
+        "2026-04-23",
+        "GPT-5.5",
+        {
+          "Arena Text": 1471,
+          "Arena WebDev": 1512,
+          "ARC-AGI-2": 85.0,
+          "FrontierMath Tier 4 v2": 72.5,
+          "FrontierMath Tiers 1-3 v2": 85.3,
+          "GPQA Diamond": 94.0,
+          "APEX-Agents": 55.1,
+          "SimpleQA Verified": 63.0,
+          "MirrorCode": 23.3,
+          "ALE-Bench": 1943,
+          "OTIS Mock AIME 2024-2025": 100.0,
+          "Chess Puzzles": 63.0,
+          "Mystery Game Puzzles": 56.0,
+          "Furniture Assembly": 44.2
+        }
+      ],
+      [
+        "2026-07-09",
+        "GPT-5.6 Sol",
+        {
+          "Arena Text": 1457,
+          "Terminal-Bench 4.1": 38.5,
+          "FrontierSWE": 32.2,
+          "CursorBench 4.1": 40.9,
+          "Arena WebDev": 1615,
+          "ARC-AGI-2": 92.5,
+          "FrontierMath Tier 4 v2": 82.9,
+          "FrontierMath Tiers 1-3 v2": 89.1,
+          "GPQA Diamond": 93.5,
+          "CritPt v2": 77.1,
+          "APEX-Agents": 51.4,
+          "SimpleQA Verified": 69.7,
+          "MirrorCode": 55.6,
+          "ALE-Bench": 2177,
+          "OTIS Mock AIME 2024-2025": 100.0,
+          "Chess Puzzles": 68.0,
+          "Mystery Game Puzzles": 58.0,
+          "Furniture Assembly": 56.7
+        }
+      ],
+      [
+        "2026-07-09",
+        "GPT-5.6 Terra",
+        {
+          "Arena Text": 1449,
+          "Terminal-Bench 4.1": 21.5,
+          "Arena WebDev": 1521,
+          "ARC-AGI-2": 82.5,
+          "FrontierMath Tier 4 v2": 70.7,
+          "FrontierMath Tiers 1-3 v2": 86.0,
+          "GPQA Diamond": 93.3,
+          "CritPt v2": 69.7,
+          "APEX-Agents": 58.2,
+          "SimpleQA Verified": 43.2,
+          "MirrorCode": 41.1,
+          "ALE-Bench": 1951,
+          "OTIS Mock AIME 2024-2025": 99.7,
+          "Chess Puzzles": 47.0,
+          "Mystery Game Puzzles": 35.0,
+          "Furniture Assembly": 54.2
+        }
+      ],
+      [
+        "2026-07-09",
+        "GPT-5.6 Luna",
+        {
+          "Arena Text": 1431,
+          "Terminal-Bench 4.1": 17.6,
+          "Arena WebDev": 1520,
+          "ARC-AGI-2": 59.5,
+          "FrontierMath Tier 4 v2": 61.0,
+          "FrontierMath Tiers 1-3 v2": 82.1,
+          "GPQA Diamond": 91.6,
+          "CritPt v2": 56.3,
+          "APEX-Agents": 43.0,
+          "SimpleQA Verified": 41.0,
+          "MirrorCode": 21.1,
+          "ALE-Bench": 1667,
+          "OTIS Mock AIME 2024-2025": 98.3,
+          "Chess Puzzles": 43.0,
+          "Mystery Game Puzzles": 21.0,
+          "Furniture Assembly": 42.5
+        }
+      ],
+      [
+        "2026-09-03",
+        "GPT-6 Astra",
+        {
+          "Arena Text": 1443,
+          "Terminal-Bench 4.1": 60.3,
+          "FrontierSWE": 65.5,
+          "Arena WebDev": 1766,
+          "ARC-AGI-2": 95.0,
+          "FrontierMath Tier 4 v2": 97.6,
+          "FrontierMath Tiers 1-3 v2": 93.7,
+          "GPQA Diamond": 95.8,
+          "CritPt v2": 84.0,
+          "APEX-Agents": 64.7,
+          "SimpleQA Verified": 75.6,
+          "GDP.pdf": 50.4,
+          "MirrorCode": 60.0,
+          "ALE-Bench": 2951,
+          "OTIS Mock AIME 2024-2025": 100.0,
+          "Chess Puzzles": 76.0,
+          "Mystery Game Puzzles": 84.0,
+          "Furniture Assembly": 80.0
+        }
+      ],
+      [
+        "2026-09-22",
+        "GPT-6 Sol",
+        {
+          "Arena Text": 1399,
+          "Terminal-Bench 4.1": 50.3,
+          "Arena WebDev": 1674,
+          "ARC-AGI-2": 89.6,
+          "FrontierMath Tier 4 v2": 90.0,
+          "FrontierMath Tiers 1-3 v2": 89.8,
+          "GPQA Diamond": 94.3,
+          "CritPt v2": 80.9,
+          "APEX-Agents": 54.3,
+          "SimpleQA Verified": 60.7,
+          "MirrorCode": 48.9,
+          "ALE-Bench": 2462,
+          "OTIS Mock AIME 2024-2025": 100.0,
+          "Chess Puzzles": 56.0,
+          "Mystery Game Puzzles": 56.0,
+          "Furniture Assembly": 58.3
+        }
+      ],
+      [
+        "2026-09-22",
+        "GPT-6 Luna",
+        {
+          "AA Intelligence Index": 24,
+          "Arena Text": 1388,
+          "Terminal-Bench 4.1": 15.2,
+          "Arena WebDev": 1581,
+          "ARC-AGI-2": 59.3,
+          "FrontierMath Tier 4 v2": 56.1,
+          "FrontierMath Tiers 1-3 v2": 78.9,
+          "GPQA Diamond": 90.5,
+          "CritPt v2": 65.1,
+          "APEX-Agents": 44.3,
+          "SimpleQA Verified": 41.4,
+          "MirrorCode": 26.7,
+          "ALE-Bench": 1577,
+          "OTIS Mock AIME 2024-2025": 98.9,
+          "Chess Puzzles": 36.0,
+          "Mystery Game Puzzles": 7.0,
+          "Furniture Assembly": 44.2
+        }
+      ],
+      [
+        "2026-09-29",
+        "GPT-6.1 Sol",
+        {
+          "Arena Text": 1446,
+          "Terminal-Bench 4.1": 60.9,
+          "Arena WebDev": 1750,
+          "ARC-AGI-2": 94.2,
+          "FrontierMath Tier 4 v2": 100.0,
+          "FrontierMath Tiers 1-3 v2": 93.7,
+          "GPQA Diamond": 95.4,
+          "CritPt v2": 82.6,
+          "APEX-Agents": 60.0,
+          "SimpleQA Verified": 73.9,
+          "GDP.pdf": 51.6,
+          "MirrorCode": 61.1,
+          "ALE-Bench": 2744,
+          "OTIS Mock AIME 2024-2025": 100.0,
+          "Chess Puzzles": 68.0,
+          "Mystery Game Puzzles": 80.0,
+          "Furniture Assembly": 80.0
+        }
+      ],
+      [
+        "2026-10-26",
+        "GPT-6.1 Terra",
+        {
+          "AA Intelligence Index": 47,
+          "Arena Text": 1425,
+          "Terminal-Bench 4.1": 53.3,
+          "Arena WebDev": 1694,
+          "FrontierMath Tier 4 v2": 92.7,
+          "FrontierMath Tiers 1-3 v2": 90.9,
+          "GPQA Diamond": 94.3,
+          "CritPt v2": 81.4,
+          "APEX-Agents": 68.3,
+          "SimpleQA Verified": 57.3,
+          "MirrorCode": 76.7,
+          "ALE-Bench": 2609,
+          "OTIS Mock AIME 2024-2025": 100.0,
+          "Chess Puzzles": 66.0,
+          "Mystery Game Puzzles": 74.0,
+          "Furniture Assembly": 79.2
+        }
+      ],
+      [
+        "2026-11-17",
+        "GPT-6.2 Astra",
+        {
+          "Arena Text": 1404,
+          "Terminal-Bench 4.1": 62.1,
+          "Arena WebDev": 1779,
+          "ARC-AGI-2": 95.8,
+          "FrontierMath Tier 4 v2": 100.0,
+          "FrontierMath Tiers 1-3 v2": 92.6,
+          "GPQA Diamond": 96.8,
+          "CritPt v2": 83.7,
+          "APEX-Agents": 72.2,
+          "SimpleQA Verified": 78.5,
+          "GDP.pdf": 49.2,
+          "MirrorCode": 67.8,
+          "ALE-Bench": 3017,
+          "OTIS Mock AIME 2024-2025": 100.0,
+          "Chess Puzzles": 78.0,
+          "Mystery Game Puzzles": 95.0,
+          "Furniture Assembly": 89.2
+        }
+      ],
+      [
+        "2026-11-17",
+        "GPT-6.2 Sol",
+        {
+          "AA Intelligence Index": 54,
+          "Arena Text": 1413,
+          "Terminal-Bench 4.1": 61.5,
+          "Arena WebDev": 1756,
+          "ARC-AGI-2": 85.8,
+          "FrontierMath Tier 4 v2": 95.1,
+          "FrontierMath Tiers 1-3 v2": 92.6,
+          "GPQA Diamond": 96.2,
+          "CritPt v2": 78.6,
+          "APEX-Agents": 66.6,
+          "SimpleQA Verified": 70.8,
+          "GDP.pdf": 48.8,
+          "MirrorCode": 70.0,
+          "ALE-Bench": 3036,
+          "OTIS Mock AIME 2024-2025": 100.0,
+          "Chess Puzzles": 78.0,
+          "Mystery Game Puzzles": 93.0,
+          "Furniture Assembly": 90.8
+        }
+      ]
+    ],
+    "Gemini 4 Neon": [
+      [
+        "2025-12-17",
+        "Gemini 3 Flash",
+        {
+          "Arena Text": 1466,
+          "Arena WebDev": 1440,
+          "ARC-AGI-2": 33.6,
+          "FrontierMath Tier 4 v2": 17.1,
+          "FrontierMath Tiers 1-3 v2": 51.2,
+          "GPQA Diamond": 89.4,
+          "SimpleQA Verified": 66.8,
+          "ALE-Bench": 1367,
+          "OTIS Mock AIME 2024-2025": 95.6,
+          "Chess Puzzles": 40.0,
+          "Mystery Game Puzzles": 26.0
+        }
+      ],
+      [
+        "2026-02-19",
+        "Gemini 3.1 Pro",
+        {
+          "Arena Text": 1480,
+          "Terminal-Bench 4.1": 2.7,
+          "Arena WebDev": 1447,
+          "ARC-AGI-2": 77.1,
+          "FrontierMath Tier 4 v2": 26.8,
+          "FrontierMath Tiers 1-3 v2": 59.6,
+          "GPQA Diamond": 94.4,
+          "APEX-Agents": 35.1,
+          "SimpleQA Verified": 73.5,
+          "MirrorCode": 8.9,
+          "ALE-Bench": 1161,
+          "OTIS Mock AIME 2024-2025": 95.6,
+          "Chess Puzzles": 51.0,
+          "Mystery Game Puzzles": 34.0,
+          "Furniture Assembly": 26.7
+        }
+      ],
+      [
+        "2026-05-19",
+        "Gemini 3.5 Flash",
+        {
+          "Arena Text": 1483,
+          "Arena WebDev": 1499,
+          "ARC-AGI-2": 72.1,
+          "FrontierMath Tier 4 v2": 26.8,
+          "FrontierMath Tiers 1-3 v2": 62.8,
+          "GPQA Diamond": 92.8,
+          "APEX-Agents": 27.5,
+          "SimpleQA Verified": 66.2,
+          "ALE-Bench": 911,
+          "OTIS Mock AIME 2024-2025": 95.6,
+          "Chess Puzzles": 45.0,
+          "Mystery Game Puzzles": 32.0
+        }
+      ],
+      [
+        "2026-07-21",
+        "Gemini 3.6 Flash",
+        {
+          "Arena Text": 1480,
+          "Arena WebDev": 1538,
+          "ARC-AGI-2": 60.4,
+          "FrontierMath Tier 4 v2": 22.0,
+          "FrontierMath Tiers 1-3 v2": 58.9,
+          "GPQA Diamond": 94.1,
+          "APEX-Agents": 46.9,
+          "SimpleQA Verified": 66.2,
+          "MirrorCode": 23.3,
+          "ALE-Bench": 716,
+          "OTIS Mock AIME 2024-2025": 94.2,
+          "Chess Puzzles": 42.0,
+          "Mystery Game Puzzles": 30.0,
+          "Furniture Assembly": 23.3
+        }
+      ],
+      [
+        "2026-07-21",
+        "Gemini 3.5 Flash-Lite",
+        {
+          "Arena Text": 1435,
+          "Arena WebDev": 1435,
+          "ARC-AGI-2": 10.3,
+          "FrontierMath Tier 4 v2": 0.0,
+          "FrontierMath Tiers 1-3 v2": 26.0,
+          "GPQA Diamond": 83.3,
+          "CritPt v2": 16.0,
+          "APEX-Agents": 29.3,
+          "ALE-Bench": 765,
+          "OTIS Mock AIME 2024-2025": 71.1,
+          "Chess Puzzles": 21.0,
+          "Mystery Game Puzzles": 19.0
+        }
+      ],
+      [
+        "2026-08-13",
+        "Gemini 3.7 Flash",
+        {
+          "Arena Text": 1490,
+          "Terminal-Bench 4.1": 12.4,
+          "FrontierSWE": 20.3,
+          "Arena WebDev": 1589,
+          "ARC-AGI-2": 84.6,
+          "FrontierMath Tier 4 v2": 36.6,
+          "FrontierMath Tiers 1-3 v2": 71.6,
+          "GPQA Diamond": 94.8,
+          "APEX-Agents": 67.8,
+          "SimpleQA Verified": 69.2,
+          "MirrorCode": 41.1,
+          "ALE-Bench": 904,
+          "OTIS Mock AIME 2024-2025": 97.2,
+          "Chess Puzzles": 66.0,
+          "Mystery Game Puzzles": 37.0,
+          "Furniture Assembly": 26.7
+        }
+      ],
+      [
+        "2026-09-02",
+        "Gemini 3.8 Flash",
+        {
+          "Arena Text": 1501,
+          "Terminal-Bench 4.1": 18.2,
+          "FrontierSWE": 19.6,
+          "Arena WebDev": 1585,
+          "ARC-AGI-2": 89.2,
+          "FrontierMath Tier 4 v2": 22.0,
+          "FrontierMath Tiers 1-3 v2": 68.4,
+          "GPQA Diamond": 95.4,
+          "CritPt v2": 65.1,
+          "APEX-Agents": 64.3,
+          "SimpleQA Verified": 69.7,
+          "GDP.pdf": 44.2,
+          "MirrorCode": 38.9,
+          "ALE-Bench": 1270,
+          "OTIS Mock AIME 2024-2025": 98.9,
+          "Chess Puzzles": 58.0,
+          "Mystery Game Puzzles": 47.0,
+          "Furniture Assembly": 31.7
+        }
+      ],
+      [
+        "2026-10-13",
+        "Gemini 4 Argon",
+        {
+          "Arena Text": 1531,
+          "Terminal-Bench 4.1": 55.5,
+          "FrontierSWE": 55.0,
+          "CursorBench 4.1": 56.5,
+          "Arena WebDev": 1684,
+          "ARC-AGI-2": 91.2,
+          "FrontierMath Tier 4 v2": 78.0,
+          "FrontierMath Tiers 1-3 v2": 86.0,
+          "GPQA Diamond": 96.4,
+          "CritPt v2": 72.9,
+          "APEX-Agents": 82.4,
+          "SimpleQA Verified": 76.0,
+          "GDP.pdf": 53.6,
+          "MirrorCode": 58.9,
+          "ALE-Bench": 2100,
+          "OTIS Mock AIME 2024-2025": 100.0,
+          "Chess Puzzles": 59.0,
+          "Mystery Game Puzzles": 64.0,
+          "Furniture Assembly": 72.5
+        }
+      ],
+      [
+        "2026-11-10",
+        "Gemini 4 Carbon",
+        {
+          "AA Intelligence Index": 55,
+          "Arena Text": 1539,
+          "Terminal-Bench 4.1": 64.5,
+          "FrontierSWE": 61.2,
+          "CursorBench 4.1": 61.5,
+          "Arena WebDev": 1758,
+          "ARC-AGI-2": 94.2,
+          "FrontierMath Tier 4 v2": 95.1,
+          "FrontierMath Tiers 1-3 v2": 90.5,
+          "GPQA Diamond": 96.5,
+          "CritPt v2": 82.3,
+          "APEX-Agents": 84.2,
+          "SimpleQA Verified": 77.7,
+          "GDP.pdf": 56.4,
+          "ALE-Bench": 2375,
+          "OTIS Mock AIME 2024-2025": 100.0,
+          "Chess Puzzles": 78.0,
+          "Mystery Game Puzzles": 73.0,
+          "Furniture Assembly": 77.5
+        }
+      ],
+      [
+        "2026-11-12",
+        "Gemini 4 Hydrogen",
+        {
+          "AA Intelligence Index": 51,
+          "Arena Text": 1506,
+          "Terminal-Bench 4.1": 56.4,
+          "FrontierSWE": 53.1,
+          "CursorBench 4.1": 61.4,
+          "Arena WebDev": 1697,
+          "ARC-AGI-2": 92.5,
+          "FrontierMath Tier 4 v2": 87.8,
+          "FrontierMath Tiers 1-3 v2": 88.1,
+          "GPQA Diamond": 96.8,
+          "CritPt v2": 80.6,
+          "APEX-Agents": 78.0,
+          "SimpleQA Verified": 70.9,
+          "GDP.pdf": 54.2,
+          "MirrorCode": 58.9,
+          "ALE-Bench": 1826,
+          "OTIS Mock AIME 2024-2025": 100.0,
+          "Chess Puzzles": 60.0,
+          "Mystery Game Puzzles": 65.0,
+          "Furniture Assembly": 57.5
+        }
+      ]
+    ],
+    "Muse Wonder": [
+      [
+        "2026-09-02",
+        "Muse Spark 1.3",
+        {
+          "Arena Text": 1493,
+          "Terminal-Bench 4.1": 14.8,
+          "FrontierSWE": 25.8,
+          "CursorBench 4.1": 41.9,
+          "Arena WebDev": 1651,
+          "FrontierMath Tier 4 v2": 46.3,
+          "FrontierMath Tiers 1-3 v2": 74.4,
+          "CritPt v2": 68.0,
+          "APEX-Agents": 58.6,
+          "GDP.pdf": 53.0,
+          "MirrorCode": 54.4,
+          "ALE-Bench": 1688,
+          "OTIS Mock AIME 2024-2025": 99.2,
+          "Chess Puzzles": 37.0,
+          "Mystery Game Puzzles": 25.0
+        }
+      ]
+    ],
+    "Kimi K3.1 Pro": [
+      [
+        "2026-04-20",
+        "Kimi K2.6",
+        {
+          "Arena Text": 1456,
+          "Arena WebDev": 1509,
+          "FrontierMath Tier 4 v2": 25.6,
+          "FrontierMath Tiers 1-3 v2": 57.2,
+          "GPQA Diamond": 90.8,
+          "SimpleQA Verified": 34.9,
+          "ALE-Bench": 1093,
+          "OTIS Mock AIME 2024-2025": 96.1,
+          "Chess Puzzles": 20.0,
+          "Mystery Game Puzzles": 18.0,
+          "Furniture Assembly": 21.7
+        }
+      ],
+      [
+        "2026-06-12",
+        "Kimi K2.7 Code",
+        {
+          "Arena WebDev": 1475,
+          "FrontierMath Tier 4 v2": 12.2,
+          "FrontierMath Tiers 1-3 v2": 54.0,
+          "GPQA Diamond": 87.9,
+          "APEX-Agents": 37.6,
+          "SimpleQA Verified": 36.5,
+          "ALE-Bench": 886,
+          "OTIS Mock AIME 2024-2025": 95.6,
+          "Chess Puzzles": 14.0
+        }
+      ],
+      [
+        "2026-07-16",
+        "Kimi K3",
+        {
+          "Arena Text": 1475,
+          "Terminal-Bench 4.1": 23.0,
+          "FrontierSWE": 25.9,
+          "Arena WebDev": 1659,
+          "ARC-AGI-2": 60.4,
+          "FrontierMath Tier 4 v2": 39.0,
+          "FrontierMath Tiers 1-3 v2": 72.2,
+          "GPQA Diamond": 93.1,
+          "CritPt v2": 62.0,
+          "APEX-Agents": 47.8,
+          "SimpleQA Verified": 50.6,
+          "GDP.pdf": 39.8,
+          "MirrorCode": 50.0,
+          "ALE-Bench": 1524,
+          "OTIS Mock AIME 2024-2025": 97.2,
+          "Chess Puzzles": 37.0,
+          "Mystery Game Puzzles": 26.0,
+          "Furniture Assembly": 34.2
+        }
+      ]
+    ],
+    "DeepSeek V4.1 Flash": [
+      [
+        "2026-04-24",
+        "DeepSeek-V4-Pro",
+        {
+          "Arena Text": 1452,
+          "Arena WebDev": 1582,
+          "FrontierMath Tier 4 v2": 2.4,
+          "FrontierMath Tiers 1-3 v2": 45.3,
+          "GPQA Diamond": 90.9,
+          "SimpleQA Verified": 47.0,
+          "ALE-Bench": 1006,
+          "OTIS Mock AIME 2024-2025": 96.7,
+          "Chess Puzzles": 19.0,
+          "Mystery Game Puzzles": 17.0
+        }
+      ],
+      [
+        "2026-07-31",
+        "DeepSeek V4 Flash 0731",
+        {
+          "ARC-AGI-2": 61.4,
+          "FrontierMath Tier 4 v2": 24.4,
+          "FrontierMath Tiers 1-3 v2": 57.5,
+          "GPQA Diamond": 91.0,
+          "SimpleQA Verified": 33.6,
+          "ALE-Bench": 1306,
+          "OTIS Mock AIME 2024-2025": 94.4,
+          "Chess Puzzles": 32.0,
+          "Mystery Game Puzzles": 34.0
+        }
+      ],
+      [
+        "2026-08-13",
+        "DeepSeek V4 Pro 0813",
+        {
+          "Terminal-Bench 4.1": 6.7,
+          "ARC-AGI-2": 61.3,
+          "FrontierMath Tier 4 v2": 26.8,
+          "FrontierMath Tiers 1-3 v2": 64.6,
+          "GPQA Diamond": 91.7,
+          "CritPt v2": 51.1,
+          "APEX-Agents": 47.3,
+          "SimpleQA Verified": 52.9,
+          "MirrorCode": 33.3,
+          "ALE-Bench": 1403,
+          "OTIS Mock AIME 2024-2025": 98.6,
+          "Chess Puzzles": 46.0,
+          "Mystery Game Puzzles": 43.0
+        }
+      ]
+    ],
+    "Grok 4.7": [
+      [
+        "2026-02-17",
+        "Grok 4.20",
+        {
+          "ARC-AGI-2": 65.1,
+          "FrontierMath Tier 4 v2": 17.1,
+          "FrontierMath Tiers 1-3 v2": 44.9,
+          "GPQA Diamond": 89.3,
+          "SimpleQA Verified": 30.2,
+          "ALE-Bench": 1150,
+          "OTIS Mock AIME 2024-2025": 92.2,
+          "Chess Puzzles": 29.0
+        }
+      ],
+      [
+        "2026-07-08",
+        "Grok 4.5",
+        {
+          "Arena Text": 1448,
+          "Terminal-Bench 4.1": 12.4,
+          "Arena WebDev": 1553,
+          "ARC-AGI-2": 52.6,
+          "FrontierMath Tier 4 v2": 24.4,
+          "FrontierMath Tiers 1-3 v2": 57.2,
+          "GPQA Diamond": 93.4,
+          "APEX-Agents": 56.2,
+          "SimpleQA Verified": 48.3,
+          "MirrorCode": 32.2,
+          "ALE-Bench": 1309,
+          "OTIS Mock AIME 2024-2025": 97.8,
+          "Chess Puzzles": 35.0,
+          "Furniture Assembly": 22.5
+        }
+      ],
+      [
+        "2026-08-12",
+        "Grok 4.6",
+        {
+          "Arena Text": 1430,
+          "Terminal-Bench 4.1": 19.7,
+          "FrontierSWE": 25.3,
+          "CursorBench 4.1": 44.3,
+          "Arena WebDev": 1619,
+          "ARC-AGI-2": 67.1,
+          "FrontierMath Tier 4 v2": 31.7,
+          "FrontierMath Tiers 1-3 v2": 66.0,
+          "GPQA Diamond": 94.0,
+          "CritPt v2": 62.3,
+          "APEX-Agents": 65.3,
+          "SimpleQA Verified": 49.3,
+          "MirrorCode": 41.1,
+          "ALE-Bench": 1508,
+          "OTIS Mock AIME 2024-2025": 99.2,
+          "Chess Puzzles": 33.0,
+          "Mystery Game Puzzles": 34.0,
+          "Furniture Assembly": 40.0
+        }
+      ]
+    ]
+  },
   "rows": [
     {
       "benchmark": "AA Intelligence Index",
@@ -328,6 +1365,7 @@
       "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
       "unit": "score",
       "higher_is_better": true,
+      "counts_in_overall": true,
       "scores": {
         "Opus 5.6": 65,
         "Fable 5.2": 62,
@@ -368,6 +1406,7 @@
       "url": "https://arena.ai/leaderboard/text",
       "unit": "Elo",
       "higher_is_better": true,
+      "counts_in_overall": true,
       "scores": {
         "Fable 5.2": 1480,
         "GPT-6.3 Astra": 1548,
@@ -403,6 +1442,7 @@
       "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
       "unit": "%",
       "higher_is_better": true,
+      "counts_in_overall": true,
       "scores": {
         "Opus 5.6": 70.3,
         "Fable 5.2": 65.8,
@@ -443,6 +1483,7 @@
       "url": "https://epoch.ai/benchmarks/frontierswe",
       "unit": "%",
       "higher_is_better": true,
+      "counts_in_overall": true,
       "scores": {
         "Fable 5.2": 69.9,
         "Gemini 4 Neon": 62.4,
@@ -471,6 +1512,7 @@
       "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
       "unit": "%",
       "higher_is_better": true,
+      "counts_in_overall": false,
       "scores": {
         "Opus 5.6": 57.6,
         "Fable 5.2": 50.2,
@@ -499,6 +1541,7 @@
       "url": "https://epoch.ai/benchmarks/cursorbench",
       "unit": "%",
       "higher_is_better": true,
+      "counts_in_overall": true,
       "scores": {
         "Opus 5.6": 63.9,
         "Fable 5.2": 61.3,
@@ -530,6 +1573,7 @@
       "url": "https://arena.ai/leaderboard/code/webdev",
       "unit": "Elo",
       "higher_is_better": true,
+      "counts_in_overall": true,
       "scores": {
         "Opus 5.6": 1853,
         "Fable 5.2": 1815,
@@ -570,6 +1614,7 @@
       "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=218",
       "unit": "%",
       "higher_is_better": true,
+      "counts_in_overall": false,
       "scores": {
         "Opus 5.6": 78.5,
         "Fable 5.2": 79.3,
@@ -598,6 +1643,7 @@
       "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=218",
       "unit": "%",
       "higher_is_better": true,
+      "counts_in_overall": false,
       "scores": {
         "Opus 5.6": 90.2,
         "Fable 5.2": 88.3
@@ -620,6 +1666,7 @@
       "url": "https://epoch.ai/benchmarks/arc-agi-2",
       "unit": "%",
       "higher_is_better": true,
+      "counts_in_overall": true,
       "scores": {
         "Opus 5.6": 95.4,
         "Fable 5.2": 93.8,
@@ -654,6 +1701,7 @@
       "url": "https://epoch.ai/benchmarks/frontiermath-tier-4-v2",
       "unit": "%",
       "higher_is_better": true,
+      "counts_in_overall": true,
       "scores": {
         "Fable 5.2": 100.0,
         "GPT-6.3 Astra": 100.0,
@@ -691,6 +1739,7 @@
       "url": "https://epoch.ai/benchmarks/frontiermath-tiers-1-3-v2",
       "unit": "%",
       "higher_is_better": true,
+      "counts_in_overall": true,
       "scores": {
         "Fable 5.2": 95.1,
         "GPT-6.3 Astra": 94.4,
@@ -729,6 +1778,7 @@
       "url": "https://artificialanalysis.ai/leaderboards/models",
       "unit": "score",
       "higher_is_better": true,
+      "counts_in_overall": false,
       "scores": {
         "Opus 5.6": 70,
         "Fable 5.2": 69,
@@ -769,6 +1819,7 @@
       "url": "https://epoch.ai/benchmarks/gpqa-diamond",
       "unit": "%",
       "higher_is_better": true,
+      "counts_in_overall": true,
       "scores": {
         "Fable 5.2": 93.9,
         "GPT-6.3 Astra": 96.5,
@@ -803,6 +1854,7 @@
       "url": "https://epoch.ai/benchmarks/critpt-v2",
       "unit": "%",
       "higher_is_better": true,
+      "counts_in_overall": true,
       "scores": {
         "Opus 5.6": 84.9,
         "Fable 5.2": 86.3,
@@ -843,6 +1895,7 @@
       "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=218",
       "unit": "Elo",
       "higher_is_better": true,
+      "counts_in_overall": false,
       "scores": {
         "Opus 5.6": 1766,
         "Fable 5.2": 1833
@@ -867,6 +1920,7 @@
       "url": "https://epoch.ai/benchmarks/apex-agents",
       "unit": "%",
       "higher_is_better": true,
+      "counts_in_overall": true,
       "scores": {
         "Fable 5.2": 80.1,
         "GPT-6.3 Astra": 79.9,
@@ -904,6 +1958,7 @@
       "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=218",
       "unit": "%",
       "higher_is_better": true,
+      "counts_in_overall": false,
       "scores": {
         "Opus 5.6": 89.9,
         "Fable 5.2": 89.6,
@@ -932,6 +1987,7 @@
       "url": "https://epoch.ai/benchmarks/simpleqa-verified",
       "unit": "%",
       "higher_is_better": true,
+      "counts_in_overall": true,
       "scores": {
         "Opus 5.6": 89.1,
         "Fable 5.2": 94.0,
@@ -969,6 +2025,7 @@
       "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=218",
       "unit": "Elo",
       "higher_is_better": true,
+      "counts_in_overall": false,
       "scores": {
         "Opus 5.6": 1758,
         "Fable 5.2": 1776,
@@ -997,6 +2054,7 @@
       "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
       "unit": "%",
       "higher_is_better": true,
+      "counts_in_overall": false,
       "scores": {
         "Opus 5.6": 63.0,
         "Fable 5.2": 45.0,
@@ -1025,6 +2083,7 @@
       "url": "https://epoch.ai/benchmarks/gdp-pdf",
       "unit": "%",
       "higher_is_better": true,
+      "counts_in_overall": true,
       "scores": {
         "Fable 5.2": 51.8,
         "GPT-6.3 Astra": 55.3,
@@ -1059,6 +2118,7 @@
       "url": "https://artificialanalysis.ai/leaderboards/models",
       "unit": "score",
       "higher_is_better": true,
+      "counts_in_overall": false,
       "scores": {
         "Opus 5.6": 69,
         "Fable 5.2": 69,
@@ -1099,6 +2159,7 @@
       "url": "https://artificialanalysis.ai/leaderboards/models",
       "unit": "score",
       "higher_is_better": true,
+      "counts_in_overall": false,
       "scores": {
         "Opus 5.6": 70,
         "Fable 5.2": 65,
@@ -1139,6 +2200,7 @@
       "url": "https://artificialanalysis.ai/leaderboards/models",
       "unit": "score",
       "higher_is_better": true,
+      "counts_in_overall": false,
       "scores": {
         "Opus 5.6": 74,
         "Fable 5.2": 71,
@@ -1179,6 +2241,7 @@
       "url": "https://artificialanalysis.ai/leaderboards/models",
       "unit": "score",
       "higher_is_better": true,
+      "counts_in_overall": false,
       "scores": {
         "Opus 5.6": 69,
         "Fable 5.2": 65,
@@ -1219,6 +2282,7 @@
       "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
       "unit": "Elo",
       "higher_is_better": true,
+      "counts_in_overall": false,
       "scores": {
         "Opus 5.6": 2219,
         "Fable 5.2": 2132,
@@ -1247,6 +2311,7 @@
       "url": "https://artificialanalysis.ai/leaderboards/models",
       "unit": "score",
       "higher_is_better": true,
+      "counts_in_overall": false,
       "scores": {
         "Opus 5.6": 70,
         "Fable 5.2": 66,
@@ -1287,6 +2352,7 @@
       "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
       "unit": "%",
       "higher_is_better": true,
+      "counts_in_overall": false,
       "scores": {
         "Opus 5.6": 76.7,
         "Fable 5.2": 71.1,
@@ -1316,6 +2382,7 @@
       "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
       "unit": "%",
       "higher_is_better": true,
+      "counts_in_overall": false,
       "scores": {
         "Opus 5.6": 79.3,
         "Fable 5.2": 74.6,
@@ -1344,6 +2411,7 @@
       "url": "https://epoch.ai/benchmarks/mirrorcode",
       "unit": "%",
       "higher_is_better": true,
+      "counts_in_overall": true,
       "scores": {
         "Fable 5.2": 98.9,
         "Gemini 4 Neon": 61.1,
@@ -1378,6 +2446,7 @@
       "url": "https://epoch.ai/benchmarks/ale-bench",
       "unit": "Elo",
       "higher_is_better": true,
+      "counts_in_overall": true,
       "scores": {
         "Fable 5.2": 2510,
         "GPT-6.3 Astra": 3372,
@@ -1412,6 +2481,7 @@
       "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=218",
       "unit": "%",
       "higher_is_better": true,
+      "counts_in_overall": false,
       "scores": {
         "Opus 5.6": 92.9,
         "Fable 5.2": 81.1
@@ -1434,6 +2504,7 @@
       "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=218",
       "unit": "%",
       "higher_is_better": true,
+      "counts_in_overall": false,
       "scores": {
         "Opus 5.6": 96.4,
         "Fable 5.2": 84.2
@@ -1456,6 +2527,7 @@
       "url": "https://epoch.ai/benchmarks/otis-mock-aime-2024-2025",
       "unit": "%",
       "higher_is_better": true,
+      "counts_in_overall": true,
       "scores": {
         "Opus 5.6": 100.0,
         "Fable 5.2": 99.7,
@@ -1496,6 +2568,7 @@
       "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=229",
       "unit": "%",
       "higher_is_better": true,
+      "counts_in_overall": false,
       "scores": {
         "Opus 5.6": 65.2,
         "Fable 5.2": 44.4
@@ -1518,6 +2591,7 @@
       "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
       "unit": "%",
       "higher_is_better": true,
+      "counts_in_overall": false,
       "scores": {
         "Opus 5.6": 91.4,
         "Fable 5.2": 83.5
@@ -1540,6 +2614,7 @@
       "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
       "unit": "%",
       "higher_is_better": true,
+      "counts_in_overall": false,
       "scores": {
         "Opus 5.6": 82.2,
         "Fable 5.2": 64.9,
@@ -1568,6 +2643,7 @@
       "url": "https://epoch.ai/benchmarks/chess-puzzles",
       "unit": "%",
       "higher_is_better": true,
+      "counts_in_overall": true,
       "scores": {
         "Opus 5.6": 80.0,
         "Fable 5.2": 79.0,
@@ -1608,6 +2684,7 @@
       "url": "https://epoch.ai/benchmarks/mystery-game-puzzles",
       "unit": "%",
       "higher_is_better": true,
+      "counts_in_overall": true,
       "scores": {
         "Opus 5.6": 98.0,
         "Fable 5.2": 90.0,
@@ -1648,6 +2725,7 @@
       "url": "https://epoch.ai/benchmarks/furniture-assembly",
       "unit": "%",
       "higher_is_better": true,
+      "counts_in_overall": true,
       "scores": {
         "Opus 5.6": 94.2,
         "Fable 5.2": 90.0,

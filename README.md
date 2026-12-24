@@ -12,7 +12,7 @@ One Overall win rate sums them up. Scores are never estimated, and benchmarks pu
 
 - **Compare models** on each benchmark. The best score in every row is green.
 - **See the big picture** in the Overall row, and how each model family has progressed in the chart.
-- **Focus on what matters to you** by searching or filtering by subject. The link keeps your filters, so you can share the view.
+- **Focus on what matters to you** by searching or filtering by subject. Overall and the chart follow your filters. The link keeps your filters, so you can share the view.
 - **Check the source** by clicking a benchmark, or open a model's announcement by clicking its name.
 - **Share the chart** with "Copy image", or take the data with you as CSV or JSON.
 
