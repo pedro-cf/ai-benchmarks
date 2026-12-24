@@ -4,7 +4,7 @@
 
 [![Chart and table comparing AI models across benchmarks](https://pedro-cf.github.io/ai-benchmarks/preview.png)](https://pedro-cf.github.io/ai-benchmarks/)
 
-Eight leading AI models from seven companies, side by side on about 40 public benchmarks covering coding, math, science, law, health and more. It is free, needs no account and updates several times a day.
+Eight leading AI models from seven companies, side by side on about 40 public benchmarks covering coding, math, science, law, health and more. It is free, needs no account and updates automatically.
 
 ## What you can do
 
