@@ -16,7 +16,7 @@ Eight leading AI models from seven companies, side by side on about 40 public be
 
 ## How to read it
 
-- **Overall** is how often a model beats the others on the benchmarks they share. 75% means it wins about three out of four comparisons.
+- **Overall** is how often a model beats the others on the benchmarks they share. 75% means it wins about three out of four comparisons, however narrow the wins. Benchmarks published by Anthropic, which makes two of the models, and overlapping Artificial Analysis indices are shown but not counted.
 - **A blank cell** means no published score was found. Scores are never estimated.
 - **Small gaps mean little.** Test settings differ between sources, and some scores are reported by the companies that make the models.
 

@@ -88,6 +88,8 @@ ANNOUNCEMENT_BENCHMARKS = [
     ("BenchCAD 2.1 (with tools)", "BenchCAD 2.1 (with tools)", "%"),
     ("RoboDojo Sim", "RoboDojo Sim", "%"),
 ]
+# Row sources that belong to a company whose models are in the table. See counts_in_overall.
+MAKER_SOURCES = {"Anthropic announcement", "Claude Opus 5.6 system card"}
 # (dataset config, benchmark label)
 ARENA_BENCHMARKS = [("text", "Arena Text"), ("webdev", "Arena WebDev")]
 
@@ -677,11 +679,20 @@ def win_rate(rows, scores, opponents):
     return round(100.0 * sum(rates) / len(rates), 1) if rates else None
 
 
+def counts_in_overall(row):
+    """Whether a row counts towards Overall and the chart. Every row is shown in the table either way."""
+    if row["source"] in MAKER_SOURCES:
+        return False  # Picked and published by a company whose own models are being compared.
+    # Artificial Analysis' indices reuse the same tests, so only the general one counts.
+    return not row["benchmark"].startswith("AA ") or row["benchmark"] == "AA Intelligence Index"
+
+
 def scores_of(rows, model):
     return {r["benchmark"].lower(): r["scores"][model] for r in rows if model in r["scores"]}
 
 
 def overall_scores(rows, featured):
+    rows = [r for r in rows if counts_in_overall(r)]
     overall = {m: win_rate(rows, scores_of(rows, m), [o for o in featured if o != m]) for m in featured}
     return {m: v for m, v in overall.items() if v is not None}
 
@@ -692,6 +703,7 @@ def family_progress(session, featured, aliases, families, rows):
     Earlier models of the same family get the Overall calculation against the same opponents as the
     featured model, from the same sources. Only releases that raised the family's best are kept.
     """
+    rows = [r for r in rows if counts_in_overall(r)]
     z = zipfile.ZipFile(io.BytesIO(session.get(EPOCH_ZIP_URL, timeout=45).content))
     listed = csv.DictReader(io.StringIO(z.read("epoch_capabilities_index/eci_scores.csv").decode("utf-8")))
     released, past = {}, {}
@@ -721,10 +733,6 @@ def family_progress(session, featured, aliases, families, rows):
         slugs = {name: [n for n, m in names.items() if m == name and " " not in n] for name in past}
         efforts = {name: [s + e for e in ("", "-max", "-xhigh", "-high", "-medium", "-low") for s in slugs[name]] for name in past}
         fetch_artificial_analysis(session, list(past), names, efforts, matrix, [])
-        try:
-            fetch_announcement(session, list(past), names, matrix)
-        except RuntimeError:
-            pass  # The page loaded but names no earlier model.
     past_rows = list(matrix.values())
 
     progress = {}

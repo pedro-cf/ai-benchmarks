@@ -334,6 +334,7 @@
             </ul>
             <h3>What “Overall” means</h3>
             <p>How often a model beats the others. Each pair of models is compared on the benchmarks they both have scores for, then the results against every other model are averaged. 75% means it wins about three out of four comparisons. A tie counts as half a win, and filters don’t change it.</p>
+            <p>It counts wins, not how big they are, so a high score can come from many narrow wins. Two groups of rows are shown but don’t count: benchmarks published by Anthropic, which makes two of these models, and every Artificial Analysis index except the Intelligence Index, because they reuse the same tests.</p>
             <h3>The chart</h3>
             <p>Each line follows the model family of the column with the same color, and ends at its Overall score. Each dot is a release that raised the family’s best. Older models are scored the same way, against the other models in this table, so 20% means it would win about one in five comparisons with today’s models. Older models with few published scores are left out.</p>
             <h3>Where scores come from</h3>
@@ -669,7 +670,7 @@
       }).join("");
       return `${names}
         <tr class="overall">
-          <th class="bench" scope="row"><span class="name">Overall</span><span class="sub">Average win rate vs. each other model, all benchmarks</span></th>
+          <th class="bench" scope="row"><span class="name">Overall</span><span class="sub">Average win rate vs. each other model</span></th>
           ${cells}
         </tr>`;
     }
@@ -716,7 +717,7 @@
     function exportCsv() {
       const lines = [
         ["Benchmark", "Tags", "Source", "Link", "Unit", ...MODELS],
-        ...(OVERALL ? [["Overall", "Average win rate, all benchmarks", "", "", "%", ...MODELS.map(m => score(OVERALL, m))]] : []),
+        ...(OVERALL ? [["Overall", "Average win rate", "", "", "%", ...MODELS.map(m => score(OVERALL, m))]] : []),
         ...getFiltered().map(r => [r.benchmark, tagsOf(r).join("; "), r.source, r.url, r.unit, ...MODELS.map(m => score(r, m))]),
       ].map(cols => cols.map(csvCell).join(","));
       const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
