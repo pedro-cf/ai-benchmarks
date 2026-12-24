@@ -62,4 +62,6 @@ Choose the models in `data/models.json`, and the benchmark order, tags and links
 
 </details>
 
+## License
+
 The code is released under the [MIT License](LICENSE). Benchmark data belongs to its respective sources.
