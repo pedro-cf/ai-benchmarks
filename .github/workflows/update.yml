@@ -28,6 +28,8 @@ jobs:
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
+        with:
+          ref: main   # Not the pushed commit: a queued run needs the data the previous run committed
 
       - name: Set up Python
         uses: actions/setup-python@v5

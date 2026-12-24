@@ -729,10 +729,16 @@ def family_progress(session, featured, aliases, families, rows):
         for base in {name.lower(), name.lower().removeprefix("claude ")}:
             for spelling in (base, base.replace(" ", "-"), base.replace(" ", "-").replace(".", "-")):
                 names.update({spelling: name, spelling + " preview": name, spelling + "-preview": name})
+    # Incomplete downloads raise, so the previous chart stays. (A benchmark without older models is fine.)
+    for fn, _, score_col, *_ in EPOCH_BENCHMARKS:
+        if fn not in z.namelist() or score_col not in z.read(fn).decode("utf-8", errors="ignore").split("\n")[0]:
+            raise RuntimeError(f"Epoch AI: {fn} or its score column is missing")
     with contextlib.redirect_stdout(io.StringIO()):  # The table's run already reported on these sources.
         fetch_epoch_ai(session, list(past), names, matrix, [])
         fetch_terminal_bench(session, list(past), names, matrix)
-        fetch_arena(session, list(past), names, matrix)
+        _, arena_errors, _ = fetch_arena(session, list(past), names, matrix)
+        if arena_errors:
+            raise RuntimeError(arena_errors)
         # Without Artificial Analysis this raises and the previous chart stays, so points do not jump with its quota.
         slugs = {name: [n for n, m in names.items() if m == name and " " not in n] for name in past}
         efforts = {name: [s + e for e in ("", "-max", "-xhigh", "-high", "-medium", "-low") for s in slugs[name]] for name in past}
@@ -754,6 +760,8 @@ def family_progress(session, featured, aliases, families, rows):
             earlier.append([day, name, {r["benchmark"]: scores[r["benchmark"].lower()]
                                         for r in independent if r["benchmark"].lower() in scores}])
             if not steps or value > steps[-1][1]:
+                if steps and steps[-1][0] == day:
+                    steps.pop()  # One point per day, or the page cannot draw the curve.
                 steps.append([day, value, name])
         progress[model] = steps + [[released_on, None, own_name]]
         releases[model] = earlier

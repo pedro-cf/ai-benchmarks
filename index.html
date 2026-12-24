@@ -338,7 +338,7 @@
             <p>With a filter on, Overall and the chart use only the benchmarks shown. With only one or two, a single result decides a lot.</p>
             <p>Not counted: benchmarks published by Anthropic, which makes two of these models, and Artificial Analysis indices other than the Intelligence Index, which reuse the same tests. Those indices do count when a filter leaves nothing else.</p>
             <h3>Chart</h3>
-            <p>Overall by release date, one line per model family. Each dot is a release that raised the family’s best. Older models are scored against today’s.</p>
+            <p>Overall by release date, one line per model family. Each dot is a release that raised the family’s best; the last is the current model, which can be lower with a filter on. Older models are scored against today’s.</p>
             <h3>Sources</h3>
             <p><a href="https://artificialanalysis.ai/" target="_blank" rel="noopener noreferrer">Artificial Analysis</a>, <a href="https://epoch.ai/benchmarks" target="_blank" rel="noopener noreferrer">Epoch AI</a>, <a href="https://arena.ai/leaderboard" target="_blank" rel="noopener noreferrer">Arena</a>, <a href="https://www.tbench.ai/" target="_blank" rel="noopener noreferrer">Terminal-Bench</a> and model makers’ reports. Click a benchmark or model name to open its page.</p>
             <p>Scores refresh automatically, except a few entered by hand. If a source is unavailable, its last scores stay.</p>
@@ -489,9 +489,10 @@
     // ---- Overall for the current filters ----
     const MIN_PAST = 3;  // Older models need this many scores in a filter (or all of them), so one lucky result does not bend a line.
 
-    // The same calculation as win_rate in scripts/fetch.py. `get` returns the model's score in a row, or null.
+    // The calculation of win_rate in scripts/fetch.py, except that opponents without a shared benchmark are skipped:
+    // a filter often leaves such pairs, and one of them must not blank the model. `get` returns its score in a row, or null.
     function winRate(rows, get, opponents) {
-      let total = 0;
+      let total = 0, compared = 0;
       for (const other of opponents) {
         let wins = 0, shared = 0;
         for (const row of rows) {
@@ -500,10 +501,11 @@
           shared++;
           wins += a === b ? 0.5 : (a > b) === (row.higher_is_better !== false) ? 1 : 0;
         }
-        if (!shared) return null;
+        if (!shared) continue;
+        compared++;
         total += wins / shared;
       }
-      return opponents.length ? Math.round(1000 * total / opponents.length) / 10 : null;
+      return compared ? Math.round(1000 * total / compared) / 10 : null;
     }
 
     // Sets OVERALL and LINES from the rows that are shown. With every counted row shown, the published values are used.
@@ -533,7 +535,9 @@
           const get = r => scores[r.benchmark] ?? null;
           const enough = rows.filter(r => get(r) !== null).length >= Math.min(MIN_PAST, rows.length);
           const v = enough ? winRate(rows, get, opponents) : null;
-          if (v !== null && (!steps.length || v > steps.at(-1)[1])) steps.push([day, v, name]);
+          if (v === null || (steps.length && v <= steps.at(-1)[1])) continue;
+          if (steps.at(-1)?.[0] === day) steps.pop();  // One point per day, or the curve cannot be drawn.
+          steps.push([day, v, name]);
         }
         const [day, , name] = PROGRESS[m].at(-1);
         LINES.push(line(m, [...steps, [day, own, name]].map(step)));
