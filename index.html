@@ -90,7 +90,7 @@
       margin: 0 auto;
       padding: 14px 24px 24px;
     }
-    header, .toolbar { display: flex; flex-wrap: wrap; align-items: center; flex: none; }
+    header, .toolbar { display: flex; align-items: center; flex: none; }
     header { gap: 8px; margin-bottom: 12px; }
     h1 { margin: 0; font-size: 20px; line-height: 26px; font-weight: 700; letter-spacing: -0.02em; }
     .count { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
@@ -128,7 +128,7 @@
     .author svg { width: 16px; height: 16px; flex: none; }
     .sponsor svg { color: var(--heart); }
 
-    .toolbar { flex: 1; flex-wrap: nowrap; gap: 8px; }
+    .toolbar { flex: 1; min-width: 0; gap: 8px; }  /* The search box gives way, as fonts differ in width. */
     .control {
       display: inline-flex;
       align-items: center;
@@ -265,7 +265,8 @@
       .card::-webkit-scrollbar-thumb { background: var(--line-strong) padding-box; border: 3px solid transparent; border-radius: 8px; }
     }
     /* Too narrow for one row: the search and filters get their own below the title. */
-    @media (max-width: 1240px) {
+    @media (max-width: 1270px) {
+      header { flex-wrap: wrap; }
       .title { margin-right: auto; }
       .toolbar { order: 1; flex: 1 0 100%; }
       input.control { margin-left: 0; }
@@ -295,7 +296,9 @@
       .bench { padding-left: 10px; }
     }
     @media (max-width: 380px) {
-      h1 { font-size: 17px; }
+      h1 { font-size: 16px; }
+      .control { padding: 0 8px; }
+      .toggle { padding: 0 4px; }
     }
     /* iOS zooms the page when a focused field has text under 16px. */
     @supports (-webkit-touch-callout: none) {
