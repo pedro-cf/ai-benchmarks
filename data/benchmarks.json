@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T12:50:03Z",
+  "updated_at": "2026-12-24T12:56:10Z",
   "models": [
     "Opus 5.6",
     "Fable 5.2",
@@ -49,7 +49,7 @@
       "ok": false,
       "cells": 0,
       "tier": "live",
-      "error": "quota exhausted, retry after 23365s",
+      "error": "quota exhausted, retry after 22998s",
       "failing_since": "2026-12-24",
       "carried_forward": 56
     },
