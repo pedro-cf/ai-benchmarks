@@ -1,6 +1,6 @@
 {
-  "note": "Scores that cannot be fetched. Each was checked against page 218 of the Claude Opus 5.6 system card.",
-  "checked_on": "2026-12-23",
+  "note": "Scores that cannot be fetched. Each was checked against page 218 of the Claude Opus 5.6 system card, except STEM Professor Bench for Opus 5.6: page 229, with the safety classifier the released model has (76.6 without it).",
+  "checked_on": "2026-12-24",
   "benchmarks": [
     {
       "benchmark": "ArXivMath (No tools)",
@@ -28,7 +28,7 @@
       "unit": "%",
       "higher_is_better": true,
       "scores": {
-        "Opus 5.6": 76.6,
+        "Opus 5.6": 65.2,
         "Fable 5.2": 44.4
       }
     },

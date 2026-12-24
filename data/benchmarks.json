@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T11:37:24Z",
+  "updated_at": "2026-12-24T11:39:18Z",
   "models": [
     "Opus 5.6",
     "Fable 5.2",
@@ -1493,11 +1493,11 @@
         "Science"
       ],
       "source": "Claude Opus 5.6 system card",
-      "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=218",
+      "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=229",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
-        "Opus 5.6": 76.6,
+        "Opus 5.6": 65.2,
         "Fable 5.2": 44.4
       },
       "provenance": {
