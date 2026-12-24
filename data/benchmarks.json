@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T19:19:28Z",
+  "updated_at": "2026-12-24T11:37:24Z",
   "models": [
     "Opus 5.6",
     "Fable 5.2",
@@ -21,10 +21,10 @@
     "Grok 4.7": "https://x.ai/news/grok-4-7"
   },
   "coverage": {
-    "filled": 232,
+    "filled": 233,
     "total": 328,
-    "pct": 70.7,
-    "live": 210,
+    "pct": 71.0,
+    "live": 211,
     "snapshot": 22
   },
   "sources": [
@@ -75,7 +75,7 @@
     {
       "source": "Arena",
       "ok": true,
-      "cells": 13,
+      "cells": 14,
       "tier": "live",
       "note": ""
     },
@@ -88,13 +88,13 @@
     }
   ],
   "overall": {
-    "Opus 5.6": 93.0,
-    "Fable 5.2": 74.1,
-    "GPT-6.3 Astra": 75.3,
+    "Opus 5.6": 92.7,
+    "Fable 5.2": 74.0,
+    "GPT-6.3 Astra": 75.7,
     "Gemini 4 Neon": 66.9,
-    "Muse Wonder": 28.9,
+    "Muse Wonder": 28.5,
     "Kimi K3.1 Pro": 32.9,
-    "DeepSeek V4.1 Flash": 17.5,
+    "DeepSeek V4.1 Flash": 17.9,
     "Grok 4.7": 11.4
   },
   "progress": {
@@ -136,24 +136,24 @@
       ],
       [
         "2026-12-21",
-        93.0,
+        92.7,
         "Claude Opus 5.6"
       ]
     ],
     "Fable 5.2": [
       [
         "2026-06-09",
-        38.5,
+        38.3,
         "Claude Fable 5"
       ],
       [
         "2026-09-01",
-        53.9,
+        53.8,
         "Claude Fable 5.1"
       ],
       [
         "2026-11-09",
-        74.1,
+        74.0,
         "Claude Fable 5.2"
       ]
     ],
@@ -185,27 +185,27 @@
       ],
       [
         "2026-04-23",
-        41.3,
+        41.2,
         "GPT-5.5"
       ],
       [
         "2026-07-09",
-        41.4,
+        41.8,
         "GPT-5.6 Sol"
       ],
       [
         "2026-09-03",
-        59.6,
+        59.5,
         "GPT-6 Astra"
       ],
       [
         "2026-11-17",
-        69.3,
+        69.2,
         "GPT-6.2 Astra"
       ],
       [
         "2026-12-11",
-        75.3,
+        75.7,
         "GPT-6.3 Astra"
       ]
     ],
@@ -249,7 +249,7 @@
       ],
       [
         "2026-10-12",
-        28.9,
+        28.5,
         "Muse Wonder"
       ]
     ],
@@ -288,7 +288,7 @@
       ],
       [
         "2026-09-09",
-        17.5,
+        17.9,
         "DeepSeek V4.1 Flash"
       ]
     ],
@@ -335,7 +335,7 @@
         "Gemini 4 Neon": 59,
         "Muse Wonder": 40,
         "Kimi K3.1 Pro": 43,
-        "DeepSeek V4.1 Flash": 38,
+        "DeepSeek V4.1 Flash": 40,
         "Grok 4.7": 34
       },
       "provenance": {
@@ -370,11 +370,11 @@
       "higher_is_better": true,
       "scores": {
         "Fable 5.2": 1480,
-        "GPT-6.3 Astra": 1547,
-        "Gemini 4 Neon": 1524,
+        "GPT-6.3 Astra": 1548,
+        "Gemini 4 Neon": 1527,
         "Muse Wonder": 1505,
-        "Kimi K3.1 Pro": 1461,
-        "Grok 4.7": 1398
+        "Kimi K3.1 Pro": 1457,
+        "Grok 4.7": 1399
       },
       "provenance": {
         "Fable 5.2": "live",
@@ -531,15 +531,17 @@
       "unit": "Elo",
       "higher_is_better": true,
       "scores": {
-        "Fable 5.2": 1817,
-        "GPT-6.3 Astra": 1939,
-        "Gemini 4 Neon": 1761,
-        "Muse Wonder": 1643,
-        "Kimi K3.1 Pro": 1681,
-        "DeepSeek V4.1 Flash": 1705,
-        "Grok 4.7": 1639
+        "Opus 5.6": 1853,
+        "Fable 5.2": 1815,
+        "GPT-6.3 Astra": 1938,
+        "Gemini 4 Neon": 1762,
+        "Muse Wonder": 1644,
+        "Kimi K3.1 Pro": 1682,
+        "DeepSeek V4.1 Flash": 1701,
+        "Grok 4.7": 1641
       },
       "provenance": {
+        "Opus 5.6": "live",
         "Fable 5.2": "live",
         "GPT-6.3 Astra": "live",
         "Gemini 4 Neon": "live",
@@ -549,6 +551,7 @@
         "Grok 4.7": "live"
       },
       "cell_notes": {
+        "Opus 5.6": "Live Arena (Claude Opus 5.6 (High))",
         "Fable 5.2": "Live Arena (Claude Fable 5.2 (xHigh))",
         "GPT-6.3 Astra": "Live Arena (GPT-6.3 Astra (Max))",
         "Gemini 4 Neon": "Live Arena (Gemini 4 Neon (xHigh))",
@@ -727,13 +730,13 @@
       "unit": "score",
       "higher_is_better": true,
       "scores": {
-        "Opus 5.6": 69,
-        "Fable 5.2": 68,
+        "Opus 5.6": 70,
+        "Fable 5.2": 69,
         "GPT-6.3 Astra": 65,
-        "Gemini 4 Neon": 63,
+        "Gemini 4 Neon": 64,
         "Muse Wonder": 46,
         "Kimi K3.1 Pro": 47,
-        "DeepSeek V4.1 Flash": 41,
+        "DeepSeek V4.1 Flash": 42,
         "Grok 4.7": 39
       },
       "provenance": {
