@@ -358,15 +358,6 @@
       </div>
     </header>
 
-    <section class="chart" id="chart" aria-labelledby="chartTitle" hidden>
-      <div class="chart-head">
-        <h2 id="chartTitle">Overall</h2>
-        <div class="ranges" id="ranges"></div>
-        <button id="copyBtn" class="copy" type="button" aria-live="polite" title="Copy the chart as an image">Copy image</button>
-      </div>
-      <div class="plot" id="plot"></div>
-    </section>
-
     <div class="toolbar">
       <input class="control" type="search" id="search" aria-label="Search benchmarks" placeholder="Search benchmarks" />
       <select class="control" id="tagFilter" aria-label="Category"><option value="">All categories</option></select>
@@ -377,6 +368,15 @@
         <a class="control" href="./data/benchmarks.json" target="_blank" rel="noopener noreferrer">JSON</a>
       </div>
     </div>
+
+    <section class="chart" id="chart" aria-labelledby="chartTitle" hidden>
+      <div class="chart-head">
+        <h2 id="chartTitle">Overall</h2>
+        <div class="ranges" id="ranges"></div>
+        <button id="copyBtn" class="copy" type="button" aria-live="polite" title="Copy the chart as an image">Copy image</button>
+      </div>
+      <div class="plot" id="plot"></div>
+    </section>
 
     <div class="card">
       <table>
@@ -798,13 +798,13 @@
       setTimeout(() => { $("copyBtn").textContent = "Copy image"; }, 2000);
     }
 
-    // Pointing at a model's column brings its line forward.
+    // Pointing at a model's name brings its line forward. The cells do not: the mouse often rests there by accident.
     function focusSeries(index) {
       $("plot").querySelectorAll("[data-i]").forEach(el => el.classList.toggle("dim", index >= 0 && +el.dataset.i !== index));
     }
     document.querySelector("table").addEventListener("pointerover", e => {
-      const cell = e.target.closest("th, td");
-      focusSeries(cell && cell.colSpan === 1 ? FEATURED.indexOf(MODELS[cell.cellIndex - 1]) : -1);
+      const name = e.target.closest("th[data-series]");
+      focusSeries(name ? FEATURED.indexOf(MODELS[name.cellIndex - 1]) : -1);
     });
     document.querySelector("table").addEventListener("pointerleave", () => focusSeries(-1));
 
