@@ -51,8 +51,11 @@ jobs:
           if [[ -n $(git status --porcelain data/benchmarks.json data/history.json) ]]; then
             git add data/benchmarks.json data/history.json
             git commit -m "chore: update benchmarks $(date -u +%Y-%m-%d)"
-            git pull --rebase
-            git push
+            for try in 1 2 3; do   # GitHub sometimes refuses a push that works moments later
+              git pull --rebase && git push && exit 0
+              sleep 5
+            done
+            exit 1
           fi
 
       - name: Collect site files
