@@ -9,6 +9,9 @@ Static GitHub Pages dashboard (`index.html`) comparing featured AI models across
 - **Never read, print, log, or commit `.env` or `AA_API_KEY`.** `fetch.py` loads `.env` itself; CI uses `secrets.AA_API_KEY`.
 - **Never fabricate or estimate scores.** Leave unmeasured cells blank. Live data takes precedence over snapshots.
 - **Do not show live/snapshot indicators or a footer in the dashboard.** The author and Sponsor links sit in the page header. The (i) panel there tells visitors how scores, Overall and updates work: keep it true when that behavior changes.
+- **Keep explanations in the (i) panel, and keep it short.** Do not add taglines or explanatory text to the visible page. Descriptions for search engines go in the meta tags.
+- **Keep the `google-site-verification` tag and the GoatCounter script in `index.html`.** Search Console access and the visitor statistics depend on them.
+- **Do not rename the repository.** That changes the page's address, and GitHub Pages does not redirect the old one.
 - **Keep `fetch.py` to stdlib + `requests`**, which is all CI installs.
 - **Leave `data/aliases.json` alone** unless asked. It is unused; active aliases are in `data/models.json`.
 
@@ -55,5 +58,6 @@ There is no build step, linter, or test suite. To check a pipeline change, run t
 ## Common changes
 
 - **Featured models:** edit `featured_models`, `families`, `links` (the official page each model name opens), `tier_priority`, and `aliases` together in `data/models.json`. Alias values and the model keys in the snapshot/override JSON must match the `featured_models` name exactly; unmatched models there are skipped with a `[WARN]`, and a bad alias or tier name aborts the run. `index.html` reads its columns from the JSON.
+- **Hand-written facts:** when models or benchmarks change, also update what is typed into `index.html` (title, meta and `og:` tags, (i) panel) and `README.md`: the number of models, companies and benchmarks, the model names, and how many models Anthropic makes.
 - **Epoch AI benchmarks:** add a tuple to `EPOCH_BENCHMARKS` and an entry to `data/benchmark_info.json`. `score_col` must match the CSV header, and `scale` converts fractions to percentages.
 - **Curated scores:** edit `data/manual_overrides.json`, never `data/benchmarks.json`, which is overwritten on every run.
