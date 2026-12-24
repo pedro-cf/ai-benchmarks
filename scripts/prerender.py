@@ -37,9 +37,10 @@ def cells(scores, models, unit, higher_is_better=True):
 
 
 def render_head(data, models, count):
+    color = {m: f"var(--s{i})" if i <= 8 else "var(--muted)" for i, m in enumerate(data["models"], 1)}
     names = "".join(
-        f'<th scope="col" data-series style="--series: {f"var(--s{i})" if i <= 8 else "var(--muted)"}">'
-        f'{linked(m, data["model_links"].get(m))}</th>' for i, m in enumerate(models, 1))
+        f'<th scope="col" data-series style="--series: {color[m]}">'
+        f'{linked(m, data["model_links"].get(m))}</th>' for m in models)
     head = f'<tr><th class="bench" scope="col">Benchmarks<span class="count" id="count" aria-live="polite">{count}</span></th>{names}</tr>'
     if data.get("overall"):
         head += ('\n<tr class="overall"><th class="bench" scope="row"><span class="name">Overall</span>'
@@ -66,7 +67,8 @@ def main():
     site = Path(sys.argv[1])
     data = json.loads((site / "data/benchmarks.json").read_text(encoding="utf-8"))
     page = (site / "index.html").read_text(encoding="utf-8")
-    models = data["models"]
+    overall = data.get("overall") or {}
+    models = sorted(data["models"], key=lambda m: -overall.get(m, -1))  # Column order, as sortModels in index.html
     rows = [r for r in data["rows"] if any(r["scores"].get(m) is not None for m in models)]
     updated = data["updated_at"]
 

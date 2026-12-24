@@ -387,7 +387,8 @@
   </div>
 
   <script>
-    let MODELS = [];
+    let FEATURED = [];  // The models in the data's order, which sets their colors
+    let MODELS = [];    // The same models in column order: best current Overall first
     let MODEL_LINKS = {};
     let ROWS = [];
     let OVERALL = null;    // The Overall row as shown, for the current filters
@@ -480,7 +481,7 @@
         </tr>`;
     }
 
-    // Colors follow the column, so filtering or ranking never repaints a model.
+    // Colors follow the model, so filtering or ranking never repaints one.
     function seriesColor(i) {
       return i < 8 ? `var(--s${i + 1})` : "var(--muted)";
     }
@@ -508,15 +509,15 @@
     // Sets OVERALL and LINES from the rows that are shown. With every counted row shown, the published values are used.
     function updateOverall(shown) {
       const rows = shown.filter(r => r.counts_in_overall);
-      const line = (m, steps) => ({ i: MODELS.indexOf(m), color: seriesColor(MODELS.indexOf(m)), steps });
+      const line = (m, steps) => ({ i: FEATURED.indexOf(m), color: seriesColor(FEATURED.indexOf(m)), steps });
       const step = ([day, v, name]) => ({ time: Date.parse(day), v, name });
       if (!PUBLISHED || rows.length === ROWS.filter(r => r.counts_in_overall).length) {
         OVERALL = PUBLISHED;
-        LINES = MODELS.filter(m => PROGRESS[m]?.length).map(m => line(m, PROGRESS[m].map(step)));
+        LINES = FEATURED.filter(m => PROGRESS[m]?.length).map(m => line(m, PROGRESS[m].map(step)));
         return;
       }
       const enough = get => rows.filter(r => get(r) !== null).length >= MIN_SCORES;
-      const compared = MODELS.filter(m => enough(r => score(r, m)));
+      const compared = FEATURED.filter(m => enough(r => score(r, m)));
       OVERALL = { scores: {} };
       LINES = [];
       for (const m of compared) {
@@ -535,6 +536,12 @@
         const [day, , name] = PROGRESS[m].at(-1);
         LINES.push(line(m, [...steps, [day, own, name]].map(step)));
       }
+    }
+
+    // Best Overall first. Models without one in this filter go last, ordered by their Overall for all benchmarks.
+    function sortModels() {
+      const value = (row, m) => (row && score(row, m)) ?? -1;
+      MODELS = [...FEATURED].sort((a, b) => value(OVERALL, b) - value(OVERALL, a) || value(PUBLISHED, b) - value(PUBLISHED, a));
     }
 
     // ---- Overall over time ----
@@ -750,7 +757,8 @@
       text(`Overall${filters.length ? ` (${filters.join(", ")})` : ""}: average win rate vs. each other model`, pad, 78, "400 15px", color("--muted"));
       MODELS.forEach((m, i) => {
         const x = pad + i % perRow * (W - 2 * pad) / perRow, y = 112 + Math.floor(i / perRow) * 26;
-        ctx.fillStyle = color(i < 8 ? `--s${i + 1}` : "--muted");
+        const s = FEATURED.indexOf(m);
+        ctx.fillStyle = color(s < 8 ? `--s${s + 1}` : "--muted");
         ctx.fillRect(x, y - 7, 16, 4);
         const v = OVERALL && score(OVERALL, m);
         const width = text(m, x + 24, y, "400 15px", color("--text"));
@@ -790,12 +798,12 @@
     }
     document.querySelector("table").addEventListener("pointerover", e => {
       const cell = e.target.closest("th, td");
-      focusSeries(cell && cell.colSpan === 1 ? cell.cellIndex - 1 : -1);
+      focusSeries(cell && cell.colSpan === 1 ? FEATURED.indexOf(MODELS[cell.cellIndex - 1]) : -1);
     });
     document.querySelector("table").addEventListener("pointerleave", () => focusSeries(-1));
 
     function renderHead() {
-      const names = `<tr><th class="bench" scope="col">Benchmarks<span class="count" id="count" aria-live="polite"></span></th>${MODELS.map((m, i) => `<th scope="col" data-series style="--series: ${seriesColor(i)}">${linked(m, MODEL_LINKS[m])}</th>`).join("")}</tr>`;
+      const names = `<tr><th class="bench" scope="col">Benchmarks<span class="count" id="count" aria-live="polite"></span></th>${MODELS.map(m => `<th scope="col" data-series style="--series: ${seriesColor(FEATURED.indexOf(m))}">${linked(m, MODEL_LINKS[m])}</th>`).join("")}</tr>`;
       return names + renderOverall();
     }
 
@@ -836,14 +844,17 @@
     function render() {
       writeUrl();
       const filtered = getFiltered();
+      const order = MODELS.join("\n");
+      updateOverall(filtered);
+      sortModels();
+      const row = els.thead.querySelector(".overall");
+      if (MODELS.join("\n") !== order) els.thead.innerHTML = renderHead();
+      else if (row) row.outerHTML = renderOverall();
       els.resetBtn.hidden = !(els.search.value || els.tagFilter.value || els.completeOnly.checked);
       $("count").textContent = `${filtered.length < ROWS.length ? `${filtered.length} of ` : ""}${ROWS.length}`;
       els.tbody.innerHTML = filtered.length
         ? filtered.map(renderRow).join("")
         : `<tr><td class="empty" colspan="${MODELS.length + 1}">No benchmarks match these filters.</td></tr>`;
-      updateOverall(filtered);
-      const row = els.thead.querySelector(".overall");
-      if (row) row.outerHTML = renderOverall();
       if (END) drawChart();
     }
 
@@ -881,7 +892,7 @@
         const res = await fetch("./data/benchmarks.json", { cache: "no-cache" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        MODELS = Array.isArray(data.models) ? data.models : [];
+        MODELS = FEATURED = Array.isArray(data.models) ? data.models : [];
         MODEL_LINKS = data.model_links || {};
         ROWS = (Array.isArray(data.rows) ? data.rows : []).filter(r => MODELS.some(m => score(r, m) !== null));
 
@@ -890,6 +901,7 @@
         PROGRESS = data.progress || {};
         RELEASES = data.releases || {};
         document.documentElement.style.setProperty("--models", MODELS.length);
+        sortModels();
         els.thead.innerHTML = renderHead();
 
         const counts = new Map();
