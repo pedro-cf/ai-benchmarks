@@ -8,7 +8,7 @@ Static GitHub Pages dashboard (`index.html`) comparing featured AI models across
 
 - **Never read, print, log, or commit `.env` or `AA_API_KEY`.** `fetch.py` loads `.env` itself; CI uses `secrets.AA_API_KEY`.
 - **Never fabricate or estimate scores.** Leave unmeasured cells blank. Live data takes precedence over snapshots.
-- **Do not show live/snapshot indicators or a footer in the dashboard.** The author and Sponsor links sit in the page header. The (i) panel there tells visitors how scores, Overall and updates work: keep it true when that behavior changes.
+- **Do not show live/snapshot indicators or a footer in the dashboard.** The author link (the GitHub icon) and Sponsor sit in the page header, in one row with the filters; "Last updated" is in the (i) panel. The (i) panel there tells visitors how scores, Overall and updates work: keep it true when that behavior changes.
 - **Keep explanations in the (i) panel, and keep it short.** Do not add taglines or explanatory text to the visible page. Descriptions for search engines go in the meta tags.
 - **Keep the `google-site-verification` tag and the GoatCounter script in `index.html`.** Search Console access and the visitor statistics depend on them.
 - **Do not rename the repository.** That changes the page's address, and GitHub Pages does not redirect the old one.
