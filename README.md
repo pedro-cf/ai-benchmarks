@@ -1,10 +1,12 @@
-# Model Benchmarks
+# AI Model Benchmarks
 
 **See how the leading AI models compare: [pedro-cf.github.io/ai-benchmarks](https://pedro-cf.github.io/ai-benchmarks/)**
 
 [![Chart and table comparing AI models across benchmarks](https://pedro-cf.github.io/ai-benchmarks/preview.png)](https://pedro-cf.github.io/ai-benchmarks/)
 
-Eight leading AI models from seven companies, side by side on about 40 public benchmarks covering coding, math, science, law, health and more. It is free, needs no account and updates automatically.
+Eight leading AI models from seven companies, including GPT, Claude, Gemini and Grok, side by side on about 40 public benchmarks covering coding, math, science, law, health and more.
+
+One Overall win rate sums them up. Scores are never estimated, and benchmarks published by a company whose own models are compared don't count towards it. The page is free, needs no account and updates automatically.
 
 ## What you can do
 
@@ -12,7 +14,7 @@ Eight leading AI models from seven companies, side by side on about 40 public be
 - **See the big picture** in the Overall row, and how each model family has progressed in the chart.
 - **Focus on what matters to you** by searching or filtering by subject. The link keeps your filters, so you can share the view.
 - **Check the source** by clicking a benchmark, or open a model's announcement by clicking its name.
-- **Take the data with you** as CSV or JSON.
+- **Share the chart** with "Copy image", or take the data with you as CSV or JSON.
 
 ## How to read it
 
@@ -27,6 +29,19 @@ The (i) button on the page explains more.
 [Artificial Analysis](https://artificialanalysis.ai/), [Epoch AI](https://epoch.ai/benchmarks), [Arena](https://arena.ai/leaderboard), [Terminal-Bench](https://www.tbench.ai/) and [Anthropic's published results](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6). A few scores are entered by hand.
 
 Spotted a mistake or a missing score? [Open an issue](https://github.com/pedro-cf/ai-benchmarks/issues).
+
+## Use the data
+
+Everything on the page is in one JSON file, with no key needed:
+
+```python
+import requests
+
+data = requests.get("https://pedro-cf.github.io/ai-benchmarks/data/benchmarks.json").json()
+print(data["overall"])  # Overall win rate of each model, in percent
+```
+
+Each entry in `data["rows"]` is a benchmark with its `scores`, `unit`, `tags` and `url`. A model without a published score is left out of `scores`. Please credit the original sources when you reuse their scores.
 
 ## Support
 

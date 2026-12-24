@@ -71,6 +71,11 @@ jobs:
           sleep 2
           bash scripts/preview.sh http://127.0.0.1:8000/ _site/preview.png
 
+      # After the preview, which checks for the table to know that the page loaded its data.
+      - name: Write the scores into the page, and a sitemap
+        continue-on-error: true
+        run: python scripts/prerender.py _site
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

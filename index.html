@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Model Benchmarks</title>
-  <meta name="description" content="Published benchmark scores for leading AI models, side by side." />
+  <title>AI Model Benchmarks: GPT, Claude, Gemini, Grok and more</title>
+  <meta name="description" content="Compare leading AI models on about 40 public benchmarks for coding, math, science and more, with one overall win rate. No estimated scores." />
+  <meta name="google-site-verification" content="aD97tQ7ANtudm8bQBINl4W48xYBjaPf9OlKvzn9PRL0" />
   <link rel="canonical" href="https://pedro-cf.github.io/ai-benchmarks/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://pedro-cf.github.io/ai-benchmarks/" />
-  <meta property="og:title" content="Model Benchmarks" />
-  <meta property="og:description" content="Published benchmark scores for leading AI models, side by side." />
+  <meta property="og:title" content="AI Model Benchmarks: GPT, Claude, Gemini, Grok and more" />
+  <meta property="og:description" content="Compare leading AI models on about 40 public benchmarks for coding, math, science and more, with one overall win rate. No estimated scores." />
   <meta property="og:image" content="https://pedro-cf.github.io/ai-benchmarks/preview.png" />
   <meta property="og:image:width" content="2400" />
   <meta property="og:image:height" content="1260" />
@@ -94,6 +95,7 @@
     h1 { margin: 0; font-size: 20px; line-height: 26px; font-weight: 700; letter-spacing: -0.02em; }
     .meta, .count { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
     .meta { margin-left: auto; }
+    .tagline { width: 100%; margin: 0; color: var(--muted); }
     .title { display: flex; align-items: center; gap: 8px; }
     .info { position: relative; display: flex; }
     #infoBtn { display: flex; padding: 5px; background: none; border: 0; border-radius: 50%; color: var(--muted); cursor: pointer; }
@@ -177,8 +179,8 @@
     .chart-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 24px; }
     .chart h2 { margin: 0; color: var(--muted); font-size: 12px; font-weight: 500; }
     .ranges { display: flex; gap: 2px; margin-left: auto; }
-    .ranges button { padding: 2px 8px; background: none; border: 0; border-radius: 5px; color: var(--muted); font-size: 12px; cursor: pointer; }
-    .ranges button:hover { color: var(--text); }
+    .ranges button, .copy { padding: 2px 8px; background: none; border: 0; border-radius: 5px; color: var(--muted); font-size: 12px; cursor: pointer; }
+    .ranges button:hover, .copy:hover { color: var(--text); }
     .ranges button[aria-pressed="true"] { background: var(--tag); color: var(--text); }
     .plot { position: relative; height: 240px; }
     .plot svg { display: block; width: 100%; height: 100%; border-radius: 4px; touch-action: pan-y; }
@@ -318,7 +320,7 @@
   <div class="wrap">
     <header>
       <div class="title">
-        <h1>Model Benchmarks</h1>
+        <h1>AI Model Benchmarks</h1>
         <div class="info" id="info">
           <button type="button" id="infoBtn" aria-label="How this page works" aria-expanded="false" aria-controls="infoPanel">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4.5M12 8h.01"/></svg>
@@ -362,12 +364,14 @@
           Sponsor
         </a>
       </div>
+      <p class="tagline">About 40 public benchmarks side by side, plus one overall win rate. No estimated scores.</p>
     </header>
 
     <section class="chart" id="chart" aria-labelledby="chartTitle" hidden>
       <div class="chart-head">
         <h2 id="chartTitle">Overall</h2>
         <div class="ranges" id="ranges"></div>
+        <button id="copyBtn" class="copy" type="button" aria-live="polite" title="Copy the chart as an image">Copy image</button>
       </div>
       <div class="plot" id="plot"></div>
     </section>
@@ -524,7 +528,7 @@
         });
         return b;
       }));
-      new ResizeObserver(drawChart).observe($("plot"));
+      new ResizeObserver(() => drawChart()).observe($("plot"));
     }
 
     // A smooth path through every point that never rises above or dips below its neighbors (monotone cubic).
@@ -545,8 +549,8 @@
       return d;
     }
 
-    function drawChart() {
-      const plot = $("plot"), W = plot.clientWidth, H = plot.clientHeight;
+    function drawChart(plot = $("plot")) {
+      const W = plot.clientWidth, H = plot.clientHeight;
       if (!W || !H) return;
       const t1 = END, t0 = Math.max(START, END - rangeDays * DAY);
       const box = { left: 36, right: W - 8, top: 7, bottom: H - 26 };
@@ -649,6 +653,91 @@
       });
     }
 
+    // The chart as a 1200x630 image (at 2x) that makes sense away from the page: with model names, scores and the address.
+    async function chartImage() {
+      const W = 1200, H = 630, pad = 36, perRow = 4;
+      const css = getComputedStyle(document.documentElement);
+      const color = name => css.getPropertyValue(name).trim();
+      const chartTop = 104 + Math.ceil(MODELS.length / perRow) * 26, chartHeight = H - chartTop - 52;
+
+      // Draw a copy off screen, then move its styles inline, because an image cannot use the page's stylesheet.
+      const plot = document.createElement("div");
+      plot.className = "plot";
+      plot.style.cssText = `position: fixed; left: -9999px; width: ${W - 2 * pad}px; height: ${chartHeight}px`;
+      document.body.append(plot);
+      let source;
+      try {
+        drawChart(plot);
+        const svg = plot.querySelector("svg");
+        svg.setAttribute("width", W - 2 * pad);
+        svg.setAttribute("height", chartHeight);
+        svg.querySelectorAll("line, text, path, circle").forEach(el => {
+          const style = getComputedStyle(el);
+          for (const p of ["fill", "stroke", "stroke-width", "stroke-dasharray", "stroke-linecap", "stroke-linejoin", "font-family", "font-size"]) {
+            el.style.setProperty(p, style.getPropertyValue(p));
+          }
+        });
+        source = new XMLSerializer().serializeToString(svg);
+      } finally {
+        plot.remove();
+      }
+      const image = new Image();
+      image.src = `data:image/svg+xml,${encodeURIComponent(source)}`;
+      await image.decode();
+
+      const canvas = document.createElement("canvas");
+      canvas.width = W * 2;
+      canvas.height = H * 2;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(2, 2);
+      const family = getComputedStyle(document.body).fontFamily;
+      const text = (value, x, y, font, fill, align = "left") => {
+        ctx.font = `${font} ${family}`;
+        ctx.fillStyle = fill;
+        ctx.textAlign = align;
+        ctx.fillText(value, x, y);
+        return ctx.measureText(value).width;
+      };
+      ctx.fillStyle = color("--surface");
+      ctx.fillRect(0, 0, W, H);
+      text("AI Model Benchmarks", pad, 52, "700 26px", color("--text"));
+      text("Overall: average win rate vs. each other model", pad, 78, "400 15px", color("--muted"));
+      MODELS.forEach((m, i) => {
+        const x = pad + i % perRow * (W - 2 * pad) / perRow, y = 112 + Math.floor(i / perRow) * 26;
+        ctx.fillStyle = color(i < 8 ? `--s${i + 1}` : "--muted");
+        ctx.fillRect(x, y - 7, 16, 4);
+        const v = OVERALL && score(OVERALL, m);
+        const width = text(m, x + 24, y, "400 15px", color("--text"));
+        if (v !== null) text(fmt(v, "%"), x + 32 + width, y, "700 15px", color("--text"));
+      });
+      ctx.drawImage(image, pad, chartTop, W - 2 * pad, chartHeight);
+      const address = document.querySelector('link[rel="canonical"]').href.replace(/^https?:\/\/|\/$/g, "");
+      text(address, pad, H - 20, "600 15px", color("--text"));
+      text(new Date(END).toISOString().slice(0, 10), W - pad, H - 20, "400 15px", color("--muted"), "right");
+      return new Promise((resolve, reject) => canvas.toBlob(b => b ? resolve(b) : reject(new Error("No image")), "image/png"));
+    }
+
+    // Browsers that cannot copy images download it instead.
+    async function copyChart() {
+      let label;
+      try {
+        const blob = chartImage();
+        try {
+          // Safari only accepts the promise itself, passed during the click.
+          await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+          label = "Copied";
+        } catch {
+          download(await blob, "ai-model-benchmarks.png");
+          label = "Downloaded";
+        }
+      } catch (err) {
+        console.warn("No chart image:", err);
+        label = "Failed";
+      }
+      $("copyBtn").textContent = label;
+      setTimeout(() => { $("copyBtn").textContent = "Copy image"; }, 2000);
+    }
+
     // Pointing at a model's column brings its line forward.
     function focusSeries(index) {
       $("plot").querySelectorAll("[data-i]").forEach(el => el.classList.toggle("dim", index >= 0 && +el.dataset.i !== index));
@@ -714,19 +803,22 @@
       return `"${String(val ?? "").replace(/"/g, '""')}"`;
     }
 
+    function download(blob, name) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
     function exportCsv() {
       const lines = [
         ["Benchmark", "Tags", "Source", "Link", "Unit", ...MODELS],
         ...(OVERALL ? [["Overall", "Average win rate", "", "", "%", ...MODELS.map(m => score(OVERALL, m))]] : []),
         ...getFiltered().map(r => [r.benchmark, tagsOf(r).join("; "), r.source, r.url, r.unit, ...MODELS.map(m => score(r, m))]),
       ].map(cols => cols.map(csvCell).join(","));
-      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "model-benchmarks.csv";
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      download(new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" }), "model-benchmarks.csv");
     }
 
     async function init() {
@@ -789,6 +881,7 @@
     els.completeOnly.addEventListener("change", render);
     els.resetBtn.addEventListener("click", resetFilters);
     els.exportBtn.addEventListener("click", exportCsv);
+    $("copyBtn").addEventListener("click", copyChart);
     init();
   </script>
 </body>
