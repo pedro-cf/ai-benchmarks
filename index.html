@@ -925,20 +925,13 @@
       }
     }
 
-    // Hover opens the panel for a mouse; click, tap or Enter pins it open.
+    // Only a click, tap or Enter opens the panel: on hover it opened by accident on the way to the filters.
     const info = $("info"), infoBtn = $("infoBtn"), infoPanel = $("infoPanel");
-    let infoPinned = false, infoTimer;
     function showInfo(open) {
-      clearTimeout(infoTimer);
       infoPanel.hidden = !open;
       infoBtn.setAttribute("aria-expanded", open);
-      if (!open) infoPinned = false;
     }
-    info.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") showInfo(true); });
-    info.addEventListener("pointerleave", e => {
-      if (e.pointerType === "mouse" && !infoPinned) infoTimer = setTimeout(() => showInfo(false), 200);
-    });
-    infoBtn.addEventListener("click", () => { infoPinned = !infoPinned; showInfo(infoPinned); });
+    infoBtn.addEventListener("click", () => showInfo(infoPanel.hidden));
     document.addEventListener("click", e => { if (!info.contains(e.target)) showInfo(false); });
     document.addEventListener("keydown", e => { if (e.key === "Escape") showInfo(false); });
 
