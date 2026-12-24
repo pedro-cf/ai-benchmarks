@@ -388,7 +388,7 @@
 
   <script>
     let FEATURED = [];  // The models in the data's order, which sets their colors
-    let MODELS = [];    // The same models in column order: best current Overall first
+    let MODELS = [];    // The same models in column order: best Overall first, whatever the filters
     let MODEL_LINKS = {};
     let ROWS = [];
     let OVERALL = null;    // The Overall row as shown, for the current filters
@@ -544,10 +544,10 @@
       }
     }
 
-    // Best Overall first. Models without one in this filter go last, ordered by their Overall for all benchmarks.
+    // Best Overall for all benchmarks first. Filters do not move columns.
     function sortModels() {
-      const value = (row, m) => (row && score(row, m)) ?? -1;
-      MODELS = [...FEATURED].sort((a, b) => value(OVERALL, b) - value(OVERALL, a) || value(PUBLISHED, b) - value(PUBLISHED, a));
+      const value = m => (PUBLISHED && score(PUBLISHED, m)) ?? -1;
+      MODELS = [...FEATURED].sort((a, b) => value(b) - value(a));
     }
 
     // ---- Overall over time ----
@@ -850,12 +850,9 @@
     function render() {
       writeUrl();
       const filtered = getFiltered();
-      const order = MODELS.join("\n");
       updateOverall(filtered);
-      sortModels();
       const row = els.thead.querySelector(".overall");
-      if (MODELS.join("\n") !== order) els.thead.innerHTML = renderHead();
-      else if (row) row.outerHTML = renderOverall();
+      if (row) row.outerHTML = renderOverall();
       els.resetBtn.hidden = !(els.search.value || els.tagFilter.value || els.completeOnly.checked);
       $("count").textContent = `${filtered.length < ROWS.length ? `${filtered.length} of ` : ""}${ROWS.length}`;
       els.tbody.innerHTML = filtered.length
