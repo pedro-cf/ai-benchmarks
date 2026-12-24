@@ -553,7 +553,7 @@
       const W = plot.clientWidth, H = plot.clientHeight;
       if (!W || !H) return;
       const t1 = END, t0 = Math.max(START, END - rangeDays * DAY);
-      const box = { left: 36, right: W - 8, top: 7, bottom: H - 26 };
+      const box = { left: 42, right: W - 8, top: 7, bottom: H - 26 };
       const x = t => box.left + (t - t0) / (t1 - t0) * (box.right - box.left);
       const y = v => box.bottom - v / 100 * (box.bottom - box.top);
 
