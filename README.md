@@ -4,7 +4,7 @@
 
 [![Chart and table comparing AI models across benchmarks](https://pedro-cf.github.io/ai-benchmarks/preview.png)](https://pedro-cf.github.io/ai-benchmarks/)
 
-Eight leading AI models from seven companies, including GPT, Claude, Gemini and Grok, side by side on about 40 public benchmarks covering coding, math, science, law, health and more.
+Leading AI models, including GPT, Claude, Gemini and Grok, side by side on public benchmarks covering coding, math, science, law, health and more.
 
 One Overall win rate sums them up. Scores are never estimated, and benchmarks published by a company whose own models are compared don't count towards it. The page is free, needs no account and updates automatically.
 
