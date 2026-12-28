@@ -17,7 +17,7 @@ convention = "google"
 [tool.vulture]
 paths = ["scripts", ".claude/scripts", "tests"]
 min_confidence = 60
-ignore_names = []
+ignore_names = ["encoding"]  # Set on a response, and read by requests in r.text
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

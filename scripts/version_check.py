@@ -1,7 +1,8 @@
 """Find newer versions of the featured models, and report them and data problems as GitHub issues.
 
 fetch.py calls find_newer() with every model name its sources list. Run as a script (in CI, with
-GH_TOKEN set), this opens one issue per new version and per alert from fetch.py. Featured models are never switched automatically.
+GH_TOKEN set), this opens one issue per new version and per alert from fetch.py. Featured
+models are never switched automatically.
 """
 
 import json
@@ -55,7 +56,10 @@ def parse_name(name):
 
 
 def find_newer(featured, tier_priority, seen):
-    """Models newer than a featured one: same line with a higher version, or same brand with a higher major."""
+    """Models newer than a featured one.
+
+    That is the same line with a higher version, or the same brand with a higher major version.
+    """
     models = {}
     for item in seen:
         words, version = parse_name(item["name"])
@@ -88,7 +92,7 @@ def find_newer(featured, tier_priority, seen):
             next_major = words[0] in {w[0] for w in lines} and version[0] > current[0]
             if not (same_line or next_major):
                 continue
-            # Version numbers can mislead (Grok 4.20 came before Grok 4.7), so trust dates when known.
+            # Version numbers can mislead (Grok 4.20 came before Grok 4.7), so trust known dates.
             if current_date and m["dates"] and min(m["dates"]) <= current_date:
                 continue
             key = (words, version)
@@ -105,6 +109,7 @@ def find_newer(featured, tier_priority, seen):
 
 
 def issue_text(new):
+    """The title and body of the issue for a new version."""
     # Names come from external sites, so keep only characters a model name needs.
     clean = {k: re.sub(r"[^A-Za-z0-9 ._()-]", "", new[k]) for k in ("id", "name")}
     relation = (
@@ -123,12 +128,18 @@ def issue_text(new):
 
 
 def gh(*args, stdin=None):
-    return subprocess.run(
-        ["gh", *args], input=stdin, check=True, capture_output=True, text=True
+    """Run the GitHub CLI and return its output."""
+    return subprocess.run(  # noqa: S603  (no shell, and the arguments are our own)
+        ["gh", *args],  # noqa: S607  (CI and local machines have gh in different folders)
+        input=stdin,
+        check=True,
+        capture_output=True,
+        text=True,
     ).stdout
 
 
 def main():
+    """Open or update an issue for every new version and alert."""
     newer = json.loads(NEW_VERSIONS_PATH.read_text(encoding="utf-8"))
     alerts = json.loads(ALERTS_PATH.read_text(encoding="utf-8"))
     print(f"{len(newer)} newer versions and {len(alerts)} alerts found")
