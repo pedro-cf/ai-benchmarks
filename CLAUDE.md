@@ -25,7 +25,7 @@ python -m http.server 8000    # serve the dashboard; index.html fetches JSON, so
 
 `preview.png` is a dark-theme screenshot of the page (1280x672 at 1.875x scale, 2400x1260 pixels), used in the README and link previews. CI retakes it for every deploy with `scripts/preview.sh`, without committing it; the committed copy is only the fallback.
 
-There is no build step, linter, or test suite. To check a pipeline change, run the fetcher and review its `[OK]`/`[WARN]` lines and the `data/benchmarks.json` diff.
+There is no build step or linter. `python -m pytest -q` tests only the helper scripts in `.claude/scripts/`. To check a pipeline change, run the fetcher and review its `[OK]`/`[WARN]` lines and the `data/benchmarks.json` diff.
 
 ## How the pipeline fits together
 
