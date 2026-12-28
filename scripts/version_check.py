@@ -3,6 +3,7 @@
 fetch.py calls find_newer() with every model name its sources list. Run as a script (in CI, with
 GH_TOKEN set), this opens one issue per new version and per alert from fetch.py. Featured models are never switched automatically.
 """
+
 import json
 import re
 import subprocess
@@ -14,8 +15,26 @@ ALERTS_PATH = ROOT / "alerts.json"
 
 # Words that describe a run or release stage rather than a different model.
 NOISE = {
-    "max", "xhigh", "high", "medium", "low", "minimal", "none", "unknown", "reasoning", "non", "thinking",
-    "adaptive", "fallback", "together", "preview", "pre", "release", "beta", "exp", "latest",
+    "max",
+    "xhigh",
+    "high",
+    "medium",
+    "low",
+    "minimal",
+    "none",
+    "unknown",
+    "reasoning",
+    "non",
+    "thinking",
+    "adaptive",
+    "fallback",
+    "together",
+    "preview",
+    "pre",
+    "release",
+    "beta",
+    "exp",
+    "latest",
 }
 
 
@@ -42,7 +61,9 @@ def find_newer(featured, tier_priority, seen):
         words, version = parse_name(item["name"])
         if not words or not version:
             continue
-        m = models.setdefault((words, version), {"names": set(), "dates": set(), "scored_on": set()})
+        m = models.setdefault(
+            (words, version), {"names": set(), "dates": set(), "scored_on": set()}
+        )
         m["names"].add(item["name"].split("/")[-1].split("_")[0])
         if item["scored_on"]:  # None means the source only lists the model.
             m["scored_on"].add(item["scored_on"])
@@ -57,7 +78,9 @@ def find_newer(featured, tier_priority, seen):
         if not current:
             print(f"[WARN] Version check: no version number in the slugs of {model}")
             continue
-        current_date = max((min(models[k]["dates"]) for k in own if k in models and models[k]["dates"]), default="")
+        current_date = max(
+            (min(models[k]["dates"]) for k in own if k in models and models[k]["dates"]), default=""
+        )
         for (words, version), m in models.items():
             if not m["scored_on"]:
                 continue
@@ -84,7 +107,11 @@ def find_newer(featured, tier_priority, seen):
 def issue_text(new):
     # Names come from external sites, so keep only characters a model name needs.
     clean = {k: re.sub(r"[^A-Za-z0-9 ._()-]", "", new[k]) for k in ("id", "name")}
-    relation = "a newer version of" if new["same_line"] else "from the same maker, with a higher major version than,"
+    relation = (
+        "a newer version of"
+        if new["same_line"]
+        else "from the same maker, with a higher major version than,"
+    )
     scored = "\n".join(f"- {b}" for b in new["scored_on"])
     body = (
         f"`{clean['name']}` looks like {relation} **{new['featured']}**.\n\n"
@@ -96,7 +123,9 @@ def issue_text(new):
 
 
 def gh(*args, stdin=None):
-    return subprocess.run(["gh", *args], input=stdin, check=True, capture_output=True, text=True).stdout
+    return subprocess.run(
+        ["gh", *args], input=stdin, check=True, capture_output=True, text=True
+    ).stdout
 
 
 def main():
@@ -106,12 +135,26 @@ def main():
     reports = [issue_text(new) for new in newer] + [(a["title"], a["body"]) for a in alerts]
     if not reports:
         return
-    issues = json.loads(gh("issue", "list", "--state", "all", "--limit", "1000", "--json", "title,state,number,body"))
+    issues = json.loads(
+        gh(
+            "issue",
+            "list",
+            "--state",
+            "all",
+            "--limit",
+            "1000",
+            "--json",
+            "title,state,number,body",
+        )
+    )
     existing = {i["title"]: i for i in issues}
     for title, body in reports:
         issue = existing.get(title)
         if issue is None:
-            print("Opened", gh("issue", "create", "--title", title, "--body-file", "-", stdin=body).strip())
+            print(
+                "Opened",
+                gh("issue", "create", "--title", title, "--body-file", "-", stdin=body).strip(),
+            )
         elif issue["state"] == "OPEN" and issue["body"].strip() != body.strip():
             gh("issue", "edit", str(issue["number"]), "--body-file", "-", stdin=body)
             print(f"Updated #{issue['number']}")

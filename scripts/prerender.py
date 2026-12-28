@@ -5,6 +5,7 @@ Usage: prerender.py <site-dir>    (a copy of index.html with data/benchmarks.jso
 Fills the empty table in <site-dir>/index.html and writes sitemap.xml. The page's own script
 replaces this table when it loads, so the markup here must match renderHead and renderRow in index.html.
 """
+
 import json
 import re
 import sys
@@ -37,23 +38,31 @@ def cells(scores, models, unit, higher_is_better=True):
 
 
 def render_head(data, models, count):
-    color = {m: f"var(--s{i})" if i <= 8 else "var(--muted)" for i, m in enumerate(data["models"], 1)}
+    color = {
+        m: f"var(--s{i})" if i <= 8 else "var(--muted)" for i, m in enumerate(data["models"], 1)
+    }
     names = "".join(
         f'<th scope="col" data-series style="--series: {color[m]}">'
-        f'{linked(m, data["model_links"].get(m))}</th>' for m in models)
+        f"{linked(m, data['model_links'].get(m))}</th>"
+        for m in models
+    )
     head = f'<tr><th class="bench" scope="col">Benchmarks<span class="count" id="count" aria-live="polite">{count}</span></th>{names}</tr>'
     if data.get("overall"):
-        head += ('\n<tr class="overall"><th class="bench" scope="row"><span class="name">Overall</span>'
-                 '<span class="sub">Average win rate vs. each other model</span></th>'
-                 f'{cells(data["overall"], models, "%")}</tr>')
+        head += (
+            '\n<tr class="overall"><th class="bench" scope="row"><span class="name">Overall</span>'
+            '<span class="sub">Average win rate vs. each other model</span></th>'
+            f"{cells(data['overall'], models, '%')}</tr>"
+        )
     return head
 
 
 def render_row(row, models):
     tags = "".join(f'<span class="tag">{escape(t)}</span>' for t in row.get("tags", []))
-    return (f'<tr><th class="bench" scope="row"><span class="name">{linked(row["benchmark"], row.get("url"))}</span>'
-            f'<span class="tags">{tags}</span></th>'
-            f'{cells(row["scores"], models, row["unit"], row.get("higher_is_better", True))}</tr>')
+    return (
+        f'<tr><th class="bench" scope="row"><span class="name">{linked(row["benchmark"], row.get("url"))}</span>'
+        f'<span class="tags">{tags}</span></th>'
+        f"{cells(row['scores'], models, row['unit'], row.get('higher_is_better', True))}</tr>"
+    )
 
 
 def fill(page, start, placeholder, end, content):
@@ -68,17 +77,29 @@ def main():
     data = json.loads((site / "data/benchmarks.json").read_text(encoding="utf-8"))
     page = (site / "index.html").read_text(encoding="utf-8")
     overall = data.get("overall") or {}
-    models = sorted(data["models"], key=lambda m: -overall.get(m, -1))  # Column order, as sortModels in index.html
+    models = sorted(
+        data["models"], key=lambda m: -overall.get(m, -1)
+    )  # Column order, as sortModels in index.html
     rows = [r for r in data["rows"] if any(r["scores"].get(m) is not None for m in models)]
     updated = data["updated_at"]
 
     page = fill(page, '<thead id="thead">', "", "</thead>", render_head(data, models, len(rows)))
-    page = fill(page, '<tbody id="tbody">', "", "</tbody>", "\n".join(render_row(r, models) for r in rows))
-    page = fill(page, '<span id="meta">', "Loading…", "</span>", f'Last updated: {updated[:19].replace("T", " ")} UTC')
+    page = fill(
+        page, '<tbody id="tbody">', "", "</tbody>", "\n".join(render_row(r, models) for r in rows)
+    )
+    page = fill(
+        page,
+        '<span id="meta">',
+        "Loading…",
+        "</span>",
+        f"Last updated: {updated[:19].replace('T', ' ')} UTC",
+    )
     url = re.search(r'<link rel="canonical" href="([^"]+)"', page).group(1)
-    sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
-               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-               f'  <url><loc>{url}</loc><lastmod>{updated[:10]}</lastmod></url>\n</urlset>\n')
+    sitemap = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"  <url><loc>{url}</loc><lastmod>{updated[:10]}</lastmod></url>\n</urlset>\n"
+    )
 
     # Written last, so an error above leaves the page as it was.
     (site / "index.html").write_text(page, encoding="utf-8")
