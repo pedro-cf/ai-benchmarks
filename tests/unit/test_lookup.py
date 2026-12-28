@@ -1,15 +1,9 @@
 """Tests for .claude/scripts/lookup.py: a number must never be credited to the wrong model."""
 
-import importlib.util
 import json
-from pathlib import Path
 
+import lookup
 import pytest
-
-PATH = Path(__file__).resolve().parents[2] / ".claude/scripts/lookup.py"
-spec = importlib.util.spec_from_file_location("lookup", PATH)
-lookup = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(lookup)
 
 PAGE = "junk {" + json.dumps(
     {

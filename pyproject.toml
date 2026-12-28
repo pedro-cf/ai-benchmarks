@@ -24,4 +24,5 @@ ignore_names = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = [".claude/scripts"]
 addopts = ["-ra", "--strict-markers", "--strict-config"]

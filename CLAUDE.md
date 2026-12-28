@@ -12,20 +12,20 @@ Static GitHub Pages dashboard (`index.html`) comparing featured AI models across
 - **Keep explanations in the (i) panel, and keep it short.** Do not add taglines or explanatory text to the visible page. Descriptions for search engines go in the meta tags.
 - **Keep the `google-site-verification` tag and the GoatCounter script in `index.html`.** Search Console access and the visitor statistics depend on them.
 - **Do not rename the repository.** That changes the page's address, and GitHub Pages does not redirect the old one.
-- **Keep `fetch.py` to stdlib + `requests`**, which is all CI installs.
+- **Keep `fetch.py` to stdlib + `requests`**, which is all CI installs (pinned in `requirements.txt`). Once a month run `python -m pre_commit run pip-audit --all-files`, which looks for known security holes in them.
 - **Leave `data/aliases.json` alone** unless asked. It is unused; active aliases are in `data/models.json`.
 
 ## Commands
 
 ```bash
-pip install requests          # only dependency (CI uses Python 3.12)
+pip install -r requirements.txt  # requests and what it needs (CI uses Python 3.12)
 python scripts/fetch.py       # regenerate data/benchmarks.json (hits the network)
 python -m http.server 8000    # serve the dashboard; index.html fetches JSON, so file:// won't work
 ```
 
 `preview.png` is a dark-theme screenshot of the page (1280x672 at 1.875x scale, 2400x1260 pixels), used in the README and link previews. CI retakes it for every deploy with `scripts/preview.sh`, without committing it; the committed copy is only the fallback.
 
-There is no build step. Ruff, vulture and gitleaks run at each commit through pre-commit (`python -m pre_commit install` once per clone). `python -m pytest -q` tests only the helper scripts in `.claude/scripts/`. To check a pipeline change, run the fetcher and review its `[OK]`/`[WARN]` lines and the `data/benchmarks.json` diff.
+There is no build step. Ruff, vulture, gitleaks, a check for copied code and the unit tests run at each commit through pre-commit (`python -m pre_commit install` once per clone). `python -m pytest -q` tests only the helper scripts in `.claude/scripts/`. To check a pipeline change, run the fetcher and review its `[OK]`/`[WARN]` lines and the `data/benchmarks.json` diff.
 
 ## How the pipeline fits together
 

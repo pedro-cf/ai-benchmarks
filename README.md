@@ -51,7 +51,7 @@ Made by [pedro-cf](https://github.com/pedro-cf). If you find it useful, you can 
 <summary>Run your own copy</summary>
 
 ```bash
-pip install requests
+pip install -r requirements.txt
 python scripts/fetch.py
 python -m http.server 8000
 ```

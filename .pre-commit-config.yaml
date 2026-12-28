@@ -13,3 +13,26 @@ repos:
     rev: v8.30.1
     hooks:
       - id: gitleaks
+  # Known security holes in packages. Also once a month: pre-commit run pip-audit --all-files
+  - repo: https://github.com/pypa/pip-audit
+    rev: v2.10.1
+    hooks:
+      - id: pip-audit
+        args: [-r, requirements.txt, --no-deps, --disable-pip]
+        files: ^requirements\.txt$
+  # Only its check for copied code: the same 10 or more lines in two files
+  - repo: https://github.com/pylint-dev/pylint
+    rev: v4.2.1
+    hooks:
+      - id: pylint
+        name: duplicate code
+        args: [--disable=all, --enable=duplicate-code, --min-similarity-lines=10, --recursive=y, --score=n, scripts, .claude/scripts, tests]
+        pass_filenames: false
+  - repo: local
+    hooks:
+      - id: tests-unit
+        name: unit tests
+        entry: python -X utf8 -m pytest -q tests/unit
+        language: system
+        types_or: [python, toml]
+        pass_filenames: false
