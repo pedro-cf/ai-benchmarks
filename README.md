@@ -26,7 +26,7 @@ The (i) button on the page explains more.
 
 ## Where the scores come from
 
-[Artificial Analysis](https://artificialanalysis.ai/), [Epoch AI](https://epoch.ai/benchmarks), [Arena](https://arena.ai/leaderboard), [Terminal-Bench](https://www.tbench.ai/) and [Anthropic's published results](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6). A few scores are entered by hand.
+[Artificial Analysis](https://artificialanalysis.ai/), [Epoch AI](https://epoch.ai/benchmarks), [Arena](https://arena.ai/leaderboard), [Terminal-Bench](https://www.tbench.ai/) and [Anthropic's published results](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6). Some scores are entered by hand, from these sources or a benchmark's own leaderboard.
 
 Spotted a mistake or a missing score? [Open an issue](https://github.com/pedro-cf/ai-benchmarks/issues).
 

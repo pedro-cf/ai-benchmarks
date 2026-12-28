@@ -1,6 +1,6 @@
 {
-  "note": "Scores that cannot be fetched. Each was checked against page 218 of the Claude Opus 5.6 system card, except STEM Professor Bench for Opus 5.6: page 229, with the safety classifier the released model has (76.6 without it).",
-  "checked_on": "2026-12-24",
+  "note": "Scores that cannot be fetched. Those from the Claude Opus 5.6 system card were checked against page 218 of it, except STEM Professor Bench for Opus 5.6: page 229, with the safety classifier the released model has (76.6 without it). The others were checked on 2026-12-28 on the benchmark's own leaderboard (Cognition, Zapier, Surge AI, Sakana AI) or on Artificial Analysis' page for it, which is each row's link in benchmark_info.json, except GDP.pdf (surgehq.ai/benchmarks/gdp-pdf) and ALE-Bench (sakanaai.github.io/ALE-Bench-Leaderboard).",
+  "checked_on": "2026-12-28",
   "benchmarks": [
     {
       "benchmark": "ArXivMath (No tools)",
@@ -34,14 +34,18 @@
     },
     {
       "benchmark": "Humanity's Last Exam Diamond (No tools)",
-      "source": "Claude Opus 5.6 system card",
+      "source": "Claude Opus 5.6 system card + Artificial Analysis",
       "unit": "%",
       "higher_is_better": true,
       "scores": {
         "Opus 5.6": 78.5,
         "Fable 5.2": 79.3,
         "GPT-6.3 Astra": 73.9,
-        "Gemini 4 Neon": 71.3
+        "Gemini 4 Neon": 71.3,
+        "Muse Wonder": 39.0,
+        "Kimi K3.1 Pro": 37.3,
+        "DeepSeek V4.1 Flash": 33.1,
+        "Grok 4.7": 23.2
       }
     },
     {
@@ -68,24 +72,81 @@
     },
     {
       "benchmark": "GDPval-AA v2.1",
-      "source": "Claude Opus 5.6 system card",
+      "source": "Claude Opus 5.6 system card + Artificial Analysis",
       "unit": "Elo",
       "higher_is_better": true,
       "scores": {
         "Opus 5.6": 1766,
-        "Fable 5.2": 1833
+        "Fable 5.2": 1833,
+        "Muse Wonder": 1770,
+        "Kimi K3.1 Pro": 1857,
+        "Grok 4.7": 1722
       }
     },
     {
       "benchmark": "AA-Briefcase v1.1",
-      "source": "Claude Opus 5.6 system card",
+      "source": "Claude Opus 5.6 system card + Artificial Analysis",
       "unit": "Elo",
       "higher_is_better": true,
       "scores": {
         "Opus 5.6": 1758,
         "Fable 5.2": 1776,
         "GPT-6.3 Astra": 1751,
-        "Gemini 4 Neon": 1692
+        "Gemini 4 Neon": 1692,
+        "Muse Wonder": 1659,
+        "Kimi K3.1 Pro": 1662,
+        "DeepSeek V4.1 Flash": 1632,
+        "Grok 4.7": 1629
+      }
+    },
+    {
+      "benchmark": "FrontierCode 2.0",
+      "source": "Anthropic announcement + Cognition",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Muse Wonder": 25.3,
+        "Kimi K3.1 Pro": 19.9,
+        "DeepSeek V4.1 Flash": 30.0,
+        "Grok 4.7": 28.9
+      }
+    },
+    {
+      "benchmark": "AutomationBench 1.5",
+      "source": "Anthropic announcement + Zapier",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Kimi K3.1 Pro": 45.0,
+        "DeepSeek V4.1 Flash": 14.0
+      }
+    },
+    {
+      "benchmark": "HealthBench Professional",
+      "source": "Anthropic announcement + Artificial Analysis",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Grok 4.7": 57.4
+      }
+    },
+    {
+      "benchmark": "GDP.pdf",
+      "source": "Surge AI",
+      "unit": "%",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 47.0,
+        "DeepSeek V4.1 Flash": 39.3
+      }
+    },
+    {
+      "benchmark": "ALE-Bench",
+      "source": "Sakana AI",
+      "unit": "Elo",
+      "higher_is_better": true,
+      "scores": {
+        "Opus 5.6": 2911
       }
     }
   ]

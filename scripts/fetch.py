@@ -89,7 +89,15 @@ ANNOUNCEMENT_BENCHMARKS = [
     ("RoboDojo Sim", "RoboDojo Sim", "%"),
 ]
 # Row sources that belong to a company whose models are in the table. See counts_in_overall.
-MAKER_SOURCES = {"Anthropic announcement", "Claude Opus 5.6 system card"}
+MAKER_SOURCES = {
+    "Anthropic announcement",
+    "Claude Opus 5.6 system card",
+    # The same rows, with blanks filled in by hand from the benchmark's own leaderboard.
+    "Anthropic announcement + Artificial Analysis",
+    "Anthropic announcement + Cognition",
+    "Anthropic announcement + Zapier",
+    "Claude Opus 5.6 system card + Artificial Analysis",
+}
 # (dataset config, benchmark label)
 ARENA_BENCHMARKS = [("text", "Arena Text"), ("webdev", "Arena WebDev")]
 
