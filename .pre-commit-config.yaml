@@ -20,13 +20,15 @@ repos:
       - id: pip-audit
         args: [-r, requirements.txt, --no-deps, --disable-pip]
         files: ^requirements\.txt$
-  # Only its check for copied code: the same 10 or more lines in two files
-  - repo: https://github.com/pylint-dev/pylint
-    rev: v4.2.1
+  # Copied code: the same 10 or more lines at two places
+  - repo: https://github.com/kucherenko/jscpd
+    rev: v5.4.4
     hooks:
-      - id: pylint
+      - id: jscpd
         name: duplicate code
-        args: [--disable=all, --enable=duplicate-code, --min-similarity-lines=10, --recursive=y, --score=n, scripts, .claude/scripts, tests]
+        # Without --max-lines it silently leaves out files with more than 1000 lines, like fetch.py
+        args: [scripts, .claude/scripts, tests, --format, python, --skip-comments, --min-lines, "10", --max-lines, "5000", --exit-code, "1"]
+        files: \.py$
         pass_filenames: false
   - repo: local
     hooks:
