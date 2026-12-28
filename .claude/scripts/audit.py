@@ -13,7 +13,7 @@ import re
 import sys
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import requests
@@ -36,7 +36,7 @@ def check_live(_session, config):
     data = requests.get(f"{SITE}data/benchmarks.json", timeout=30).json()
     page = requests.get(SITE, timeout=30).text
     updated = datetime.fromisoformat(data["updated_at"].replace("Z", "+00:00"))
-    hours = (datetime.now(timezone.utc) - updated).total_seconds() / 3600
+    hours = (datetime.now(UTC) - updated).total_seconds() / 3600
     print(f"updated {hours:.1f} hours ago, {data['coverage']}")
     print("failed sources:", [s["source"] for s in data["sources"] if not s["ok"]] or "none")
     same = fetch.overall_scores(data["rows"], data["models"]) == data["overall"]
