@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T12:40:34Z",
+  "updated_at": "2026-12-29T22:14:44Z",
   "models": [
     "Opus 5.6",
     "Fable 5.2",
@@ -24,8 +24,8 @@
     "filled": 255,
     "total": 328,
     "pct": 77.7,
-    "live": 213,
-    "snapshot": 42
+    "live": 198,
+    "snapshot": 57
   },
   "sources": [
     {
@@ -74,10 +74,12 @@
     },
     {
       "source": "Arena",
-      "ok": true,
-      "cells": 15,
+      "ok": false,
+      "cells": 0,
       "tier": "live",
-      "note": ""
+      "error": "Arena Text: HTTPSConnectionPool(host='datasets-server.huggingface.co', port=443): Max retries exceeded with url: /filter?dataset=lmarena-ai%2Fleaderboard-dataset&config=text&split=latest&where=%22category%22%3D%27overall%27&offset=0&length=100 (Caused by ReadTimeoutError(\"HTTPSConnectionPool(host='datasets-server.huggingface.co', port=443): Read timed out. (read timeout=25)\")); Arena WebDev: HTTPSConnectionPool(host='datasets-server.huggingface.co', port=443): Max retries exceeded with url: /filter?dataset=lmarena-ai%2Fleaderboard-dataset&config=webdev&split=latest&where=%22category%22%3D%27overall%27&offset=0&length=100 (Caused by ReadTimeoutError(\"HTTPSConnectionPool(host='datasets-server.huggingface.co', port=443): Read timed out. (read timeout=25)\"))",
+      "failing_since": "2026-12-29",
+      "carried_forward": 15
     },
     {
       "source": "SWE-bench",
@@ -1458,22 +1460,22 @@
         "Grok 4.7": 1401
       },
       "provenance": {
-        "Opus 5.6": "live",
-        "Fable 5.2": "live",
-        "GPT-6.3 Astra": "live",
-        "Gemini 4 Neon": "live",
-        "Muse Wonder": "live",
-        "Kimi K3.1 Pro": "live",
-        "Grok 4.7": "live"
+        "Opus 5.6": "snapshot",
+        "Fable 5.2": "snapshot",
+        "GPT-6.3 Astra": "snapshot",
+        "Gemini 4 Neon": "snapshot",
+        "Muse Wonder": "snapshot",
+        "Kimi K3.1 Pro": "snapshot",
+        "Grok 4.7": "snapshot"
       },
       "cell_notes": {
-        "Opus 5.6": "Live Arena (Claude Opus 5.6 (Medium))",
-        "Fable 5.2": "Live Arena (Claude Fable 5.2 (Max))",
-        "GPT-6.3 Astra": "Live Arena (GPT-6.3 Astra (Max))",
-        "Gemini 4 Neon": "Live Arena (Gemini 4 Neon (xHigh))",
-        "Muse Wonder": "Live Arena (Muse Wonder (Max))",
-        "Kimi K3.1 Pro": "Live Arena (Kimi K3.1 Pro (Max))",
-        "Grok 4.7": "Live Arena (Grok 4.7 (xHigh))"
+        "Opus 5.6": "Last known Arena (Claude Opus 5.6 (Medium))",
+        "Fable 5.2": "Last known Arena (Claude Fable 5.2 (Max))",
+        "GPT-6.3 Astra": "Last known Arena (GPT-6.3 Astra (Max))",
+        "Gemini 4 Neon": "Last known Arena (Gemini 4 Neon (xHigh))",
+        "Muse Wonder": "Last known Arena (Muse Wonder (Max))",
+        "Kimi K3.1 Pro": "Last known Arena (Kimi K3.1 Pro (Max))",
+        "Grok 4.7": "Last known Arena (Grok 4.7 (xHigh))"
       }
     },
     {
@@ -1641,24 +1643,24 @@
         "Grok 4.7": 1641
       },
       "provenance": {
-        "Opus 5.6": "live",
-        "Fable 5.2": "live",
-        "GPT-6.3 Astra": "live",
-        "Gemini 4 Neon": "live",
-        "Muse Wonder": "live",
-        "Kimi K3.1 Pro": "live",
-        "DeepSeek V4.1 Flash": "live",
-        "Grok 4.7": "live"
+        "Opus 5.6": "snapshot",
+        "Fable 5.2": "snapshot",
+        "GPT-6.3 Astra": "snapshot",
+        "Gemini 4 Neon": "snapshot",
+        "Muse Wonder": "snapshot",
+        "Kimi K3.1 Pro": "snapshot",
+        "DeepSeek V4.1 Flash": "snapshot",
+        "Grok 4.7": "snapshot"
       },
       "cell_notes": {
-        "Opus 5.6": "Live Arena (Claude Opus 5.6 (High))",
-        "Fable 5.2": "Live Arena (Claude Fable 5.2 (xHigh))",
-        "GPT-6.3 Astra": "Live Arena (GPT-6.3 Astra (Max))",
-        "Gemini 4 Neon": "Live Arena (Gemini 4 Neon (xHigh))",
-        "Muse Wonder": "Live Arena (Muse Wonder (Max))",
-        "Kimi K3.1 Pro": "Live Arena (Kimi K3.1 Pro (Max))",
-        "DeepSeek V4.1 Flash": "Live Arena (DeepSeek-V4.1-Flash (Max))",
-        "Grok 4.7": "Live Arena (Grok 4.7 (xHigh))"
+        "Opus 5.6": "Last known Arena (Claude Opus 5.6 (High))",
+        "Fable 5.2": "Last known Arena (Claude Fable 5.2 (xHigh))",
+        "GPT-6.3 Astra": "Last known Arena (GPT-6.3 Astra (Max))",
+        "Gemini 4 Neon": "Last known Arena (Gemini 4 Neon (xHigh))",
+        "Muse Wonder": "Last known Arena (Muse Wonder (Max))",
+        "Kimi K3.1 Pro": "Last known Arena (Kimi K3.1 Pro (Max))",
+        "DeepSeek V4.1 Flash": "Last known Arena (DeepSeek-V4.1-Flash (Max))",
+        "Grok 4.7": "Last known Arena (Grok 4.7 (xHigh))"
       }
     },
     {
