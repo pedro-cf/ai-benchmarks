@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T22:14:44Z",
+  "updated_at": "2026-12-30T06:39:19Z",
   "models": [
     "Opus 5.6",
     "Fable 5.2",
@@ -24,8 +24,8 @@
     "filled": 255,
     "total": 328,
     "pct": 77.7,
-    "live": 198,
-    "snapshot": 57
+    "live": 213,
+    "snapshot": 42
   },
   "sources": [
     {
@@ -74,12 +74,10 @@
     },
     {
       "source": "Arena",
-      "ok": false,
-      "cells": 0,
+      "ok": true,
+      "cells": 15,
       "tier": "live",
-      "error": "Arena Text: HTTPSConnectionPool(host='datasets-server.huggingface.co', port=443): Max retries exceeded with url: /filter?dataset=lmarena-ai%2Fleaderboard-dataset&config=text&split=latest&where=%22category%22%3D%27overall%27&offset=0&length=100 (Caused by ReadTimeoutError(\"HTTPSConnectionPool(host='datasets-server.huggingface.co', port=443): Read timed out. (read timeout=25)\")); Arena WebDev: HTTPSConnectionPool(host='datasets-server.huggingface.co', port=443): Max retries exceeded with url: /filter?dataset=lmarena-ai%2Fleaderboard-dataset&config=webdev&split=latest&where=%22category%22%3D%27overall%27&offset=0&length=100 (Caused by ReadTimeoutError(\"HTTPSConnectionPool(host='datasets-server.huggingface.co', port=443): Read timed out. (read timeout=25)\"))",
-      "failing_since": "2026-12-29",
-      "carried_forward": 15
+      "note": ""
     },
     {
       "source": "SWE-bench",
@@ -477,7 +475,7 @@
           "Arena Text": 1492,
           "Terminal-Bench 4.1": 44.9,
           "FrontierSWE": 47.0,
-          "Arena WebDev": 1625,
+          "Arena WebDev": 1626,
           "ARC-AGI-2": 89.2,
           "FrontierMath Tier 4 v2": 90.2,
           "FrontierMath Tiers 1-3 v2": 87.0,
@@ -499,7 +497,7 @@
           "Arena Text": 1510,
           "Terminal-Bench 4.1": 57.6,
           "FrontierSWE": 56.3,
-          "Arena WebDev": 1741,
+          "Arena WebDev": 1740,
           "ARC-AGI-2": 90.0,
           "FrontierMath Tier 4 v2": 87.8,
           "FrontierMath Tiers 1-3 v2": 90.2,
@@ -726,7 +724,7 @@
           "Terminal-Bench 4.1": 38.5,
           "FrontierSWE": 32.2,
           "CursorBench 4.1": 40.9,
-          "Arena WebDev": 1616,
+          "Arena WebDev": 1615,
           "ARC-AGI-2": 92.5,
           "FrontierMath Tier 4 v2": 82.9,
           "FrontierMath Tiers 1-3 v2": 89.1,
@@ -975,7 +973,7 @@
         "Gemini 3 Flash",
         {
           "Arena Text": 1466,
-          "Arena WebDev": 1441,
+          "Arena WebDev": 1440,
           "ARC-AGI-2": 33.6,
           "FrontierMath Tier 4 v2": 17.1,
           "FrontierMath Tiers 1-3 v2": 51.2,
@@ -1146,7 +1144,7 @@
           "Terminal-Bench 4.1": 64.5,
           "FrontierSWE": 61.2,
           "CursorBench 4.1": 61.5,
-          "Arena WebDev": 1759,
+          "Arena WebDev": 1758,
           "ARC-AGI-2": 94.2,
           "FrontierMath Tier 4 v2": 95.1,
           "FrontierMath Tiers 1-3 v2": 90.5,
@@ -1177,7 +1175,7 @@
           "Terminal-Bench 4.1": 56.4,
           "FrontierSWE": 53.1,
           "CursorBench 4.1": 61.4,
-          "Arena WebDev": 1697,
+          "Arena WebDev": 1698,
           "ARC-AGI-2": 92.5,
           "FrontierMath Tier 4 v2": 87.8,
           "FrontierMath Tiers 1-3 v2": 88.1,
@@ -1264,7 +1262,7 @@
           "Arena Text": 1475,
           "Terminal-Bench 4.1": 23.0,
           "FrontierSWE": 25.9,
-          "Arena WebDev": 1658,
+          "Arena WebDev": 1659,
           "ARC-AGI-2": 60.4,
           "FrontierMath Tier 4 v2": 39.0,
           "FrontierMath Tiers 1-3 v2": 72.2,
@@ -1460,22 +1458,22 @@
         "Grok 4.7": 1401
       },
       "provenance": {
-        "Opus 5.6": "snapshot",
-        "Fable 5.2": "snapshot",
-        "GPT-6.3 Astra": "snapshot",
-        "Gemini 4 Neon": "snapshot",
-        "Muse Wonder": "snapshot",
-        "Kimi K3.1 Pro": "snapshot",
-        "Grok 4.7": "snapshot"
+        "Opus 5.6": "live",
+        "Fable 5.2": "live",
+        "GPT-6.3 Astra": "live",
+        "Gemini 4 Neon": "live",
+        "Muse Wonder": "live",
+        "Kimi K3.1 Pro": "live",
+        "Grok 4.7": "live"
       },
       "cell_notes": {
-        "Opus 5.6": "Last known Arena (Claude Opus 5.6 (Medium))",
-        "Fable 5.2": "Last known Arena (Claude Fable 5.2 (Max))",
-        "GPT-6.3 Astra": "Last known Arena (GPT-6.3 Astra (Max))",
-        "Gemini 4 Neon": "Last known Arena (Gemini 4 Neon (xHigh))",
-        "Muse Wonder": "Last known Arena (Muse Wonder (Max))",
-        "Kimi K3.1 Pro": "Last known Arena (Kimi K3.1 Pro (Max))",
-        "Grok 4.7": "Last known Arena (Grok 4.7 (xHigh))"
+        "Opus 5.6": "Live Arena (Claude Opus 5.6 (Medium))",
+        "Fable 5.2": "Live Arena (Claude Fable 5.2 (Max))",
+        "GPT-6.3 Astra": "Live Arena (GPT-6.3 Astra (Max))",
+        "Gemini 4 Neon": "Live Arena (Gemini 4 Neon (xHigh))",
+        "Muse Wonder": "Live Arena (Muse Wonder (Max))",
+        "Kimi K3.1 Pro": "Live Arena (Kimi K3.1 Pro (Max))",
+        "Grok 4.7": "Live Arena (Grok 4.7 (xHigh))"
       }
     },
     {
@@ -1633,34 +1631,34 @@
       "higher_is_better": true,
       "counts_in_overall": true,
       "scores": {
-        "Opus 5.6": 1861,
+        "Opus 5.6": 1914,
         "Fable 5.2": 1816,
-        "GPT-6.3 Astra": 1936,
-        "Gemini 4 Neon": 1761,
+        "GPT-6.3 Astra": 1933,
+        "Gemini 4 Neon": 1760,
         "Muse Wonder": 1642,
-        "Kimi K3.1 Pro": 1683,
-        "DeepSeek V4.1 Flash": 1694,
+        "Kimi K3.1 Pro": 1682,
+        "DeepSeek V4.1 Flash": 1695,
         "Grok 4.7": 1641
       },
       "provenance": {
-        "Opus 5.6": "snapshot",
-        "Fable 5.2": "snapshot",
-        "GPT-6.3 Astra": "snapshot",
-        "Gemini 4 Neon": "snapshot",
-        "Muse Wonder": "snapshot",
-        "Kimi K3.1 Pro": "snapshot",
-        "DeepSeek V4.1 Flash": "snapshot",
-        "Grok 4.7": "snapshot"
+        "Opus 5.6": "live",
+        "Fable 5.2": "live",
+        "GPT-6.3 Astra": "live",
+        "Gemini 4 Neon": "live",
+        "Muse Wonder": "live",
+        "Kimi K3.1 Pro": "live",
+        "DeepSeek V4.1 Flash": "live",
+        "Grok 4.7": "live"
       },
       "cell_notes": {
-        "Opus 5.6": "Last known Arena (Claude Opus 5.6 (High))",
-        "Fable 5.2": "Last known Arena (Claude Fable 5.2 (xHigh))",
-        "GPT-6.3 Astra": "Last known Arena (GPT-6.3 Astra (Max))",
-        "Gemini 4 Neon": "Last known Arena (Gemini 4 Neon (xHigh))",
-        "Muse Wonder": "Last known Arena (Muse Wonder (Max))",
-        "Kimi K3.1 Pro": "Last known Arena (Kimi K3.1 Pro (Max))",
-        "DeepSeek V4.1 Flash": "Last known Arena (DeepSeek-V4.1-Flash (Max))",
-        "Grok 4.7": "Last known Arena (Grok 4.7 (xHigh))"
+        "Opus 5.6": "Live Arena (Claude Opus 5.6 (Max))",
+        "Fable 5.2": "Live Arena (Claude Fable 5.2 (xHigh))",
+        "GPT-6.3 Astra": "Live Arena (GPT-6.3 Astra (Max))",
+        "Gemini 4 Neon": "Live Arena (Gemini 4 Neon (xHigh))",
+        "Muse Wonder": "Live Arena (Muse Wonder (Max))",
+        "Kimi K3.1 Pro": "Live Arena (Kimi K3.1 Pro (Max))",
+        "DeepSeek V4.1 Flash": "Live Arena (DeepSeek-V4.1-Flash (Max))",
+        "Grok 4.7": "Live Arena (Grok 4.7 (xHigh))"
       }
     },
     {
