@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T06:34:42Z",
+  "updated_at": "2026-12-31T16:29:01Z",
   "models": [
     "Opus 5.6",
     "Fable 5.2",
@@ -21,10 +21,10 @@
     "Grok 4.7": "https://spacexsi.com/news/grok-4-7"
   },
   "coverage": {
-    "filled": 255,
-    "total": 328,
-    "pct": 77.7,
-    "live": 213,
+    "filled": 256,
+    "total": 336,
+    "pct": 76.2,
+    "live": 214,
     "snapshot": 42
   },
   "sources": [
@@ -82,9 +82,9 @@
     {
       "source": "SWE-bench",
       "ok": true,
-      "cells": 0,
+      "cells": 1,
       "tier": "live",
-      "note": "upstream latest entry 2026-09-02 predates featured models"
+      "note": ""
     }
   ],
   "overall": {
@@ -2577,6 +2577,26 @@
         "Kimi K3.1 Pro": "Live Epoch AI (kimi-k3.1-pro_max)",
         "DeepSeek V4.1 Flash": "Live Epoch AI (deepseek-v4.1-flash-1214_max)",
         "Grok 4.7": "Live Epoch AI (grok-4.7_xhigh)"
+      }
+    },
+    {
+      "benchmark": "SWE-bench Lite",
+      "tags": [
+        "Coding"
+      ],
+      "source": "SWE-bench",
+      "url": "https://www.swebench.com/",
+      "unit": "%",
+      "higher_is_better": true,
+      "counts_in_overall": true,
+      "scores": {
+        "DeepSeek V4.1 Flash": 72.0
+      },
+      "provenance": {
+        "DeepSeek V4.1 Flash": "live"
+      },
+      "cell_notes": {
+        "DeepSeek V4.1 Flash": "Live SWE-bench (DeepSeek V4.1 Flash)"
       }
     },
     {
